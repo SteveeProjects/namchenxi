@@ -1,0 +1,62 @@
+{
+  "scene_name": "School_1F_Main_Level",
+  "engine_integration_status": "STANDALONE_GRAYBOX_AND_COLLISION_READY (Not yet inside an active Unity/Godot project)",
+  "total_dimensions_meters": {
+    "width_x": 42.5,
+    "depth_z": 29.5,
+    "wall_height_y": 3.4
+  },
+  "graybox_visual_mesh": "assets/maps/graybox/school_1f_graybox.glb",
+  "collision_physics_mesh": "assets/maps/graybox/school_1f_collision_proxy.glb",
+  "collision_submesh_layers": {
+    "Col_Floor_*": "Walkable NavMesh Surface (Static Floor Collider)",
+    "Col_Wall_*": "Impassable Wall & Fence Perimeter (Static Wall Collider)",
+    "Col_MainGate_DynamicBlocker": "Toggleable Gate Collider (Disabled when main gate unlocked)",
+    "Col_SideExit_DynamicDoor": "Toggleable Side Exit Door Collider (Unlocked in Mission 5)",
+    "Col_*_Desks / Shelves / Console": "Interior Obstacle Colliders (Line-of-sight & hiding blockers)"
+  },
+  "character_spawn_points": {
+    "An_Player_Spawn": [
+      0.0,
+      0.0,
+      -10.5
+    ],
+    "Dang_Companion_Spawn": [
+      1.2,
+      0.0,
+      -10.5
+    ],
+    "Nam_ChenXi_Patrol_Start": [
+      18.5,
+      0.0,
+      -8.8
+    ]
+  },
+  "nam_patrol_waypoints": [
+    [
+      14.2,
+      0.0,
+      -4.2
+    ],
+    [
+      14.2,
+      0.0,
+      8.6
+    ],
+    [
+      -14.2,
+      0.0,
+      8.6
+    ],
+    [
+      -14.2,
+      0.0,
+      -4.2
+    ],
+    [
+      0.0,
+      0.0,
+      -4.2
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "npc_id": "NPC_02",
+  "full_name": "Lê Minh Anh",
+  "identity": "Nữ sinh lớp 12C1",
+  "visual_features": "Tóc đuôi ngựa buộc cao năng động, mặc áo cardigan dệt kim sáng màu bên ngoài sơ mi trắng, nơ xanh navy.",
+  "gameplay_role": "Học sinh từng gửi đơn tố cáo sự việc bất thường",
+  "lore_document": {
+    "document_type": "Đơn phản ánh bị thất lạc - Lưu trữ văn phòng",
+    "content": "Đã gửi báo cáo lên ban giám hiệu về các âm thanh la hét phát ra từ kho lưu trữ thiết bị cũ. Tuy nhiên đơn bị thu giữ và cá nhân cô nhận được cảnh cáo ngầm.",
+    "item_clue_reward": "Thẻ ra vào phụ khu nhà thí nghiệm cũ"
+  }
+}

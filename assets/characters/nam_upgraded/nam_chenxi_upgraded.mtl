@@ -1,0 +1,5 @@
+newmtl NamUpgradedMat
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.08 0.08 0.08
+map_Kd tex_nam_upgraded_atlas.png

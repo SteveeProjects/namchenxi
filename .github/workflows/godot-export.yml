@@ -1,0 +1,156 @@
+name: Godot 4.7 export
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Replace the current Pages site with the Godot Web build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set toolchain paths
+        shell: bash
+        run: |
+          printf 'GODOT_BIN=%s\nXDG_DATA_HOME=%s\nXDG_CONFIG_HOME=%s\n' \
+            "$RUNNER_TEMP/godot-editor/Godot_v4.7.2-stable_linux.x86_64" \
+            "$RUNNER_TEMP/godot-data" "$RUNNER_TEMP/godot-config" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        id: godot-cache
+        with:
+          path: |
+            ${{ runner.temp }}/godot-editor
+            ${{ runner.temp }}/godot-data/godot/export_templates
+          key: official-godot-4.7.2-stable-linux-export-v1
+      - name: Get official editor and templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          tag=4.7.2-stable
+          base="https://github.com/godotengine/godot-builds/releases/download/$tag"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot-editor.zip "$base/Godot_v$tag"_linux.x86_64.zip
+          curl -fsSL --retry 3 -o godot-templates.tpz "$base/Godot_v$tag"_export_templates.tpz
+          printf '%s\n' \
+            'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot-editor.zip' \
+            'f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  godot-templates.tpz' | sha256sum -c -
+          unzip -qo godot-editor.zip -d godot-editor
+          templates="$XDG_DATA_HOME/godot/export_templates/4.7.2.stable"
+          mkdir -p "$templates"
+          unzip -jo godot-templates.tpz templates/version.txt 'templates/android_*.apk' \
+            'templates/web_nothreads_*.zip' 'templates/linux_*.x86_64' \
+            'templates/windows_*_x86_64.exe' -d "$templates"
+      - name: Configure Android SDK
+        shell: bash
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK is required}}"
+          sdkmanager --sdk_root="$sdk_root" --install "platform-tools" "build-tools;36.0.0"
+          mkdir -p "$XDG_CONFIG_HOME/godot"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' \
+            "$JAVA_HOME" "$sdk_root" > "$XDG_CONFIG_HOME/godot/editor_settings-4.7.tres"
+      - name: Import and run gameplay tests
+        shell: bash
+        working-directory: EngineProjects/Godot4
+        run: bash tools/check_project.sh
+      - name: Export APK, Web, desktop and PCK
+        working-directory: EngineProjects/Godot4
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" ]]; then
+            test -n "$GODOT_ANDROID_KEYSTORE_RELEASE_USER"
+            test -n "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/android-release.keystore"
+            (umask 077 && printf %s "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH")
+            export GODOT_ANDROID_EXPORT_MODE=--export-release
+          else
+            unset GODOT_ANDROID_KEYSTORE_RELEASE_USER GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+            export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/android-debug.keystore"
+            export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+            keytool -genkeypair -keystore "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH" -alias androiddebugkey \
+              -storepass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD -keypass:env GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug'
+          fi
+          bash tools/export_release.sh
+          "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/36.0.0/apksigner" verify --verbose builds/TruongHoc_Godot47.apk
+          (cd builds && sha256sum TruongHoc_Godot47.apk TruongHoc_Godot47.pck TruongHoc_Godot47_*.zip > SHA256SUMS.txt)
+      - name: Test gameplay from exported pack and boot Linux build
+        shell: bash
+        working-directory: EngineProjects/Godot4
+        run: bash tools/check_exported.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TruongHoc_Android
+          path: EngineProjects/Godot4/builds/TruongHoc_Godot47.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TruongHoc_Web
+          path: EngineProjects/Godot4/builds/TruongHoc_Godot47_Web.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TruongHoc_PC_PCK
+          path: |
+            EngineProjects/Godot4/builds/TruongHoc_Godot47_Linux_x86_64.zip
+            EngineProjects/Godot4/builds/TruongHoc_Godot47_Windows_x86_64.zip
+            EngineProjects/Godot4/builds/TruongHoc_Godot47.pck
+            EngineProjects/Godot4/builds/SHA256SUMS.txt
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref_name == github.event.repository.default_branch
+        with:
+          path: EngineProjects/Godot4/builds/web
+
+  release:
+    needs: export
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: TruongHoc_*
+          merge-multiple: true
+          path: release-files
+      - name: Attach tagged binaries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-files/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" release-files/* --verify-tag --generate-notes --repo "$GITHUB_REPOSITORY"
+          fi
+
+  pages:
+    needs: export
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

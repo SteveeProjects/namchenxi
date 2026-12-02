@@ -1,0 +1,45 @@
+{
+  "character": "An",
+  "version": "Polish V2 (Stylized Low-Poly Horror)",
+  "role": "Protagonist (Player Character)",
+  "height_meters": 1.58,
+  "scale_factor": 1.0,
+  "origin": "Feet center (0, 0, 0), Y-Up, Z-Forward (glTF / Unity convention)",
+  "dimensions": {
+    "width_x": 0.63,
+    "height_y": 1.58,
+    "depth_z": 0.45
+  },
+  "mesh_statistics": {
+    "total_vertices": 5179,
+    "total_triangles": 2453,
+    "submesh_count": 21,
+    "submeshes": [
+      "Head",
+      "Face_Features",
+      "Face_Eyes",
+      "Hair_Base",
+      "Hair_Bangs",
+      "Hair_Sides",
+      "Hair_Back",
+      "Neck",
+      "Uniform_Collar",
+      "Uniform_Bow",
+      "Uniform_Shirt",
+      "Uniform_Crest",
+      "Uniform_Skirt",
+      "Uniform_Sleeves",
+      "Arms_Skin",
+      "Legs_Skin",
+      "Legs_Socks",
+      "Shoes",
+      "Shoes_Sole",
+      "Backpack",
+      "Backpack_Straps"
+    ]
+  },
+  "target_platform": "Android (OpenGL ES 3.0 / Vulkan)",
+  "shading_model": "Stylized Cel-shaded / Toon (Unlit Ramp with Directional Lighting)",
+  "rig_status": "Humanoid 38 bones spec defined; static A-pose mesh export",
+  "uv_status": "Planar/cylindrical projection UVs assigned per submesh"
+}

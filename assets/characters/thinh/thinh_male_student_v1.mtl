@@ -1,0 +1,8 @@
+# Material Library for Thinh_MaleStudent_V1
+newmtl M_Thinh_MaleStudent_V1
+Kd 0.8 0.8 0.8
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.0
+illum 2

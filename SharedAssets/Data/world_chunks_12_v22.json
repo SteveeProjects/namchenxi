@@ -1,0 +1,151 @@
+{
+  "version": "V22.0",
+  "totalChunks": 12,
+  "loadRadiusMeters": {
+    "low": 24.0,
+    "medium": 29.0,
+    "high": 36.0
+  },
+  "unloadRadiusMeters": {
+    "low": 35.0,
+    "medium": 41.0,
+    "high": 48.0
+  },
+  "hysteresisBufferMeters": 12.0,
+  "predictiveLookaheadSeconds": 1.6,
+  "chunks": [
+    {
+      "id": "chunk_ext_maingate",
+      "path": "World/Exterior/MainGate",
+      "center": [
+        0.0,
+        0.0,
+        -19.0
+      ],
+      "floorY": 0.0,
+      "isExterior": true
+    },
+    {
+      "id": "chunk_ext_mainyard",
+      "path": "World/Exterior/MainYard",
+      "center": [
+        0.0,
+        0.0,
+        -10.5
+      ],
+      "floorY": 0.0,
+      "isExterior": true
+    },
+    {
+      "id": "chunk_main_f1",
+      "path": "World/MainBuilding/Floor01/Classrooms_Corr",
+      "center": [
+        0.0,
+        0.0,
+        2.2
+      ],
+      "floorY": 0.0,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_main_stairs",
+      "path": "World/MainBuilding/Staircases_1F_2F_3F",
+      "center": [
+        0.0,
+        3.6,
+        9.6
+      ],
+      "floorY": 3.6,
+      "isExterior": false,
+      "isStaircase": true
+    },
+    {
+      "id": "chunk_main_f2",
+      "path": "World/MainBuilding/Floor02/Classrooms_Corr",
+      "center": [
+        0.0,
+        3.6,
+        2.2
+      ],
+      "floorY": 3.6,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_main_f3",
+      "path": "World/MainBuilding/Floor03/Classified_Srv",
+      "center": [
+        0.0,
+        7.2,
+        2.2
+      ],
+      "floorY": 7.2,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_side_f1",
+      "path": "World/SideBuilding/Floor01",
+      "center": [
+        -27.5,
+        0.0,
+        -13.0
+      ],
+      "floorY": 0.0,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_side_f2",
+      "path": "World/SideBuilding/Floor02",
+      "center": [
+        -27.5,
+        3.6,
+        -13.0
+      ],
+      "floorY": 3.6,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_storage",
+      "path": "World/Storage/EastWarehouse",
+      "center": [
+        20.5,
+        0.0,
+        -16.5
+      ],
+      "floorY": 0.0,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_west_cloister",
+      "path": "World/Cloister/WestCorridor_LostProperty",
+      "center": [
+        -26.8,
+        0.0,
+        1.2
+      ],
+      "floorY": 0.0,
+      "isExterior": false
+    },
+    {
+      "id": "chunk_ext_football",
+      "path": "World/Exterior/FootballField_RearGarden",
+      "center": [
+        -12.5,
+        0.0,
+        28.0
+      ],
+      "floorY": 0.0,
+      "isExterior": true
+    },
+    {
+      "id": "chunk_ext_pond",
+      "path": "World/Exterior/Pond_Pavilion",
+      "center": [
+        13.2,
+        0.0,
+        31.0
+      ],
+      "floorY": 0.0,
+      "isExterior": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "version": "V23.0",
+  "defaultStartingInventory": {
+    "bananaPeels": 0,
+    "speakerCharges": 0,
+    "waterSpillKits": 0,
+    "waterSpillUsed": false
+  },
+  "rules": {
+    "requirePickupBeforeUse": true,
+    "requireLineOfSightAndRange": true,
+    "maxInteractRangeMeters": 1.95,
+    "waterSpillOneTimePerPlaythrough": true
+  },
+  "worldPickups": [
+    {
+      "id": "pickup_banana_warehouse",
+      "itemType": "BANANA_PEEL",
+      "name": "Vỏ Chuối Trơn Trượt",
+      "zone": "Phòng Kho Học Vụ & Vật Tư (Sân Đông)",
+      "chunkId": "chunk_storage",
+      "pos": [
+        19.2,
+        0.12,
+        -18.6
+      ],
+      "grantsCount": 1
+    },
+    {
+      "id": "pickup_banana_garden",
+      "itemType": "BANANA_PEEL",
+      "name": "Vỏ Chuối Bỏ Quên Trên Ghế Đá",
+      "zone": "Giàn Hoa & Ghế Đá Nghỉ Ngơi (Khu Vườn Sau Trường)",
+      "chunkId": "chunk_ext_football",
+      "pos": [
+        1.4,
+        0.48,
+        22.2
+      ],
+      "grantsCount": 1
+    },
+    {
+      "id": "pickup_speaker_music2f",
+      "itemType": "PA_SPEAKER",
+      "name": "Loa Phát Âm Thanh Đánh Lạc Hướng",
+      "zone": "Phòng Âm Nhạc & Đạo Cụ (Tầng 2 - Cánh Đông)",
+      "chunkId": "chunk_main_f2",
+      "pos": [
+        19.6,
+        3.72,
+        3.6
+      ],
+      "grantsCount": 2
+    },
+    {
+      "id": "pickup_speaker_lostprop",
+      "itemType": "PA_SPEAKER",
+      "name": "Loa Cầm Tay Trực Nhật",
+      "zone": "Phòng Lưu Trữ Đồ Thất Lạc (Cánh Tây - Tầng 1)",
+      "chunkId": "chunk_west_cloister",
+      "pos": [
+        -30.2,
+        0.12,
+        -1.8
+      ],
+      "grantsCount": 1
+    },
+    {
+      "id": "pickup_water_restroom1f",
+      "itemType": "WATER_SPILL",
+      "name": "Xô Nước Xà Phòng Lau Sàn (Dùng 1 Lần)",
+      "zone": "Khu Nhà Vệ Sinh Đông Bắc (Tầng 1)",
+      "chunkId": "chunk_main_f1",
+      "pos": [
+        18.6,
+        0.12,
+        8.2
+      ],
+      "grantsCount": 1
+    },
+    {
+      "id": "pickup_water_annex1f",
+      "itemType": "WATER_SPILL",
+      "name": "Xô Nước Trực Nhật Tòa Phụ (Dùng 1 Lần)",
+      "zone": "Sảnh Thực Hành Tòa Nhà Phụ (Tầng 1)",
+      "chunkId": "chunk_side_f1",
+      "pos": [
+        -24.8,
+        0.12,
+        -11.2
+      ],
+      "grantsCount": 1
+    }
+  ]
+}

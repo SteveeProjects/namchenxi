@@ -1,0 +1,7 @@
+# Material for Modular_Architecture_Kit
+newmtl M_Modular_Architecture_Kit
+Kd 0.85 0.85 0.85
+Ka 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png

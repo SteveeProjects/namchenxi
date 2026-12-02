@@ -1,0 +1,36 @@
+{
+  "version": "V21.0",
+  "rigType": "ArticulatedHumanoidRig_ThreeJS_Unity_Godot4",
+  "clips": [
+    {
+      "name": "Idle",
+      "loop": true,
+      "description": "Nhịp thở tự nhiên và chuyển động vai nhẹ khi đứng yên"
+    },
+    {
+      "name": "Walk",
+      "loop": true,
+      "description": "Chu kỳ bước đi đồng bộ vận tốc thực tế (không trượt chân)"
+    },
+    {
+      "name": "Run",
+      "loop": true,
+      "description": "Chu kỳ chạy nước rút (An Sprint / Nam Chase)"
+    },
+    {
+      "name": "Search_LookAround",
+      "loop": true,
+      "description": "Quay đầu quan sát hai bên hành lang khi ở trạng thái SEARCH"
+    },
+    {
+      "name": "Confused",
+      "loop": false,
+      "description": "Phản ứng khi trượt bẫy sàn ướt hoặc mất dấu đột ngột"
+    },
+    {
+      "name": "Overconfident",
+      "loop": true,
+      "description": "Tư thế đứng khoanh tay/quan sát uy quyền của Nam ở Main Menu 3D"
+    }
+  ]
+}

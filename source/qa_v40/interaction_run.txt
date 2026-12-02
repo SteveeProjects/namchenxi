@@ -1,0 +1,52 @@
+INTERACT library { target: 'v40_library_puzzle', near: 'v40_library_puzzle' }
+INTERACT lab { target: 'v40_lab_puzzle', near: 'v40_lab_puzzle' }
+INTERACT gym { target: 'v40_gym_puzzle', near: 'v40_gym_puzzle' }
+INTERACT admin { target: 'v40_admin_puzzle', near: 'v40_admin_puzzle' }
+CLUE_INTERACT library { target: 'v40_library_clue' }
+CLUE_INTERACT lab { target: 'v40_lab_clue' }
+CLUE_INTERACT gym { target: 'v40_gym_clue' }
+CLUE_INTERACT admin { target: 'v40_admin_clue' }
+PHYSICAL_ROUTES [
+  {
+    id: 'library',
+    steps: 167,
+    stuck: 0,
+    position: { x: -108.10190739897718, y: 0, z: -60.87552709298102 },
+    next: { x: -108, y: 0, z: -61.5 },
+    nearest: 512,
+    colliders: [],
+    remaining: 0.6327333795265058
+  },
+  {
+    id: 'lab',
+    steps: 167,
+    stuck: 0,
+    position: { x: 108.10190739897718, y: 0, z: -60.87552709298102 },
+    next: { x: 108, y: 0, z: -61.5 },
+    nearest: 558,
+    colliders: [],
+    remaining: 0.6327333795265058
+  },
+  {
+    id: 'gym',
+    steps: 167,
+    stuck: 0,
+    position: { x: -108.10190739897718, y: 0, z: 39.12447290701898 },
+    next: { x: -108, y: 0, z: 38.5 },
+    nearest: 602,
+    colliders: [],
+    remaining: 0.6327333795265058
+  },
+  {
+    id: 'admin',
+    steps: 167,
+    stuck: 0,
+    position: { x: 108.10190739897718, y: 0, z: 39.12447290701898 },
+    next: { x: 108, y: 0, z: 38.5 },
+    nearest: 646,
+    colliders: [],
+    remaining: 0.6327333795265058
+  }
+]
+CLUE_SOUND { during: 'PATROL', after: 'INVESTIGATE' }
+PASS actual E interaction at all four stations and capsule movement around buildings.

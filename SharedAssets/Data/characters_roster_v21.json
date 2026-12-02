@@ -1,0 +1,82 @@
+{
+  "version": "V21.0",
+  "totalCoreCharacters": 4,
+  "removedExtraNPCs": [
+    "minh",
+    "mai",
+    "lan",
+    "janitor",
+    "npc_reference_male",
+    "nam_legacy"
+  ],
+  "characters": [
+    {
+      "id": "nam_chen_xi",
+      "name": "Nam Chen-Xi",
+      "role": "Giám thị Truy đuổi (Antagonist AI)",
+      "models": [
+        "SharedAssets/Characters/NamChenXi/nam_upgraded.glb",
+        "SharedAssets/Characters/NamChenXi/nam_upgraded_lod1.glb"
+      ],
+      "heightMeters": 1.82,
+      "aiStates": [
+        "IDLE",
+        "PATROL",
+        "INVESTIGATE",
+        "SEARCH",
+        "CHASE",
+        "RETURN_TO_PATROL"
+      ],
+      "features": [
+        "Smart Search (Bounded 2-3 Node Queue)",
+        "Hearing System (Footsteps, Doors, Decoys)",
+        "3 Difficulty Modes (Easy, Normal, Hard)",
+        "LOD0 (20,281v) + LOD1 (4,390v)"
+      ]
+    },
+    {
+      "id": "an",
+      "name": "An",
+      "role": "Nữ sinh lớp 11A2 — Nhân vật chính (Player)",
+      "models": [
+        "SharedAssets/Characters/An/an_v2.glb",
+        "SharedAssets/Characters/An/an_v1.glb"
+      ],
+      "heightMeters": 1.58,
+      "features": [
+        "1st & 3rd Person Camera with 3-Whisker Anti-Clip",
+        "Walk / Sprint / Crouch / Hide in Locker",
+        "Stamina & Noise System"
+      ]
+    },
+    {
+      "id": "dang",
+      "name": "Đăng",
+      "role": "Bạn đồng hành cốt truyện (Companion NPC)",
+      "models": [
+        "SharedAssets/Characters/Dang/dang.glb"
+      ],
+      "heightMeters": 1.68,
+      "visualIdentity": "Nam sinh mũm mĩm, đeo kính, đeo khẩu trang, mặc áo khoác/hoodie tối màu, đeo balo đỏ-đen",
+      "features": [
+        "Đánh lạc hướng Nam tại hành lang",
+        "Sự kiện giải cứu tại Phòng Giám Thị",
+        "Xâm nhập Phòng Máy Chủ CCTV Tầng 3 mở khóa True Ending"
+      ]
+    },
+    {
+      "id": "thinh",
+      "name": "Thịnh",
+      "role": "Nhân vật hỗ trợ điều tra & giải mã manh mối (Support NPC)",
+      "models": [
+        "SharedAssets/Characters/Thinh/thinh.glb"
+      ],
+      "heightMeters": 1.62,
+      "visualIdentity": "Nam sinh hơi mũm mĩm, mặc áo khoác thể thao xanh-trắng, đứng tại khu Sân Bóng Đá Mini sau trường",
+      "features": [
+        "Chuỗi nhiệm vụ ThinhInvestigationSystem (5 giai đoạn)",
+        "Hỗ trợ đối chiếu Sổ Ký Hiệu tìm USB gốc tại Vọng Lâu Hồ Nước"
+      ]
+    }
+  ]
+}

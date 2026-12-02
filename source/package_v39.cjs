@@ -1,0 +1,7 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');const root=path.resolve('v39_complete');
+function files(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(d,e.name)):[path.join(d,e.name)]);}
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');let retained=0;
+for(const d of ['assets','SharedAssets','EngineProjects','vendor','models'])for(const p of files('v38_complete/'+d)){const rel=path.relative('v38_complete',p);assert.equal(hash(fs.readFileSync(p)),hash(fs.readFileSync(root+'/'+rel)),rel);retained++;}
+const old=fs.readFileSync('v38_complete/index.html','utf8'),html=fs.readFileSync(root+'/index.html','utf8');const embedded=old.match(/data:[a-zA-Z0-9/+.;=-]+,[a-zA-Z0-9+/=]+/g)||[];for(const a of embedded)assert.ok(html.includes(a));
+for(const m of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)){if(!/^(data:|https?:|#|javascript:)/.test(m[1]))assert.ok(fs.existsSync(root+'/'+m[1]),m[1]);}
+const list=files(root).filter(p=>!p.endsWith('/ASSET_MANIFEST.json')).sort().map(p=>{const b=fs.readFileSync(p);return{path:path.relative(root,p),bytes:b.length,sha256:hash(b)};});fs.writeFileSync(root+'/ASSET_MANIFEST.json',JSON.stringify({version:39,preservedResourceFiles:retained,embeddedResources:embedded.length,files:list},null,2));console.log({retained,embedded:embedded.length,files:list.length});

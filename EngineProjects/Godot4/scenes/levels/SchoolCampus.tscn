@@ -1,0 +1,147 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/school_campus.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/environment/school_1f_graybox.glb" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/An.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/CampusExpansion.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/SchoolCollision.scn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/characters/NamChenXi.tscn" id="6"]
+[ext_resource type="NavigationMesh" path="res://assets/environment/school_navigation.res" id="7"]
+[ext_resource type="Script" path="res://scripts/gameplay/puzzle_manager.gd" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/levels/PuzzleStations.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MissionInterface.tscn" id="10"]
+
+[sub_resource type="Environment" id="Daylight"]
+background_mode = 1
+background_color = Color(0.6, 0.7, 0.76, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.88, 0.90, 0.95, 1)
+ambient_light_energy = 0.72
+ssao_enabled = false
+ssr_enabled = false
+sdfgi_enabled = false
+volumetric_fog_enabled = false
+
+[node name="SchoolCampus" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Daylight")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -25, 0)
+light_color = Color(1, 0.91, 0.79, 1)
+light_energy = 1.05
+shadow_enabled = false
+
+[node name="SchoolOriginal" parent="." instance=ExtResource("2")]
+
+[node name="An" parent="." instance=ExtResource("3")]
+position = Vector3(0, 0.4, -15.6)
+
+[node name="Expansion" parent="." groups=["campus_nav_source"] instance=ExtResource("4")]
+
+[node name="SchoolCollision" parent="." groups=["campus_nav_source"] instance=ExtResource("5")]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("7")
+
+[node name="NamChenXi" parent="." instance=ExtResource("6")]
+position = Vector3(-11, 0.22, -25)
+
+[node name="NamPatrol" type="Node3D" parent="."]
+
+[node name="SouthYard" type="Marker3D" parent="NamPatrol"]
+position = Vector3(-16, 0, -28)
+
+[node name="FrontWalk" type="Marker3D" parent="NamPatrol"]
+position = Vector3(7, 0, -15.6)
+
+[node name="FrontSteps" type="Marker3D" parent="NamPatrol"]
+position = Vector3(-10, 0, -12)
+
+[node name="WestCourt" type="Marker3D" parent="NamPatrol"]
+position = Vector3(-11, 0, -25)
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="PuzzleManager" type="Node" parent="."]
+script = ExtResource("8")
+
+[node name="PuzzleStations" parent="." instance=ExtResource("9")]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="SafeMargins" type="MarginContainer" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 22
+
+[node name="Stack" type="VBoxContainer" parent="Overlay/SafeMargins"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Overlay/SafeMargins/Stack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+text = "SÂN TRƯỜNG"
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.07, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Help" type="Label" parent="Overlay/SafeMargins/Stack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.07, 1)
+theme_override_constants/outline_size = 5
+autowrap_mode = 2
+
+[node name="Spacer" type="Control" parent="Overlay/SafeMargins/Stack"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Overlay/SafeMargins/Stack"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Menu" type="Button" parent="Overlay/SafeMargins/Stack/Actions"]
+custom_minimum_size = Vector2(126, 92)
+layout_mode = 2
+text = "Menu"
+theme_override_font_sizes/font_size = 22
+
+[node name="Spacer" type="Control" parent="Overlay/SafeMargins/Stack/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Sprint" type="Button" parent="Overlay/SafeMargins/Stack/Actions"]
+custom_minimum_size = Vector2(104, 92)
+layout_mode = 2
+text = "Chạy"
+theme_override_font_sizes/font_size = 22
+
+[node name="Interact" type="Button" parent="Overlay/SafeMargins/Stack/Actions"]
+custom_minimum_size = Vector2(165, 92)
+layout_mode = 2
+text = "Tương tác"
+theme_override_font_sizes/font_size = 22
+
+[node name="CaughtDialog" type="ConfirmationDialog" parent="Overlay"]
+title = "Nam đã bắt được An"
+dialog_text = "Thử lại từ sân trường?"
+ok_button_text = "Thử lại"
+cancel_button_text = "Về menu"
+exclusive = true
+unresizable = true
+
+[node name="MissionInterface" parent="Overlay" instance=ExtResource("10")]

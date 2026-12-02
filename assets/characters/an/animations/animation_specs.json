@@ -1,0 +1,45 @@
+{
+  "character": "An",
+  "animator_controller_states": [
+    {
+      "state_name": "Locomotion_Idle",
+      "type": "Loop",
+      "framerate": 30,
+      "duration_sec": 2.4,
+      "description": "Đứng thở nhẹ, hai tay khép tự nhiên, ánh mắt đảo cảnh giác xung quanh hành lang tối."
+    },
+    {
+      "state_name": "Locomotion_Walk",
+      "type": "Loop",
+      "framerate": 30,
+      "speed_mps": 1.2,
+      "description": "Bước đi thận trọng, nhịp chân nhẹ nhàng để không tạo tiếng vang."
+    },
+    {
+      "state_name": "Locomotion_Run",
+      "type": "Loop",
+      "framerate": 30,
+      "speed_mps": 3.8,
+      "description": "Chạy trốn dồn dập, thân người hơi cúi về phía trước, balo lắc theo quán tính."
+    },
+    {
+      "state_name": "Stealth_Crouch_Idle",
+      "type": "Loop",
+      "framerate": 30,
+      "description": "Ngồi co cụm dưới gầm bàn / sau tủ, hai tay ôm đầu gối hoặc thu gọn balo."
+    },
+    {
+      "state_name": "Interact_Phone_Check",
+      "type": "Action",
+      "framerate": 30,
+      "description": "Móc điện thoại ra soi đèn pin hoặc đọc tin nhắn/manh mối trong bóng tối."
+    },
+    {
+      "state_name": "Reaction_Surprise_Scare",
+      "type": "Trigger / Hit",
+      "framerate": 30,
+      "duration_sec": 0.8,
+      "description": "Giật mình lùi lại 1 bước khi có tiếng động bất ngờ hoặc bóng người xuất hiện."
+    }
+  ]
+}

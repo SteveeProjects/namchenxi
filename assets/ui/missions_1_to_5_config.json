@@ -1,0 +1,65 @@
+{
+  "chapter": "Act 1 - Trở Lại Trường Học Lúc Chập Tối",
+  "missions": [
+    {
+      "id": "Mission_01",
+      "title": "Lấy Đồ Bỏ Quên",
+      "description": "An trở lại trường cùng Đăng để lấy đồ dùng học tập để quên tại Phòng học 11A2.",
+      "location_zone": "Zone 4 - Phòng Học 11A2",
+      "target_prop": "M1_ForgottenBag (Balo & Sổ tay tại bàn học cuối lớp)",
+      "coordinates_xyz": [
+        -19.5,
+        1.1,
+        1.7
+      ]
+    },
+    {
+      "id": "Mission_02",
+      "title": "Cổng Chính Bị Khóa",
+      "description": "Khi quay ra sân trường, Cổng chính đã bị đóng khóa do sự cố hệ thống điều khiển tự động đã tồn tại từ trước.",
+      "location_zone": "Zone 1 & 2 - Cổng Chính & Sân Trường Nhỏ",
+      "target_prop": "Electronic_Lock_Box (Hộp khóa cổng điện tử báo đèn đỏ)",
+      "coordinates_xyz": [
+        0.0,
+        1.2,
+        -13.2
+      ]
+    },
+    {
+      "id": "Mission_03",
+      "title": "Tìm Đường Tới Phòng Hành Chính",
+      "description": "Di chuyển qua Hành lang chính sang cánh Đông để tìm chìa khóa kho và quyền truy cập tại Phòng Hành Chính.",
+      "location_zone": "Zone 5 - Phòng Hành Chính",
+      "target_prop": "Prop_Key_Brass (Chìa khóa Kho Hồ Sơ trên bàn làm việc)",
+      "coordinates_xyz": [
+        18.5,
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "id": "Mission_04",
+      "title": "Hồ Sơ Nhân Chứng & Manh Mối",
+      "description": "Mở cửa Kho lưu trữ hồ sơ, thu thập 3 tập hồ sơ nghiêm túc của các nữ sinh NPC (Thu Hà, Minh Anh, Hoàng Yến) và máy ghi âm hư cấu chứa mật mã phòng điện.",
+      "location_zone": "Zone 6 - Kho Lưu Trữ Hồ Sơ",
+      "target_prop": "Prop_Dossier_Folder & Prop_VoiceRecorder",
+      "coordinates_xyz": [
+        10.5,
+        1.1,
+        11.4
+      ]
+    },
+    {
+      "id": "Mission_05",
+      "title": "Khôi Phục Nguồn Điều Khiển Cổng & Thoát Ra",
+      "description": "Vượt qua sự truy đuổi của Nam Chen-Xi qua hành lang vòng Bắc, vào Phòng Điện kích hoạt bảng điều khiển mở Lối Thoát Phụ (Zone 8).",
+      "location_zone": "Zone 7 - Phòng Điện / Điều Khiển Cổng -> Zone 8 - Lối Thoát Phụ",
+      "target_prop": "Prop_Electrical_Box & Zone8_SideExit",
+      "coordinates_xyz": [
+        -11.5,
+        1.2,
+        13.8
+      ]
+    }
+  ]
+}

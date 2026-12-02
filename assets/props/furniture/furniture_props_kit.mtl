@@ -1,0 +1,7 @@
+# Material for Furniture_Props_Kit
+newmtl M_Furniture_Props_Kit
+Kd 0.85 0.85 0.85
+Ka 0.3 0.3 0.3
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png

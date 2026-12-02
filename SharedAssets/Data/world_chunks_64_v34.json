@@ -1,0 +1,17 @@
+{
+  "version": "V34.0",
+  "worldDimensions": {
+    "width": 180.0,
+    "depth": 180.0,
+    "minX": -90.0,
+    "maxX": 90.0,
+    "minZ": -80.0,
+    "maxZ": 100.0,
+    "areaSqMeters": 32400.0
+  },
+  "totalChunks": 64,
+  "baseV20Chunks": 12,
+  "v32Chunks": 13,
+  "v33Chunks": 12,
+  "v34NewChunks": 27
+}

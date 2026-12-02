@@ -1,0 +1,44 @@
+# Material Library for Collectible_Dossiers_3D_Set
+
+newmtl M_Folder_Manila
+Kd 0.8500 0.7200 0.4800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Folder_Navy
+Kd 0.1500 0.1900 0.2900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Paper_White
+Kd 0.9500 0.9300 0.8800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Stamp_Red
+Kd 0.7800 0.2200 0.2200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Archive_Box
+Kd 0.3200 0.2200 0.1600
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png

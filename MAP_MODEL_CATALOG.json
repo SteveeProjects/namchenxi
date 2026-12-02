@@ -1,0 +1,1286 @@
+{
+  "generatedAt": "2026-11-29T12:42:46.821Z",
+  "purpose": "Complete map, architecture, environment and prop model catalog for Claude handoff",
+  "count": 134,
+  "totalBytes": 20573858,
+  "files": [
+    {
+      "path": "SharedAssets/Environment/school_1f_graybox.glb",
+      "bytes": 3368576,
+      "sha256": "aed53e8a5d6486df61bd34bded32ae5bc85540e8359b95cf9c2e9deec6888349",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - NguyenTrai_Campus_EarthYellow_School_V8",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "SharedAssets/Environment/school_map.glb",
+      "bytes": 58476,
+      "sha256": "a05dfa4e7bdf023b83c229b6006b5451cd2ba88e9b86db5c3b72d88ff3663b14",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Modular_Architecture_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "SharedAssets/Props/collectible_dossiers_3d.glb",
+      "bytes": 15708,
+      "sha256": "bb4f8abc2b49535ef71302cc413af93d04138c70a55a06bef494673d4c4eb4dd",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Collectible_Dossiers_3D_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "SharedAssets/Props/furniture_props_kit.glb",
+      "bytes": 45484,
+      "sha256": "05930750b4ff02da8015433934e5fbc0a717d9a278387562d30671f7a4959c80",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Furniture_Props_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "SharedAssets/Props/gameplay_and_horror_props.glb",
+      "bytes": 29996,
+      "sha256": "1cd03ba76dd07661ef7698853b8087e018d47fd94895328b38a5fe98e7ac67ad",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Gameplay_And_Horror_Props_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "SharedAssets/Props/horror_lighting_fixtures.glb",
+      "bytes": 17024,
+      "sha256": "f8a1310486a2920f2f8a38321cf81584fb2e8f4f85a54aef9f464a4536043bee",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Horror_Lighting_Fixtures_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/administration/admin_office_set.glb",
+      "bytes": 35108,
+      "sha256": "c1dbf327f606ac736be657d681855ed756fa98cc89539f10b9d0848466641323",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Admin_Office_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/administration/admin_office_set.obj",
+      "bytes": 52829,
+      "sha256": "3f0358cddd98c4096d38abe2b4933630a5e032e8c8147381316bcd131a04f168"
+    },
+    {
+      "path": "assets/environment/architecture/modular_architecture_kit.glb",
+      "bytes": 58476,
+      "sha256": "a05dfa4e7bdf023b83c229b6006b5451cd2ba88e9b86db5c3b72d88ff3663b14",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Modular_Architecture_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/architecture/modular_architecture_kit.obj",
+      "bytes": 90769,
+      "sha256": "d3408da8a85db8299bb24e3e1cd7ad58dc2019ac27461f7428d2cda9e7515236"
+    },
+    {
+      "path": "assets/environment/classroom/classroom_furniture_set.glb",
+      "bytes": 28680,
+      "sha256": "41dd481198408992542d474079bbd1a0813fdfcdb1ef2edb1b05745da4c28cfa",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Classroom_Furniture_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/classroom/classroom_furniture_set.obj",
+      "bytes": 42929,
+      "sha256": "df02b7df08eed785d163dfbc4132b1df89148ae7d9ad8201feb0e5462dee88c2"
+    },
+    {
+      "path": "assets/environment/classroom/prop_student_desks.glb",
+      "bytes": 50736,
+      "sha256": "0efe709566fdd2084beb480b578001b55a2f24060d4abb74013c9c67dea61f0c",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Prop_Student_Desks_5Variants",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/classroom/prop_student_desks.obj",
+      "bytes": 78245,
+      "sha256": "91cb285427a9ecac1d413ee7e023667c58bd8ac2bcab2bb32a86e0177301168d"
+    },
+    {
+      "path": "assets/environment/corridor/corridor_module.glb",
+      "bytes": 7892,
+      "sha256": "28ec6dd4e371c070ff407fc824a1dea9fa5ca575eaad2307be34ce87d5af1e8f",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Corridor_Modular_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/corridor/corridor_module.obj",
+      "bytes": 9970,
+      "sha256": "057432a316a4d23fb907a4388b0a1c0dc46810ccf5c150cc7dfc03fdbeb4694f"
+    },
+    {
+      "path": "assets/environment/doors/prop_school_doors.glb",
+      "bytes": 59796,
+      "sha256": "84938bb006c249dd7ad697579fb6c08a751bd749c60fdd5c91598c6225669259",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Prop_School_Doors_5Variants",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/doors/prop_school_doors.obj",
+      "bytes": 92924,
+      "sha256": "69fc2fce157ad690b65455af05d35f884428ecb386aebd2eca9d96f452890bf7"
+    },
+    {
+      "path": "assets/environment/electrical_room/electrical_control_set.glb",
+      "bytes": 13088,
+      "sha256": "82db9a1c7203c8ea029c19147eaf0b251d8561b17292b3e3dfd498cf73740c5b",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Electrical_Control_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/electrical_room/electrical_control_set.obj",
+      "bytes": 18323,
+      "sha256": "d1b2536ad6a0915c207a269d3045575ebf64ac132e0f34f2fdfc6a2234eaffc7"
+    },
+    {
+      "path": "assets/environment/flagpole/vietnam_flagpole.glb",
+      "bytes": 17412,
+      "sha256": "eca52f892f07247aac34ea2ff2d83aa2e9435a55aaa75de0c5f2d8e8c0277df2",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Vietnam_School_Flagpole",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/flagpole/vietnam_flagpole.obj",
+      "bytes": 24934,
+      "sha256": "c3512cadfdc613a60136e96448fc131d0ff939484b6c341abbe184f08700ae3a"
+    },
+    {
+      "path": "assets/environment/gate/school_main_gate.glb",
+      "bytes": 40336,
+      "sha256": "a35101773204abb5646afce50030d31b243c7d51bab3b55ba206dd3801d5d99c",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - School_Main_Gate_NguyenTrai",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment/gate/school_main_gate.obj",
+      "bytes": 61506,
+      "sha256": "56ec55835c7c8bfedf4d92cfa360ff008ea68cc534a5441a035c0df293a15f6b"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Balcony_Railing_4m.glb",
+      "bytes": 4004,
+      "sha256": "b937fb1aa6756f0e7f0c03732605f8946d1309f6d848b058e851ec3572b00192",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Balcony_Railing_4m",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Balcony_Railing_4m.obj",
+      "bytes": 3980,
+      "sha256": "e438d3b0e596a6c4d6dbe1b16f57c8861eb21c8a1b674cc94a0d658366eeca00"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Canopy_Roof_4m.glb",
+      "bytes": 3980,
+      "sha256": "9e09e30ed151e1ee68cd22acf061372072f95a3282b5d263c91ef3ef00164b45",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Canopy_Roof_4m",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Canopy_Roof_4m.obj",
+      "bytes": 3964,
+      "sha256": "cd70a8bd3f30c6329950a6735f00b60cc3ea59058268d464bf3de69a58985c3a"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Ceiling_Slab_4x4.glb",
+      "bytes": 2692,
+      "sha256": "9f9e1c8a351a35c62cd8dd955720119f6113b25328d96042851d7cf9c53dea84",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Ceiling_Slab_4x4",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Ceiling_Slab_4x4.obj",
+      "bytes": 1998,
+      "sha256": "aff3de332d3b4a5d5fa7a626ccb1648198b88fc478d85de91180b6dcca52b081"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Classroom_Door.glb",
+      "bytes": 3984,
+      "sha256": "a0b98f0286977abcbf020e18f352130878098ee763bb65e2df314c57dadd796c",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Classroom_Door",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Classroom_Door.obj",
+      "bytes": 3964,
+      "sha256": "06683234e46095c1ac6b44d24cc08c4f337b3859f155b21a3b4786d5d9f61dfe"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Corridor_Floor_4x4.glb",
+      "bytes": 2700,
+      "sha256": "dfde96c4bbc96377b8e5dab377eaf02e833f59bf8239e187f679abc712fcfeaa",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Corridor_Floor_4x4",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Corridor_Floor_4x4.obj",
+      "bytes": 2004,
+      "sha256": "c5f91cc8c63c327d57076028e916718cd03fde19085c39409604b1dd31c73395"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Entrance_Steps_3Tier.glb",
+      "bytes": 4012,
+      "sha256": "ec6358605565a358959647074dcf34f013a372bfa21b6c373b156c0e7e43baa9",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Entrance_Steps_3Tier",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Entrance_Steps_3Tier.obj",
+      "bytes": 3988,
+      "sha256": "db51f142f9bd79ec474ceb5b6437525fe11a11c471f9c46148974fd085592974"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Staircase_Flight.glb",
+      "bytes": 3988,
+      "sha256": "7c9934cb0ec5c2bf2cfa6d90eaf07e8cb01328190d55fda1b32ba020de2033e1",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Staircase_Flight",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Staircase_Flight.obj",
+      "bytes": 3984,
+      "sha256": "c12cd1a0c7c5bb733c284f7f46b09fc2a966f1724244d72e991659cb89703aac"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Veranda_Column.glb",
+      "bytes": 3984,
+      "sha256": "eded9c06cb94525432c3f2d3cf25e90952aa1430d19dc1bfcde8beb8b9cdda96",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Veranda_Column",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Veranda_Column.obj",
+      "bytes": 3964,
+      "sha256": "8df94965276ffff8990119a97b3d5d4e3afe6eb5c3298ff850469aa07b4a2ea6"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Wall_Segment_4m.glb",
+      "bytes": 3988,
+      "sha256": "286baf4bd590f4bf0eb6e468ec5bc35806c1e604833a3ebeb00b1a76e7f6d786",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Wall_Segment_4m",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Wall_Segment_4m.obj",
+      "bytes": 3968,
+      "sha256": "be6884271d840f07666cb836a91a932b5cb8ab43f5cc652e3c6efd082c3395e5"
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Window_Louver_2m.glb",
+      "bytes": 3996,
+      "sha256": "4f197eac01a5954d738c7950722d5152b827b1f757dff4a1b01970ea9acb3462",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Window_Louver_2m",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/building/Mod_Window_Louver_2m.obj",
+      "bytes": 3984,
+      "sha256": "0ebdfdb357de2fcec4357d47629d80ad2856a6fb94f726b2e6a8b3a757dc25b7"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Blackboard_Podium.glb",
+      "bytes": 3996,
+      "sha256": "364efc8c9f9142a3129808ba6c606ec87188866416d2721e6ec4562e042f3e4a",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Blackboard_Podium",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Blackboard_Podium.obj",
+      "bytes": 3976,
+      "sha256": "2e2406f77464457a2d1f05bafccf25cef70879aacdf9a029173198055e1ac373"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Ceiling_Fan_3Blade.glb",
+      "bytes": 7904,
+      "sha256": "42c762d859dd78089ea29efd4e50f5a998da923b462c0a2f6e0a083e6df063e9",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Ceiling_Fan_3Blade",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Ceiling_Fan_3Blade.obj",
+      "bytes": 10013,
+      "sha256": "ab527592dd355f42870b90b8a217101f01246534f8eee47d127e65f1bb7473c1"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Filing_Cabinet.glb",
+      "bytes": 2688,
+      "sha256": "89314b14b6e81f954322dad81844e7e8d7efc3a0a8e618889e78a765e8c076ce",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Filing_Cabinet",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Filing_Cabinet.obj",
+      "bytes": 1992,
+      "sha256": "4c3071925f92a8ce1f032ffad2ee34d146666ea198fd979a1c8cc9d8449291f3"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Fluorescent_Light.glb",
+      "bytes": 4004,
+      "sha256": "88b3580bb398a67d7517cf7c3e4e7baa63d2c51d702b0d00e6ab55922e7a81f5",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Fluorescent_Light",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Fluorescent_Light.obj",
+      "bytes": 3988,
+      "sha256": "038b252d5e54976a310de714086f6a6e18f520948adf56ee4c4b928865c46a16"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Pen_Chalk_Eraser.glb",
+      "bytes": 5296,
+      "sha256": "99767359e908af0d15c2be9484f5fc8deb933125a422c04d0bf13c3a33898b9b",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Pen_Chalk_Eraser",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Pen_Chalk_Eraser.obj",
+      "bytes": 5946,
+      "sha256": "5e885212ff9cca4473dcb70a0cc0d8b3b61b8489b261de66e569353a89bad446"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Backpack.glb",
+      "bytes": 4012,
+      "sha256": "005774712d28689e13bad665635ab9215eb81b047a0030af9eb72ba9296cb22e",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Student_Backpack",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Backpack.obj",
+      "bytes": 3960,
+      "sha256": "135c03606e1a4699b1460b3cf44c32875a4c315da5d9af9f70f62c4fd08b636e"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Chair.glb",
+      "bytes": 5276,
+      "sha256": "9991afa85eef1000f388cda04a7e8f891e3d1bb38228b378dd165151f60ccb24",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Student_Chair",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Chair.obj",
+      "bytes": 5943,
+      "sha256": "5b92a6b9dfa5635bc8a6bbe60fb0250ec09e4fd768f7044e74c45112bed5c4cd"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Desk.glb",
+      "bytes": 6572,
+      "sha256": "779be2707357ea73df3aa2d22f1760712975dfa1fcb2c9e615052f31f6d3e679",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Student_Desk",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Student_Desk.obj",
+      "bytes": 7896,
+      "sha256": "7807f7f7897d6f76ef5603ddded6b2ea3c12cdfb01e8d104dd43fe2d728ac433"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Teacher_Desk.glb",
+      "bytes": 3976,
+      "sha256": "4134a2653445c0b310e9e8bb8dc2eb85aa479fedba9114c833146f67696b2dad",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Teacher_Desk",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Teacher_Desk.obj",
+      "bytes": 3956,
+      "sha256": "f08d9aa25ef77886d12a72e4d262ccdfecc18e9ef80cd8c10218b67affd1aa51"
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Textbook_Notebook.glb",
+      "bytes": 4016,
+      "sha256": "4a4cb24b1b3febd618df877fb70c0dd6cc80d8f55a6792c864c43812d15bac85",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Textbook_Notebook",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/classroom/Mod_Textbook_Notebook.obj",
+      "bytes": 3976,
+      "sha256": "aba0fdf87d348b2cc36d1b58de92d7365375aa75f20c4f440665146c9ad2ba10"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Brick_Planter.glb",
+      "bytes": 3992,
+      "sha256": "c585ff0a9958fd2979c52ada30cc39813498f7748f6011529b92f5a7ecf96da8",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Brick_Planter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Brick_Planter.obj",
+      "bytes": 3960,
+      "sha256": "52652b4c071ac3d481b301188dbdd2fc458fa86e9ada1410622225a51e0751fc"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Courtyard_LampPost.glb",
+      "bytes": 4008,
+      "sha256": "b6d9256d1931c37397704fa77e1a95c8673ff81f9f05bd016fc0dc0d8d551428",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Courtyard_LampPost",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Courtyard_LampPost.obj",
+      "bytes": 3980,
+      "sha256": "ea92639c44c395f2ff93e916029008d53295d06114f2089a7db44f91eccbc549"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Main_Gate_Arch.glb",
+      "bytes": 5280,
+      "sha256": "e11e9986c202094f18ce1b97c32ac94a96ebf1c71cdee45d7842b998126e525d",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Main_Gate_Arch",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Main_Gate_Arch.obj",
+      "bytes": 5936,
+      "sha256": "c7b6e08faf6d2a4b2ee551109871265ded18418f2f2129547fe87aff55b504ce"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Natural_Lake_Module.glb",
+      "bytes": 2708,
+      "sha256": "7b864a2f85795d02589e103f0c09d6a31af55ed74dd00018d4935b89252cf366",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Natural_Lake_Module",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Natural_Lake_Module.obj",
+      "bytes": 2023,
+      "sha256": "0096fbb98eda1730675e8a75c628cc3238963afa16190d61ffff0e2177338904"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Outdoor_TrashBin.glb",
+      "bytes": 3996,
+      "sha256": "bd54cb7f9454c04efeec64947956eaaec3ade8aff188ecb20dfe663f01579181",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Outdoor_TrashBin",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Outdoor_TrashBin.obj",
+      "bytes": 3972,
+      "sha256": "2b2b824a46306c1e39da5035637acbe3dcef8d30f18f9fd51a046eb578756116"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Perimeter_Fence_6m.glb",
+      "bytes": 4000,
+      "sha256": "35e60ac1819536b54f84566e6b3c02b0637787ab4db391ece86e00545634d746",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Perimeter_Fence_6m",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Perimeter_Fence_6m.obj",
+      "bytes": 3980,
+      "sha256": "75fb73554c2339358425af930ff7ce99393b79149618320dcc7dc18f10b42cad"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_School_Signboard.glb",
+      "bytes": 3992,
+      "sha256": "be05264e96a113d8915d4879a2e5a04b03d93b3a62c2b2e0ec26f4b936ecc930",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_School_Signboard",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_School_Signboard.obj",
+      "bytes": 3976,
+      "sha256": "4802ad89ce40b88217d7e9790a29de6cd005dfc8930768ada63d4661f3089455"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Soccer_Ball.glb",
+      "bytes": 2672,
+      "sha256": "5c82561c424c7ef0242b7c413cdff09adbeae193b51d2dc75b804bb0b0190d69",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Soccer_Ball",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Soccer_Ball.obj",
+      "bytes": 1983,
+      "sha256": "76132a6c4d54ae6a3a4b590db02596f81d620a440149fcc8f62c4793c6b1969b"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Soccer_Goalpost.glb",
+      "bytes": 5316,
+      "sha256": "82cc6f5d65edbdde28a9517bc68a97d24f047b9e28cc678ed6c95cadec67343a",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Soccer_Goalpost",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Soccer_Goalpost.obj",
+      "bytes": 5941,
+      "sha256": "ced9e2514502c95b29b44218af39b0e3b15a5bf6c81be2556882f4b7da13167a"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Stone_Bench.glb",
+      "bytes": 2672,
+      "sha256": "38661e7a7da354a3c546f980ea7185cfaae231e7453068275bcaa6384e5dee6a",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Stone_Bench",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Stone_Bench.obj",
+      "bytes": 1983,
+      "sha256": "232d3b61d22b8fc7d3741732a4fc25cd8a1afc82d0c7acb4addb353faf9c145c"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Tropical_ShadeTree.glb",
+      "bytes": 4024,
+      "sha256": "466c273ab596cdf41090c3100b2dc29c28756e78f576de1de9e121a36754b0cb",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Tropical_ShadeTree",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Tropical_ShadeTree.obj",
+      "bytes": 3980,
+      "sha256": "d8795e6148f8b1ea126ff69d2152daca71f765374c7226afc932edf51621de3a"
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Vietnam_Flagpole.glb",
+      "bytes": 5288,
+      "sha256": "04d4f9f518019edc6bbe65a24e7df2fbafae04a7c19d8bef58e9e37b5545fcd3",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Vietnam_Flagpole",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/outdoor/Mod_Vietnam_Flagpole.obj",
+      "bytes": 5934,
+      "sha256": "9279208ef3b877e82b2840a078220ebb86ce3cbbf839526df5595b5f945fed6d"
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_AnnexBuilding_2F.glb",
+      "bytes": 150208,
+      "sha256": "b3f146dcd05f0cca3d8fa30665d6fab7e898210d689ce05902d28069fcc582d7",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_Courtyard_Gate.glb",
+      "bytes": 619012,
+      "sha256": "657e80c121d71ca3adc2728f045367513184a3e8725c7ef934b240f59ddc922d",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_MainBuilding_3F.glb",
+      "bytes": 1348620,
+      "sha256": "8a9126910a82320742ff27bf70558ee8c348f745281b1bd0ca7590ac3ddb355f",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_NaturalLake.glb",
+      "bytes": 65400,
+      "sha256": "0ed76a3b408be48512ce75aba09bdaad869133c7302a08a2f4fa4c4c48851b4e",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_SoccerField.glb",
+      "bytes": 59064,
+      "sha256": "a8c308b8e8fb8a53608b5bdf3bde9d1f31436fdf069348aab094e4c0eec42203",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_StorageWarehouse.glb",
+      "bytes": 93576,
+      "sha256": "07ba15c44a27939dbe8e4b1fd22e5488093a140cc4a7d9e72f1b018e2c8d1894",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/sections/MapSection_WestCloister_Exterior.glb",
+      "bytes": 142896,
+      "sha256": "803a23f2892ffd3e53acb645851b969c46fd7417bb21f47895f96694a9b45db1",
+      "gltfVersion": "2.0",
+      "generator": "V20_ModularSection_Exporter",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 0,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Cardboard_Box.glb",
+      "bytes": 3980,
+      "sha256": "b4272e80ba51a8cdb3640de3d8ef84841614acef50991d4eb151f3972ea08c05",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Cardboard_Box",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Cardboard_Box.obj",
+      "bytes": 3948,
+      "sha256": "78b1919406ac2a4620726fae675a043d18741d3bb5a6fc884b809bd4e101ef80"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Metal_Toolbox.glb",
+      "bytes": 3980,
+      "sha256": "cbc14319bddbae5bce2b943f22778620c9ee8d5f6d6ca103f2d2954a9d0e5bee",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Metal_Toolbox",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Metal_Toolbox.obj",
+      "bytes": 3960,
+      "sha256": "6603701718c2630cb76427f5871f7cc8a8cf53f01b114e00e97a1d84a8f4d454"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Old_Desk_Stack.glb",
+      "bytes": 2684,
+      "sha256": "5db7f11992c192c689be19c79d12942e0f1a329d1726e125c1ca3af638cd08ee",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Old_Desk_Stack",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Old_Desk_Stack.obj",
+      "bytes": 1992,
+      "sha256": "a1eb9b5980b7e2736341f4210a3400694888bb060437f7c0993e6eff69e5c701"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Plastic_Bucket.glb",
+      "bytes": 2688,
+      "sha256": "76dd2691ed87ae577f45637eadf35cb6dae89a2d852b459e6816bc7600300401",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Plastic_Bucket",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Plastic_Bucket.obj",
+      "bytes": 1992,
+      "sha256": "5c23257fc0845643fc37e20840f085b2a481545aad8c923e665b64bc61135acc"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_School_Broom.glb",
+      "bytes": 3972,
+      "sha256": "559ee42980e837bbc46e19fea08b74f72ad7770a4661eaaac76665929138103b",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_School_Broom",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_School_Broom.obj",
+      "bytes": 3956,
+      "sha256": "a7c46fb06a993905406314bac733ef6ea212478cba9bca31be028228b10b7e68"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Storage_Rack_4Tier.glb",
+      "bytes": 2708,
+      "sha256": "8237566d89de9e28d74302425559fe1c640dac0109615557d45842b3972322ff",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Storage_Rack_4Tier",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Storage_Rack_4Tier.obj",
+      "bytes": 2004,
+      "sha256": "3a04a1954dbb18e148aedb51d6278196f517acecc82c1e8981f7200fc3513569"
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Wet_Mop.glb",
+      "bytes": 3980,
+      "sha256": "90a6156217cd67724435a473993d3600b98e5cf447d81133d84a73bdc48c1aab",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Mod_Wet_Mop",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/environment_v20/storage/Mod_Wet_Mop.obj",
+      "bytes": 3936,
+      "sha256": "7129168d9acec38abdf09476c20e86e7d889df1b8ac57f5ed7a0a884b15407d3"
+    },
+    {
+      "path": "assets/maps/graybox/school_1f_collision_proxy.glb",
+      "bytes": 552116,
+      "sha256": "c479ed2f3f56afcbf0493f9a65c6f65d60c8228ff4ec8c265d96d6c7a9eadfbc",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - NguyenTrai_Campus_Collision_Proxy_V8",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/maps/graybox/school_1f_collision_proxy.obj",
+      "bytes": 940875,
+      "sha256": "9d38b95d16082dae9cbbc446e17e79ca0f322cca8a6f94f49e82b83bcaf08118"
+    },
+    {
+      "path": "assets/maps/graybox/school_1f_graybox.glb",
+      "bytes": 3368576,
+      "sha256": "aed53e8a5d6486df61bd34bded32ae5bc85540e8359b95cf9c2e9deec6888349",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - NguyenTrai_Campus_EarthYellow_School_V8",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/maps/graybox/school_1f_graybox.obj",
+      "bytes": 5998287,
+      "sha256": "5d57adaa235ac28cf8ac5478c056009cf8b6762ddf80ab0b75a8b31a87e7e2e1"
+    },
+    {
+      "path": "assets/props/decoration/school_atmosphere_props.glb",
+      "bytes": 24784,
+      "sha256": "40a15c361de5ad4b0507e27579d7489b761a9fb07cf265e1cd8093f276bce94a",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - School_Atmosphere_Props_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/decoration/school_atmosphere_props.obj",
+      "bytes": 36861,
+      "sha256": "6d17212d856d4e35f7f204263792d1752fc0070557460836189493b224fbfabe"
+    },
+    {
+      "path": "assets/props/documents/collectible_dossiers_3d.glb",
+      "bytes": 15708,
+      "sha256": "bb4f8abc2b49535ef71302cc413af93d04138c70a55a06bef494673d4c4eb4dd",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Collectible_Dossiers_3D_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/documents/collectible_dossiers_3d.obj",
+      "bytes": 22447,
+      "sha256": "81ce84c2ef0baf7d66c4e5af8cc76563a9297fa7b9da9a8b10ab369735bd0ac6"
+    },
+    {
+      "path": "assets/props/documents/prop_note_sheets.glb",
+      "bytes": 22216,
+      "sha256": "dcabc55a7593e6f003ce3334b5de00967b3a2c64a00c4b9b9793ec50eb330789",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Prop_Note_Sheets_3Variants",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/documents/prop_note_sheets.obj",
+      "bytes": 32775,
+      "sha256": "0f5a881c443d3a6328166e542ef73557cd1676bf1e5a07e46400450f4b7e0b33"
+    },
+    {
+      "path": "assets/props/documents/prop_notebooks.glb",
+      "bytes": 24804,
+      "sha256": "2444027b13fa8ff9f1eda4131682c81f598a5a428f0cee62eea5ef9abbadc251",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Prop_Notebooks_3Variants",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/documents/prop_notebooks.obj",
+      "bytes": 36928,
+      "sha256": "07a5b6151f91430dc6224cc32b7842336c7091aea351da7faa41d3164967ad84"
+    },
+    {
+      "path": "assets/props/furniture/furniture_props_kit.glb",
+      "bytes": 45484,
+      "sha256": "05930750b4ff02da8015433934e5fbc0a717d9a278387562d30671f7a4959c80",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Furniture_Props_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/furniture/furniture_props_kit.obj",
+      "bytes": 69574,
+      "sha256": "f162d90ddfb01488b180f6f711dedf24f3f41b532835c7359e0d6d2fd9644175"
+    },
+    {
+      "path": "assets/props/gameplay/gameplay_and_horror_props.glb",
+      "bytes": 29996,
+      "sha256": "1cd03ba76dd07661ef7698853b8087e018d47fd94895328b38a5fe98e7ac67ad",
+      "gltfVersion": "2.0",
+      "generator": "Procedural Environment Pipeline - Gameplay_And_Horror_Props_Kit",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/gameplay/gameplay_and_horror_props.obj",
+      "bytes": 45619,
+      "sha256": "e5e06711aa9420db8c7709036c6664e8d8342ab2a92c220cbb2cae0c688c517c"
+    },
+    {
+      "path": "assets/props/lighting/horror_lighting_fixtures.glb",
+      "bytes": 17024,
+      "sha256": "f8a1310486a2920f2f8a38321cf81584fb2e8f4f85a54aef9f464a4536043bee",
+      "gltfVersion": "2.0",
+      "generator": "Repaired Mobile 3D Pipeline - Horror_Lighting_Fixtures_Set",
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "assets/props/lighting/horror_lighting_fixtures.obj",
+      "bytes": 24523,
+      "sha256": "98054cc535f038ebc4ee04935a95e0912cf526cba2732911581736d56eea1bbd"
+    },
+    {
+      "path": "models/lakeside_observatory.glb",
+      "bytes": 8156,
+      "sha256": "2b4f1c9f81cd0a95bae272f6e51a409ce2fb52bea1c99ae74629098f1ccda668",
+      "gltfVersion": "2.0",
+      "generator": "NamChenXi V36",
+      "scenes": 1,
+      "nodes": 43,
+      "meshes": 10,
+      "materials": 10,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "models/pump_service_workshop.glb",
+      "bytes": 8672,
+      "sha256": "bff6d3dce0bd47254cf4dae154237c02c50ae418c96aa29b7ced6c0dbb59a3e9",
+      "gltfVersion": "2.0",
+      "generator": "NamChenXi V36",
+      "scenes": 1,
+      "nodes": 48,
+      "meshes": 10,
+      "materials": 10,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "models/south_dispatch_archive.glb",
+      "bytes": 9248,
+      "sha256": "9048132c34ac43469dd5ea99780743d234a3f7f57c6ab761b99aa41e2a6f5559",
+      "gltfVersion": "2.0",
+      "generator": "NamChenXi V36",
+      "scenes": 1,
+      "nodes": 55,
+      "meshes": 10,
+      "materials": 10,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "models/south_visitor_office.glb",
+      "bytes": 8536,
+      "sha256": "8e2c8d4de3030ab5e25a7e0899cfc8b83ea61d9769a4bfb229582ef92702929e",
+      "gltfVersion": "2.0",
+      "generator": "NamChenXi V36",
+      "scenes": 1,
+      "nodes": 45,
+      "meshes": 11,
+      "materials": 11,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "models/stadium_signal_station.glb",
+      "bytes": 8460,
+      "sha256": "784bfa1cd2f69a214dec99d78e6b244d4f80f109317b88c9414bc9ed6e34cb68",
+      "gltfVersion": "2.0",
+      "generator": "NamChenXi V36",
+      "scenes": 1,
+      "nodes": 49,
+      "meshes": 9,
+      "materials": 9,
+      "animations": 0,
+      "textures": 0
+    },
+    {
+      "path": "source/Campus_V43.blend",
+      "bytes": 142136,
+      "sha256": "5c61d603a2148b2a2e2df96ceba271dda9eb10feb1575fb22ee51ead09acce08"
+    },
+    {
+      "path": "source/school_campus_v40_highdetail.glb",
+      "bytes": 1968172,
+      "sha256": "eb785d2ff673a8ba0321497693f088b4c973f0d01b556f18703c7ff6dab7d5d5",
+      "gltfVersion": "2.0",
+      "generator": "THREE.GLTFExporter",
+      "scenes": 1,
+      "nodes": 683,
+      "meshes": 676,
+      "materials": 676,
+      "animations": 0,
+      "textures": 17
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Material Library for School_Main_Gate_NguyenTrai
+
+newmtl M_Pillar_Earth
+Kd 0.7250 0.6040 0.4120
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Pillar_Ivory
+Kd 0.9570 0.9370 0.8900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Gate_Iron
+Kd 0.3530 0.3840 0.4310
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Sign_Red
+Kd 0.6800 0.1300 0.1450
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png

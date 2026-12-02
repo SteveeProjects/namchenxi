@@ -1,0 +1,80 @@
+{
+  "character": "An",
+  "game_title": "Trốn Thoát Khỏi Nam Chen-Xi",
+  "target_platform": "Android (Vulkan / OpenGL ES 3.0)",
+  "shading_model": "Stylized Toon / Cel-shaded (Unlit with Ramp Texture & Light Direction)",
+  "texture_resolution": {
+    "diffuse_atlas": "1024x1024 PNG (Low memory footprint for mobile)",
+    "lightmap_or_ramp": "256x16 PNG 1D/2D Gradient Ramp",
+    "emission_or_fx": "512x512 (Optional for horror flashlight highlights)"
+  },
+  "subsurface_scattering": "Disabled (Baked soft ambient shadow in diffuse)",
+  "materials": [
+    {
+      "name": "M_An_Body",
+      "albedo_color": "#EDECEE",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "cull_mode": "Back",
+      "alpha_mode": "Opaque",
+      "assigned_meshes": [
+        "Body_Shirt",
+        "Body_Arms",
+        "Body_Legs",
+        "Socks",
+        "Shoes"
+      ]
+    },
+    {
+      "name": "M_An_Head",
+      "albedo_color": "#F6DACB",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "cull_mode": "Back",
+      "alpha_mode": "Opaque",
+      "assigned_meshes": [
+        "Face_Mesh",
+        "Ears",
+        "Eyes"
+      ]
+    },
+    {
+      "name": "M_An_Hair",
+      "albedo_color": "#2D2426",
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "cull_mode": "Off",
+      "alpha_mode": "Mask (Cutout for hair tips, threshold: 0.5)",
+      "assigned_meshes": [
+        "Hair_Base",
+        "Hair_Bangs",
+        "Hair_Strands"
+      ]
+    },
+    {
+      "name": "M_An_Clothing_Skirt",
+      "albedo_color": "#23293D",
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "cull_mode": "Off (Double-sided for skirt interior)",
+      "alpha_mode": "Opaque",
+      "assigned_meshes": [
+        "Skirt_Pleats",
+        "Bow_Ribbon"
+      ]
+    },
+    {
+      "name": "M_An_Backpack",
+      "albedo_color": "#232832",
+      "roughness": 0.85,
+      "metallic": 0.05,
+      "cull_mode": "Back",
+      "alpha_mode": "Opaque",
+      "assigned_meshes": [
+        "Backpack_Body",
+        "Straps",
+        "Buckles"
+      ]
+    }
+  ]
+}

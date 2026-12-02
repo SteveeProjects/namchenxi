@@ -1,0 +1,53 @@
+# Material Library for Horror_Lighting_Fixtures_Set
+
+newmtl M_Fixture_Metal
+Kd 0.5500 0.5800 0.6200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Tube_Warm
+Kd 0.9800 0.9400 0.7800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Tube_Cold
+Kd 0.8200 0.9200 0.9900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Exit_Emerald
+Kd 0.1800 0.8200 0.3800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Switch_Plastic
+Kd 0.8900 0.8700 0.8200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Emergency_Red
+Kd 0.7800 0.2200 0.2200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png

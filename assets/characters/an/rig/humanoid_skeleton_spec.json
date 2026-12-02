@@ -1,0 +1,66 @@
+{
+  "rig_type": "Humanoid Standard (Compatible with Unity Humanoid / Unreal Mannequin / Mixamo)",
+  "bind_pose": "A-Pose (Arms 45-degree angle downward for natural deformation on mobile shoulder joints)",
+  "root_motion_supported": true,
+  "bone_count_total": 38,
+  "mobile_bone_influence_limit": 4,
+  "hierarchy": {
+    "Root": {
+      "Hips": {
+        "Spine": {
+          "Spine1": {
+            "Chest": {
+              "Neck": {
+                "Head": [
+                  "Eye_L",
+                  "Eye_R",
+                  "Jaw"
+                ]
+              },
+              "Clavicle_L": {
+                "UpperArm_L": {
+                  "Forearm_L": {
+                    "Hand_L": [
+                      "Thumb_01_L",
+                      "Index_01_L",
+                      "Fingers_01_L"
+                    ]
+                  }
+                }
+              },
+              "Clavicle_R": {
+                "UpperArm_R": {
+                  "Forearm_R": {
+                    "Hand_R": [
+                      "Thumb_01_R",
+                      "Index_01_R",
+                      "Fingers_01_R"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "UpLeg_L": {
+          "Leg_L": {
+            "Foot_L": "ToeBase_L"
+          }
+        },
+        "UpLeg_R": {
+          "Leg_R": {
+            "Foot_R": "ToeBase_R"
+          }
+        },
+        "Skirt_Root_Front": [
+          "Skirt_F_01",
+          "Skirt_F_02"
+        ],
+        "Skirt_Root_Back": [
+          "Skirt_B_01",
+          "Skirt_B_02"
+        ]
+      }
+    }
+  }
+}

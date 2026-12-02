@@ -1,0 +1,88 @@
+# Multi-Material Library for Dang (Companion)
+
+newmtl M_Dang_Skin
+Kd 0.9550 0.8350 0.7650
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Dang_Hair
+Kd 0.1400 0.1300 0.1400
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Dang_Mask
+Kd 0.9650 0.9650 0.9750
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Dang_Glasses
+Kd 0.0800 0.0800 0.0900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Dang_Hoodie
+Kd 0.1550 0.1550 0.1700
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Dang_Hoodie_Dark
+Kd 0.1200 0.1200 0.1300
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Dang_Pants
+Kd 0.1150 0.1150 0.1250
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Dang_Sandals
+Kd 0.0900 0.0900 0.1000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+
+newmtl M_Dang_Backpack
+Kd 0.1350 0.1350 0.1500
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+
+newmtl M_Dang_Red_Straps
+Kd 0.5800 0.1800 0.2000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png

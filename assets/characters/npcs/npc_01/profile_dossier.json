@@ -1,0 +1,12 @@
+{
+  "npc_id": "NPC_01",
+  "full_name": "Trần Thu Hà",
+  "identity": "Nữ sinh lớp 11A2",
+  "visual_features": "Tóc đen dài buông tự nhiên, nơ đồng phục màu đỏ sẫm đặc trưng, đeo cặp chéo vai da đen.",
+  "gameplay_role": "Nhân chứng quan trọng trong hồ sơ vụ việc",
+  "lore_document": {
+    "document_type": "Hồ sơ nhân chứng - Biên bản ghi nhận số 04/TH-NCX",
+    "content": "Từng chứng kiến thầy giám thị Nam Chen-Xi giữ chìa khóa tầng hầm sau 18h00. Đã phát hiện bóng người lén lút gần phòng thực hành sinh học nhưng không dám lên tiếng vì sợ bị đe dọa.",
+    "item_clue_reward": "Mảnh giấy ghi mã tủ đồ số 14 và lịch trực đêm"
+  }
+}

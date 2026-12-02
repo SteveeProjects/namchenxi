@@ -1,0 +1,211 @@
+[
+  {
+    "file": "assets/maps/graybox/school_1f_collision_proxy.glb",
+    "sha256": "06e61f241cc0209a8af041a3640bb9df03a8814d3b312b542ea4c61213dabdd0",
+    "size_kb": 117.9,
+    "vertices": 2208,
+    "triangles": 1104,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/maps/graybox/school_1f_graybox.glb",
+    "sha256": "b48335b068c6242af27d79e252b7ef904c06b4a12be9e5c305ecd933886c0c0e",
+    "size_kb": 153.3,
+    "vertices": 2880,
+    "triangles": 1440,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/props/lighting/horror_lighting_fixtures.glb",
+    "sha256": "f8a1310486a2920f2f8a38321cf81584fb2e8f4f85a54aef9f464a4536043bee",
+    "size_kb": 16.6,
+    "vertices": 288,
+    "triangles": 144,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/props/decoration/school_atmosphere_props.glb",
+    "sha256": "40a15c361de5ad4b0507e27579d7489b761a9fb07cf265e1cd8093f276bce94a",
+    "size_kb": 24.2,
+    "vertices": 432,
+    "triangles": 216,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/props/gameplay/gameplay_and_horror_props.glb",
+    "sha256": "1cd03ba76dd07661ef7698853b8087e018d47fd94895328b38a5fe98e7ac67ad",
+    "size_kb": 29.3,
+    "vertices": 528,
+    "triangles": 264,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/props/furniture/furniture_props_kit.glb",
+    "sha256": "05930750b4ff02da8015433934e5fbc0a717d9a278387562d30671f7a4959c80",
+    "size_kb": 44.4,
+    "vertices": 816,
+    "triangles": 408,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/props/documents/collectible_dossiers_3d.glb",
+    "sha256": "bb4f8abc2b49535ef71302cc413af93d04138c70a55a06bef494673d4c4eb4dd",
+    "size_kb": 15.3,
+    "vertices": 264,
+    "triangles": 132,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/nam/model/nam_character_lowpoly.glb",
+    "sha256": "4ce1f30f84e83d526b735a2cb9d640addc255cbdf3f5728ab3f36509ad66ade4",
+    "size_kb": 224.0,
+    "vertices": 2200,
+    "triangles": 1060,
+    "rigged": true,
+    "joints": 19,
+    "animations": 3,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/an/v1/an_v1_character_lowpoly.glb",
+    "sha256": "95619f85f1c8d85abef55199ff49ea2c5a30b28baed3b24c1ceea99368b36d5b",
+    "size_kb": 161.9,
+    "vertices": 3059,
+    "triangles": 1463,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/an/v1/an_v1_rigged_animated.glb",
+    "sha256": "f7bb459d3c6be536c92a22e7be9f85946cdf8e9fe11e98b155f19189405adb3c",
+    "size_kb": 364.3,
+    "vertices": 3059,
+    "triangles": 1463,
+    "rigged": true,
+    "joints": 19,
+    "animations": 6,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/an/v2/an_v2_rigged_animated.glb",
+    "sha256": "432f7b35d1f24053820784a4d58816e69846ef68fab73f72a29d7ef708caf12c",
+    "size_kb": 524.9,
+    "vertices": 5179,
+    "triangles": 2453,
+    "rigged": true,
+    "joints": 19,
+    "animations": 6,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/an/v2/an_v2_static.glb",
+    "sha256": "7882ecea21d97a85af63282ba29714d915c2dbf5b965d2c5c7ddf0ad4206a248",
+    "size_kb": 272.9,
+    "vertices": 5179,
+    "triangles": 2453,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/characters/dang/model/dang_character_lowpoly.glb",
+    "sha256": "5504d68ce33222886d76bb7ffb0cb73b28a59beda2b6d3963d5e1e09ad37938b",
+    "size_kb": 246.7,
+    "vertices": 2212,
+    "triangles": 1064,
+    "rigged": true,
+    "joints": 19,
+    "animations": 4,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/architecture/modular_architecture_kit.glb",
+    "sha256": "a05dfa4e7bdf023b83c229b6006b5451cd2ba88e9b86db5c3b72d88ff3663b14",
+    "size_kb": 57.1,
+    "vertices": 1056,
+    "triangles": 528,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/electrical_room/electrical_control_set.glb",
+    "sha256": "82db9a1c7203c8ea029c19147eaf0b251d8561b17292b3e3dfd498cf73740c5b",
+    "size_kb": 12.8,
+    "vertices": 216,
+    "triangles": 108,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/classroom/classroom_furniture_set.glb",
+    "sha256": "41dd481198408992542d474079bbd1a0813fdfcdb1ef2edb1b05745da4c28cfa",
+    "size_kb": 28.0,
+    "vertices": 504,
+    "triangles": 252,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/administration/admin_office_set.glb",
+    "sha256": "c1dbf327f606ac736be657d681855ed756fa98cc89539f10b9d0848466641323",
+    "size_kb": 34.3,
+    "vertices": 624,
+    "triangles": 312,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/corridor/corridor_module.glb",
+    "sha256": "28ec6dd4e371c070ff407fc824a1dea9fa5ca575eaad2307be34ce87d5af1e8f",
+    "size_kb": 7.7,
+    "vertices": 120,
+    "triangles": 60,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  },
+  {
+    "file": "assets/environment/gate/school_main_gate.glb",
+    "sha256": "31b021d6eeadb03eed66d9328dc65608f01cca693364ba25bc23dc13eb4146fe",
+    "size_kb": 9.0,
+    "vertices": 144,
+    "triangles": 72,
+    "rigged": false,
+    "joints": 0,
+    "animations": 0,
+    "status": "VALIDATED"
+  }
+]

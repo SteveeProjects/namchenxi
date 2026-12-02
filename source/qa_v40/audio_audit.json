@@ -1,0 +1,155 @@
+[
+  {
+    "path": "work/source/assets/audio/nam/nam_patrol_presence_loop.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "10.584000"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/nam_detection_alert.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "4.632000"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/nam_capture_impact.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "8.304000"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/nam_patrol_footstep.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "22050",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "0.280000"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/nam_chase_tension_loop.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "6.744000"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/pcm_converted/nam_patrol_presence_loop.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "10.538685"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/pcm_converted/nam_detection_alert.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "4.586667"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/pcm_converted/nam_capture_impact.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "8.277347"
+      }
+    }
+  },
+  {
+    "path": "work/source/assets/audio/nam/pcm_converted/nam_chase_tension_loop.wav",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "6.720000"
+      }
+    }
+  }
+]

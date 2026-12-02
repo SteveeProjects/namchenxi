@@ -1,0 +1,26 @@
+# Godot 4 generated imports, shader cache and editor data
+.godot/
+.import/
+.mono/
+
+# Local export credentials, export products and temporary files
+export_credentials.cfg
+/EngineProjects/Godot4/builds/
+/EngineProjects/Unity/[Ll]ibrary/
+/EngineProjects/Unity/[Tt]emp/
+/EngineProjects/Unity/[Oo]bj/
+/EngineProjects/Unity/[Ll]ogs/
+/EngineProjects/Unity/[Uu]ser[Ss]ettings/
+/EngineProjects/Unity/Assets/ImportedSharedAssets/
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+*.ipa
+*.pck
+*.tmp
+*.temp
+*~
+.DS_Store
+Thumbs.db

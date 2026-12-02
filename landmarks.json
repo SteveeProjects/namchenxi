@@ -1,0 +1,330 @@
+{
+  "units": "metre",
+  "landmarks": [
+    {
+      "id": "south_visitor_office",
+      "name": "NHÀ TIẾP KHÁCH",
+      "chunk": "chunk_south_avenue_plaza",
+      "route": "visitor_log",
+      "origin": [
+        -20,
+        0,
+        -73
+      ],
+      "yawRadians": 0,
+      "approach": [
+        -20,
+        0,
+        -67
+      ],
+      "walkFromMap": [
+        [
+          -2,
+          0,
+          -68
+        ],
+        [
+          -2,
+          0,
+          -65.5
+        ],
+        [
+          -13,
+          0,
+          -65.5
+        ],
+        [
+          -20,
+          0,
+          -67
+        ]
+      ],
+      "doors": [
+        {
+          "outside": [
+            -20,
+            0,
+            -69.3
+          ],
+          "inside": [
+            -20,
+            0,
+            -70.7
+          ]
+        },
+        {
+          "outside": [
+            -24.59,
+            0,
+            -73.35
+          ],
+          "inside": [
+            -23.19,
+            0,
+            -73.35
+          ]
+        }
+      ],
+      "playerInteraction": [
+        -18,
+        0,
+        -74.39
+      ]
+    },
+    {
+      "id": "lakeside_observatory",
+      "name": "NHÀ QUAN SÁT VEN HỒ",
+      "chunk": "chunk_lakeside_pavilion_path",
+      "route": "lake_observation",
+      "origin": [
+        30,
+        0,
+        71.7
+      ],
+      "yawRadians": 3.141592653589793,
+      "approach": [
+        30,
+        0,
+        68
+      ],
+      "walkFromMap": [
+        [
+          18,
+          0,
+          68
+        ],
+        [
+          30,
+          0,
+          68
+        ]
+      ],
+      "doors": [
+        {
+          "outside": [
+            30,
+            0,
+            69.2
+          ],
+          "inside": [
+            30,
+            0,
+            70.6
+          ]
+        },
+        {
+          "outside": [
+            33.39,
+            0,
+            72.05
+          ],
+          "inside": [
+            31.99,
+            0,
+            72.05
+          ]
+        }
+      ],
+      "playerInteraction": [
+        28.6,
+        0,
+        71.89
+      ]
+    },
+    {
+      "id": "pump_service_workshop",
+      "name": "XƯỞNG BẢO TRÌ HỒ",
+      "chunk": "chunk_northeast_pump_station",
+      "route": "maintenance_log",
+      "origin": [
+        77,
+        0,
+        93
+      ],
+      "yawRadians": 0,
+      "approach": [
+        77,
+        0,
+        97.5
+      ],
+      "walkFromMap": [
+        [
+          78,
+          0,
+          68
+        ],
+        [
+          68,
+          0,
+          68
+        ],
+        [
+          68,
+          0,
+          97.5
+        ],
+        [
+          77,
+          0,
+          97.5
+        ]
+      ],
+      "doors": [
+        {
+          "outside": [
+            77,
+            0,
+            96.7
+          ],
+          "inside": [
+            77,
+            0,
+            95.3
+          ]
+        },
+        {
+          "outside": [
+            71.41,
+            0,
+            92.65
+          ],
+          "inside": [
+            72.81,
+            0,
+            92.65
+          ]
+        }
+      ],
+      "playerInteraction": [
+        79.5,
+        0,
+        91.61
+      ]
+    },
+    {
+      "id": "stadium_signal_station",
+      "name": "TRẠM TÍN HIỆU SÂN VẬN ĐỘNG",
+      "chunk": "chunk_stadium_track_west",
+      "route": "signal_sequence",
+      "origin": [
+        -77,
+        0,
+        96.1
+      ],
+      "yawRadians": 3.141592653589793,
+      "approach": [
+        -77,
+        0,
+        92.2
+      ],
+      "walkFromMap": [
+        [
+          -62,
+          0,
+          92
+        ],
+        [
+          -77,
+          0,
+          92.2
+        ]
+      ],
+      "doors": [
+        {
+          "outside": [
+            -77,
+            0,
+            93.4
+          ],
+          "inside": [
+            -77,
+            0,
+            94.8
+          ]
+        },
+        {
+          "outside": [
+            -72.41,
+            0,
+            96.45
+          ],
+          "inside": [
+            -73.81,
+            0,
+            96.45
+          ]
+        }
+      ],
+      "playerInteraction": [
+        -79,
+        0,
+        96.49
+      ]
+    },
+    {
+      "id": "south_dispatch_archive",
+      "name": "KHO HỒ SƠ GIAO CA",
+      "chunk": "chunk_south_avenue_plaza",
+      "route": "archive_receipt",
+      "origin": [
+        16.5,
+        0,
+        -65.5
+      ],
+      "yawRadians": 0,
+      "approach": [
+        16.5,
+        0,
+        -61.65
+      ],
+      "walkFromMap": [
+        [
+          -2,
+          0,
+          -68
+        ],
+        [
+          -2,
+          0,
+          -64.5
+        ],
+        [
+          16.5,
+          0,
+          -61.65
+        ]
+      ],
+      "doors": [
+        {
+          "outside": [
+            16.5,
+            0,
+            -62.3
+          ],
+          "inside": [
+            16.5,
+            0,
+            -63.7
+          ]
+        },
+        {
+          "outside": [
+            12.41,
+            0,
+            -65.85
+          ],
+          "inside": [
+            13.81,
+            0,
+            -65.85
+          ]
+        }
+      ],
+      "playerInteraction": [
+        18.25,
+        0,
+        -66.39
+      ]
+    }
+  ]
+}

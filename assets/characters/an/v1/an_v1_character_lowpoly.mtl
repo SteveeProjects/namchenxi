@@ -1,0 +1,232 @@
+# Material Library for An Character
+
+newmtl M_Skin
+Kd 0.9650 0.8550 0.7960
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+
+newmtl M_Hair
+Kd 0.1760 0.1410 0.1490
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+
+newmtl M_Eyes
+Kd 0.2590 0.1800 0.1490
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+
+newmtl M_Shirt
+Kd 0.9290 0.9250 0.9330
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+
+newmtl M_Navy
+Kd 0.1370 0.1610 0.2390
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+map_Kd ../../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Socks
+Kd 0.9610 0.9610 0.9690
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+
+newmtl M_Shoes
+Kd 0.1180 0.1180 0.1330
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+map_Kd ../../../materials/textures/tex_09_dark_leather_shoes.png
+
+newmtl M_Backpack
+Kd 0.1370 0.1570 0.1960
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+map_Kd ../../../materials/textures/tex_08_backpack_canvas_dark.png
+
+newmtl M_Crest
+Kd 0.8500 0.7500 0.3500
+Ka 0.2 0.2 0.2
+Ks 0.1 0.1 0.1
+Ns 10.0
+d 1.00
+illum 2

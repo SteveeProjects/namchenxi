@@ -1,0 +1,54 @@
+# Material Library for School_Atmosphere_Props_Set
+
+newmtl M_PA_Speaker
+Kd 0.4600 0.4800 0.5200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Dark_Grille
+Kd 0.1100 0.1400 0.1900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Clock_Rim
+Kd 0.1500 0.1900 0.2900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Clock_Face
+Kd 0.9500 0.9300 0.8800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Curtain_Fabric
+Kd 0.1500 0.1900 0.2900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_07_uniform_fabric_navy.png
+
+newmtl M_Sign_Plaque
+Kd 0.3200 0.2200 0.1600
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png

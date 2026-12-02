@@ -1,0 +1,36 @@
+# Material Library for Prop_School_Doors_5Variants
+
+newmtl M_Door_Wood
+Kd 0.4710 0.3180 0.2080
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Door_Frame
+Kd 0.9570 0.9370 0.8900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Door_Metal
+Kd 0.3530 0.3840 0.4310
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Door_Glass
+Kd 0.2850 0.3850 0.4650
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2

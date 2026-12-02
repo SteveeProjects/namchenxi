@@ -1,0 +1,46 @@
+# Material Library for Classroom_Furniture_Set
+
+newmtl M_Wood_Desk
+Kd 0.4800 0.3500 0.2400
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Wood_Dark
+Kd 0.3200 0.2200 0.1600
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Metal_Frame
+Kd 0.5500 0.5800 0.6200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Chalkboard
+Kd 0.1400 0.2800 0.2000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Plastic_Navy
+Kd 0.1500 0.1900 0.2900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png

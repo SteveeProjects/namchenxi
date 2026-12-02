@@ -1,0 +1,66 @@
+{
+  "browser": "156.0.8078.79",
+  "logs": [
+    "PASS splash → sharing notice → manual PC selection → main menu.",
+    "PASS camera startup distance, 250×250 movement bounds: {\"cameraDistance\":3.3499999999999996,\"fov\":66,\"bounds\":{\"x\":120,\"y\":0,\"z\":120},\"nodes\":772,\"chunks\":129}",
+    "PASS all simulation frozen under pause",
+    "PASS all simulation frozen under puzzle",
+    "PASS all simulation frozen under control chooser",
+    "PASS all simulation frozen under tools menu",
+    "PASS four new puzzles through UI, local power, items, four files, camera shutdown.",
+    "PASS optional quest hand-in grants once.",
+    "PASS complete checkpoint reload and solved puzzles cannot duplicate rewards.",
+    "PASS V39 save migration retains inventory/main quest and defaults new state.",
+    "PASS four building nav routes, lazy chunk dispose/rebuild, neighbor preload, walls/doors/LOS and nav collision sampling.",
+    "PASS localized hearing, no arbitrary tracking, witnessed/unseen hiding and character enhancements exclude Nam.",
+    "PASS capture pause and ending transition.",
+    "PASS credits text scan, development credits verified; good-ending/after-credits entry smoke.",
+    "PASS do-not-show sharing preference across a real reload.",
+    "PASS Android portrait freezes all simulation; fullscreen rejection is handled.",
+    "PASS Android viewport 740×390: renderer/FOV/DPR, canvas dimensions and >=44px touch buttons.",
+    "PASS Android viewport 800×450: renderer/FOV/DPR, canvas dimensions and >=44px touch buttons.",
+    "PASS Android viewport 640×360: renderer/FOV/DPR, canvas dimensions and >=44px touch buttons.",
+    "PASS Android viewport 740×360: renderer/FOV/DPR, canvas dimensions and >=44px touch buttons.",
+    "PASS manual PC override on Android and localStorage persistence.",
+    "PASS no JavaScript page errors, HTTP asset failures or external runtime requests."
+  ],
+  "spatial": {
+    "issues": [],
+    "report": [
+      {
+        "id": "library",
+        "routeNodes": 50,
+        "chunkChildren": 20
+      },
+      {
+        "id": "lab",
+        "routeNodes": 51,
+        "chunkChildren": 19
+      },
+      {
+        "id": "gym",
+        "routeNodes": 74,
+        "chunkChildren": 19
+      },
+      {
+        "id": "admin",
+        "routeNodes": 75,
+        "chunkChildren": 21
+      }
+    ],
+    "nodes": 772,
+    "chunks": 129
+  },
+  "initial": {
+    "cameraDistance": 3.3499999999999996,
+    "fov": 66,
+    "bounds": {
+      "x": 120,
+      "y": 0,
+      "z": 120
+    },
+    "nodes": 772,
+    "chunks": 129
+  },
+  "errors": []
+}

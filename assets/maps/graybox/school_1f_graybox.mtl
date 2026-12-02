@@ -1,0 +1,100 @@
+# Material Library for NguyenTrai_Campus_EarthYellow_School_V8
+
+newmtl M_Wall_UpperCream
+Kd 0.9060 0.8350 0.6780
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Wall_LowerEarth
+Kd 0.7250 0.6040 0.4120
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Ivory_White
+Kd 0.9570 0.9370 0.8900
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png
+
+newmtl M_Concrete_Yard
+Kd 0.5200 0.5050 0.4800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_02_concrete_gray.png
+
+newmtl M_Corridor_Tile
+Kd 0.7220 0.6900 0.6350
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_03_corridor_tile_floor.png
+
+newmtl M_Wood_Interior
+Kd 0.4710 0.3180 0.2080
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Gate_Metal
+Kd 0.3530 0.3840 0.4310
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Sign_Crimson
+Kd 0.6800 0.1300 0.1450
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Nature_Foliage
+Kd 0.1800 0.3600 0.2100
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_10_industrial_plastic.png
+
+newmtl M_Blackboard
+Kd 0.1650 0.2950 0.2200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_02_concrete_gray.png
+
+newmtl M_Roof_Terracotta
+Kd 0.6600 0.2400 0.1800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_01_old_painted_wall_cream.png

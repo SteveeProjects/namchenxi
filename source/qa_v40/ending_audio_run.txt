@@ -1,0 +1,10 @@
+PASS five original sound cues decoded in Chromium.
+PASS AudioContext suspends in Pause and resumes after closing.
+ENDING_STATES [
+  { type: 'BAD_ENDING', ok: true, finite: true },
+  { type: 'GOOD_ENDING', ok: true, finite: true },
+  { type: 'TRUE_ENDING', ok: true, finite: true },
+  { type: 'SECRET_ENDING', ok: true, finite: true }
+]
+PASS all four ending entries/camera sequences, after-credits completion and bad-ending exclusion.
+PASS chapter menu, chapter 2 state, pause → Settings in short landscape.

@@ -1,0 +1,3 @@
+[gd_scene format=3]
+; V21 Core Character Scene (Thinh.tscn) referencing ../../SharedAssets/Characters/Thinh/thinh.glb
+[node name="Thinh" type="CharacterBody3D"]

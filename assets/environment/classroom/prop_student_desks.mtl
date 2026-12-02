@@ -1,0 +1,36 @@
+# Material Library for Prop_Student_Desks_5Variants
+
+newmtl M_Wood_Honey
+Kd 0.5850 0.4150 0.2800
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Wood_Medium
+Kd 0.4710 0.3180 0.2080
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_04_dark_wood_furniture.png
+
+newmtl M_Metal_Frame
+Kd 0.3530 0.3840 0.4310
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+map_Kd ../../materials/textures/tex_05_brushed_metal.png
+
+newmtl M_Paper
+Kd 0.9650 0.9500 0.9000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2

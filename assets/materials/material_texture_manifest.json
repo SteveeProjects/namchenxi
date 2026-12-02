@@ -1,0 +1,95 @@
+{
+  "status": "LINKED_IN_MTL_AND_MANIFEST",
+  "note": "GLB models use baked Vertex Color (COLOR_0) + normalized UVs (TEXCOORD_0) for 1-draw-call mobile rendering; OBJ/MTL files and this manifest explicitly map each material to the 10 seamless 512x512 PNG textures.",
+  "mappings": [
+    {
+      "material": "M_Wall_Cream",
+      "texture_path": "assets/materials/textures/tex_01_old_painted_wall_cream.png",
+      "target_assets": [
+        "school_1f_graybox",
+        "modular_architecture_kit",
+        "corridor_module"
+      ]
+    },
+    {
+      "material": "M_Concrete_Yard / M_Metal_Cabinet",
+      "texture_path": "assets/materials/textures/tex_02_concrete_gray.png",
+      "target_assets": [
+        "school_1f_graybox",
+        "electrical_control_set"
+      ]
+    },
+    {
+      "material": "M_Corridor_Tile",
+      "texture_path": "assets/materials/textures/tex_03_corridor_tile_floor.png",
+      "target_assets": [
+        "school_1f_graybox",
+        "corridor_module"
+      ]
+    },
+    {
+      "material": "M_Wood_Desk / M_Wood_Interior",
+      "texture_path": "assets/materials/textures/tex_04_dark_wood_furniture.png",
+      "target_assets": [
+        "classroom_furniture_set",
+        "admin_office_set",
+        "furniture_props_kit"
+      ]
+    },
+    {
+      "material": "M_Metal_Frame / M_Fixture_Metal",
+      "texture_path": "assets/materials/textures/tex_05_brushed_metal.png",
+      "target_assets": [
+        "school_main_gate",
+        "electrical_control_set",
+        "horror_lighting_fixtures"
+      ]
+    },
+    {
+      "material": "M_Glass",
+      "texture_path": "assets/materials/textures/tex_06_frosted_glass.png",
+      "target_assets": [
+        "modular_architecture_kit"
+      ]
+    },
+    {
+      "material": "M_Navy / M_Wainscot_Navy / M_Dang_Hoodie / M_Nam_Polo",
+      "texture_path": "assets/materials/textures/tex_07_uniform_fabric_navy.png",
+      "target_assets": [
+        "an_v1",
+        "an_v2",
+        "dang",
+        "nam",
+        "school_atmosphere_props"
+      ]
+    },
+    {
+      "material": "M_Backpack / M_Dang_Backpack",
+      "texture_path": "assets/materials/textures/tex_08_backpack_canvas_dark.png",
+      "target_assets": [
+        "an_v1",
+        "an_v2",
+        "dang"
+      ]
+    },
+    {
+      "material": "M_Shoes / M_Dang_Sandals / M_Nam_Sneakers",
+      "texture_path": "assets/materials/textures/tex_09_dark_leather_shoes.png",
+      "target_assets": [
+        "an_v1",
+        "an_v2",
+        "dang",
+        "nam"
+      ]
+    },
+    {
+      "material": "M_Plastic_Dark / M_Chalkboard",
+      "texture_path": "assets/materials/textures/tex_10_industrial_plastic.png",
+      "target_assets": [
+        "gameplay_and_horror_props",
+        "classroom_furniture_set",
+        "admin_office_set"
+      ]
+    }
+  ]
+}

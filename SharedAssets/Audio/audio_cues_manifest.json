@@ -1,0 +1,35 @@
+{
+  "version": "V21.0",
+  "channels": [
+    "Master",
+    "Music",
+    "SFX"
+  ],
+  "cues": [
+    {
+      "id": "ambient_school_night",
+      "channel": "Music",
+      "description": "Âm thanh gió đêm sân trường & tiếng đèn huỳnh quang hành lang"
+    },
+    {
+      "id": "footstep_walk_sprint",
+      "channel": "SFX",
+      "description": "Tiếng bước chân đi bộ/chạy của An (phát tín hiệu sang Nam Hearing System)"
+    },
+    {
+      "id": "nam_heavy_patrol_step",
+      "channel": "SFX",
+      "description": "Tiếng đế giày nặng nề và chùm chìa khóa của Nam theo khoảng cách 3D"
+    },
+    {
+      "id": "door_hinge_open_locked",
+      "channel": "SFX",
+      "description": "Tiếng mở cửa bản lề và tiếng lắc tay nắm cửa khóa (kích hoạt notifyNamSoundEvent)"
+    },
+    {
+      "id": "chase_heartbeat_loop",
+      "channel": "Music",
+      "description": "Nhịp tim dồn dập khi Nam phát hiện và truy đuổi (CHASE)"
+    }
+  ]
+}

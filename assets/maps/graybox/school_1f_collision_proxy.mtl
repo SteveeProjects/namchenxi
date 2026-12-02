@@ -1,0 +1,25 @@
+# Material Library for NguyenTrai_Campus_Collision_Proxy_V8
+
+newmtl M_Collider_WalkableFloor
+Kd 0.2500 0.7200 0.3200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Collider_StaticWall
+Kd 0.8200 0.4500 0.2000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Collider_ObstacleProp
+Kd 0.6500 0.5500 0.2200
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2

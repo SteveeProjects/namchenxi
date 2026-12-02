@@ -1,0 +1,89 @@
+{
+  "project": "Trốn Thoát Khỏi Nam Chen-Xi",
+  "art_direction": "Stylized Low-Poly 3D Horror (Clean readability, atmospheric school tension)",
+  "color_palette_hex": {
+    "navy_blue": "#26304A",
+    "concrete_gray": "#757A84",
+    "ivory_cream": "#E2DDD1",
+    "dark_wood": "#523829",
+    "blue_black": "#1C2330",
+    "warm_yellow_light": "#FFF0C7",
+    "cold_white_light": "#D1EBFF"
+  },
+  "materials": [
+    {
+      "id": "M_Wall_Cream",
+      "texture": "tex_01_old_painted_wall_cream.png",
+      "roughness": 0.88,
+      "tiling": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "M_Concrete",
+      "texture": "tex_02_concrete_gray.png",
+      "roughness": 0.9,
+      "tiling": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "M_Floor_Tile",
+      "texture": "tex_03_corridor_tile_floor.png",
+      "roughness": 0.65,
+      "tiling": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "M_Wood_Furniture",
+      "texture": "tex_04_dark_wood_furniture.png",
+      "roughness": 0.72,
+      "tiling": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "M_Metal",
+      "texture": "tex_05_brushed_metal.png",
+      "roughness": 0.45,
+      "metallic": 0.65
+    },
+    {
+      "id": "M_Glass",
+      "texture": "tex_06_frosted_glass.png",
+      "roughness": 0.2,
+      "alpha": 0.65
+    },
+    {
+      "id": "M_Uniform_Navy",
+      "texture": "tex_07_uniform_fabric_navy.png",
+      "roughness": 0.85
+    },
+    {
+      "id": "M_Backpack_Canvas",
+      "texture": "tex_08_backpack_canvas_dark.png",
+      "roughness": 0.88
+    },
+    {
+      "id": "M_Shoe_Leather",
+      "texture": "tex_09_dark_leather_shoes.png",
+      "roughness": 0.55
+    },
+    {
+      "id": "M_Plastic_Props",
+      "texture": "tex_10_industrial_plastic.png",
+      "roughness": 0.6
+    }
+  ],
+  "lighting_setup_android": {
+    "ambient_mode": "Flat / Trilight (Color: #252B3B, Intensity: 0.42 - ensures paths & props remain visible in dark zones)",
+    "corridor_lights": "Baked Point/Spot Lights (#FFF0C7 Warm & #D1EBFF Cold) with 8m range",
+    "objective_highlight": "Dedicated subtle rim/spot light on keys, dossiers, and breaker boxes",
+    "realtime_light_limit": "Max 1 Real-Time Flashlight (Player) + Baked Lightmaps for static school geometry"
+  }
+}

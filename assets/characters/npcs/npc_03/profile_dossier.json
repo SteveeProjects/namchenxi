@@ -1,0 +1,12 @@
+{
+  "npc_id": "NPC_03",
+  "full_name": "Nguyễn Hoàng Yến",
+  "identity": "Nữ sinh lớp 11A4",
+  "visual_features": "Đeo kính gọng đen tròn, tóc cắt ngắn ngang vai buộc lửng tối màu, nét mặt trầm lặng.",
+  "gameplay_role": "Nắm giữ manh mối giải mã chìa khóa bí mật",
+  "lore_document": {
+    "document_type": "Trang nhật ký giải mã mật thư",
+    "content": "Ghi lại sơ đồ hệ thống camera bị ngắt kết nối có chủ đích và cuốn sổ tay chứa danh sách các nạn nhân trước đó.",
+    "item_clue_reward": "Bản đồ sơ tán thoát hiểm khẩn cấp tầng 2"
+  }
+}

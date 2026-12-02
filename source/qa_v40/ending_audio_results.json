@@ -1,0 +1,57 @@
+{
+  "audio": [
+    {
+      "name": "nam_patrol_presence_loop",
+      "duration": 10.538662131519274,
+      "channels": 2
+    },
+    {
+      "name": "nam_detection_alert",
+      "duration": 4.586643990929705,
+      "channels": 2
+    },
+    {
+      "name": "nam_capture_impact",
+      "duration": 8.27732426303855,
+      "channels": 2
+    },
+    {
+      "name": "nam_chase_tension_loop",
+      "duration": 6.72,
+      "channels": 2
+    },
+    {
+      "name": "nam_patrol_footstep",
+      "duration": 0.28,
+      "channels": 1
+    }
+  ],
+  "endings": {
+    "out": [
+      {
+        "type": "BAD_ENDING",
+        "ok": true,
+        "finite": true
+      },
+      {
+        "type": "GOOD_ENDING",
+        "ok": true,
+        "finite": true
+      },
+      {
+        "type": "TRUE_ENDING",
+        "ok": true,
+        "finite": true
+      },
+      {
+        "type": "SECRET_ENDING",
+        "ok": true,
+        "finite": true
+      }
+    ],
+    "rejectBad": true,
+    "stage": "COMPLETED",
+    "visible": true
+  },
+  "errors": []
+}

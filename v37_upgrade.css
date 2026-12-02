@@ -1,0 +1,16 @@
+#v37-objective { position:absolute; left:50%; top:174px; transform:translateX(-50%); max-width:min(78vw,420px); padding:5px 10px; background:#0c1928df; border:1px solid #c8a45c66; border-radius:8px; color:#f2dfad; font:500 11px/1.4 Inter,sans-serif; pointer-events:none; text-align:center; }
+#v37-objective:empty { display:none; }
+#v37-route-btn { min-height:40px; }
+#puzzle-modal { overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+#puzzle-modal button { min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+#pz-body { min-width:0; }
+.v37-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.v37-choices button { padding:10px; border:1px solid #778696; background:#172738; border-radius:10px; color:#f3e3c0; font:600 13px/1.4 Inter,sans-serif; cursor:pointer; }
+.v37-choices button:focus-visible { outline:2px solid #e8c975; }
+@media(max-height:540px) { #v37-objective { display:none; } }
+
+#v37-orientation-overlay { position:fixed; inset:0; z-index:10000; display:none; place-items:center; padding:24px; background:rgba(4,10,18,.96); color:#f4e7c1; text-align:center; font:600 15px/1.5 Inter,sans-serif; }
+#v37-orientation-overlay.is-visible { display:grid; }
+#v37-orientation-overlay .v37-orientation-card { max-width:340px; padding:22px 20px; border:1px solid #d4a35988; border-radius:18px; background:#101d2c; box-shadow:0 14px 45px #0008; }
+#v37-orientation-overlay .v37-orientation-icon { font-size:42px; margin-bottom:8px; }
+#v37-orientation-overlay button { margin-top:16px; min-height:44px; padding:9px 16px; border-radius:10px; border:1px solid #d4a359; background:#d4a359; color:#17202a; font-weight:800; }

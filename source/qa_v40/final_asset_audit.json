@@ -1,0 +1,15 @@
+{
+  "original_files": 418,
+  "unchanged_original_files_before_manifest_refresh": 412,
+  "modified_source_and_docs": [
+    "README.md",
+    "v37_upgrade.js",
+    "index.html",
+    "QA_REPORT.md",
+    "v38_world.js",
+    "v39_systems.js"
+  ],
+  "missing": [],
+  "embedded_media_unchanged": 39,
+  "http_files_checked_before_final_manifest": 445
+}

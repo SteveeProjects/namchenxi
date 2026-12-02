@@ -1,0 +1,145 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/puzzle_station.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(6.2, 2.6, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="CabinetMat"]
+albedo_color = Color(0.22, 0.29, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="DoorMat"]
+albedo_color = Color(0.46, 0.38, 0.23, 1)
+
+[sub_resource type="BoxMesh" id="CabinetMesh"]
+material = SubResource("CabinetMat")
+size = Vector3(0.08, 1.37, 0.81)
+
+[sub_resource type="BoxMesh" id="CabinetShelf"]
+material = SubResource("CabinetMat")
+size = Vector3(0.89, 0.08, 0.81)
+
+[sub_resource type="BoxMesh" id="CabinetSide"]
+material = SubResource("CabinetMat")
+size = Vector3(0.89, 1.37, 0.065)
+
+[sub_resource type="BoxMesh" id="CabinetDoor"]
+material = SubResource("DoorMat")
+size = Vector3(0.052, 0.63, 0.81)
+
+[sub_resource type="BoxShape3D" id="CabinetDoorCollision"]
+size = Vector3(0.052, 0.63, 0.81)
+
+[node name="PuzzleStations" type="Node3D"]
+
+[node name="Sanh_BangPhanCong" type="Marker3D" parent="."]
+position = Vector3(1.65, 0, -15.75)
+script = ExtResource("1")
+station_id = &"briefing"
+
+[node name="ThuVien_HoSo" type="Marker3D" parent="."]
+position = Vector3(-96.0, 0, -32.45)
+script = ExtResource("1")
+station_id = &"clue_library"
+
+[node name="Lab_HoSo" type="Marker3D" parent="."]
+position = Vector3(96.0, 0, -32.45)
+script = ExtResource("1")
+station_id = &"clue_lab"
+
+[node name="TheChat_HoSo" type="Marker3D" parent="."]
+position = Vector3(96.0, 0, 26.6)
+script = ExtResource("1")
+station_id = &"clue_gym"
+
+[node name="HanhChinh_Khoa" type="Marker3D" parent="."]
+position = Vector3(-96.05, 0, 31.35)
+script = ExtResource("1")
+station_id = &"keypad"
+
+[node name="HanhChinh_CauChi" type="Marker3D" parent="."]
+position = Vector3(-93.98, 0, 28.6)
+script = ExtResource("1")
+station_id = &"fuse_admin"
+on_cabinet_shelf = true
+
+[node name="ThuVien_CauChi" type="Marker3D" parent="."]
+position = Vector3(-95.6, 0, -27.0)
+script = ExtResource("1")
+station_id = &"fuse_library"
+
+[node name="TheChat_CauChi" type="Marker3D" parent="."]
+position = Vector3(95.6, 0, 31.1)
+script = ExtResource("1")
+station_id = &"fuse_gym"
+
+[node name="Lab_BangDien" type="Marker3D" parent="."]
+position = Vector3(95.9, 0, -27.2)
+script = ExtResource("1")
+station_id = &"power"
+
+[node name="ThuVien_HienVat" type="Marker3D" parent="."]
+position = Vector3(-94.22, 0, -30.2)
+script = ExtResource("1")
+station_id = &"item_library"
+
+[node name="Lab_HienVat" type="Marker3D" parent="."]
+position = Vector3(97.78, 0, -30.2)
+script = ExtResource("1")
+station_id = &"item_lab"
+
+[node name="TheChat_HienVat" type="Marker3D" parent="."]
+position = Vector3(97.78, 0, 28.8)
+script = ExtResource("1")
+station_id = &"item_gym"
+
+[node name="HanhChinh_BanDat" type="Marker3D" parent="."]
+position = Vector3(-96.2, 0, 26.2)
+script = ExtResource("1")
+station_id = &"placement"
+
+[node name="ElectricLocker" type="Node3D" parent="."]
+position = Vector3(-93.72, 0, 28.6)
+
+[node name="Back" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(0.37, 0.685, 0)
+mesh = SubResource("CabinetMesh")
+
+[node name="BottomShelf" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.075, 0.04, 0)
+mesh = SubResource("CabinetShelf")
+
+[node name="MiddleShelf" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.075, 0.84, 0)
+mesh = SubResource("CabinetShelf")
+
+[node name="Top" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.075, 1.39, 0)
+mesh = SubResource("CabinetShelf")
+
+[node name="LeftSide" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.075, 0.685, -0.373)
+mesh = SubResource("CabinetSide")
+
+[node name="RightSide" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.075, 0.685, 0.373)
+mesh = SubResource("CabinetSide")
+
+[node name="Door" type="MeshInstance3D" parent="ElectricLocker"]
+position = Vector3(-0.52, 1.11, 0)
+mesh = SubResource("CabinetDoor")
+
+[node name="Lock" type="StaticBody3D" parent="ElectricLocker/Door"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="ElectricLocker/Door/Lock"]
+shape = SubResource("CabinetDoorCollision")
+
+[node name="Exit" type="Area3D" parent="."]
+position = Vector3(0, 1.0, -97.25)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Trigger" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("ExitShape")

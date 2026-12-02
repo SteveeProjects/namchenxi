@@ -1,0 +1,33 @@
+# Material Library for Prop_Notebooks_3Variants
+
+newmtl M_Cover_Navy
+Kd 0.1450 0.2050 0.3100
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Cover_Crimson
+Kd 0.6800 0.1300 0.1450
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Cover_Leather
+Kd 0.4710 0.3180 0.2080
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2
+
+newmtl M_Pages_Block
+Kd 0.9650 0.9500 0.9000
+Ka 0.25 0.25 0.25
+Ks 0.08 0.08 0.08
+Ns 10.0
+d 1.0
+illum 2

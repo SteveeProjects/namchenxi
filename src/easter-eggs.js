@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../preview/vendor/three.module.js';
 
 const photoCount=24;
 export const albumImage=index=>new URL('../ui/art/albums/'+String(index+1).padStart(2,'0')+'.webp',import.meta.url).href;

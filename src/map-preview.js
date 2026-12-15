@@ -4,8 +4,8 @@ import {createArrival} from '../ui/arrival.js';
 import {skyFragment} from './sky-shader.js';
 import {beamHalfAngle,beamRange,hours,moonDirection} from './lighting-cycle.js';
 import {attachWalker,cellOf,playerMovement} from './walk.js';
-import * as T from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as T from '../preview/vendor/three.module.js';
+import { OrbitControls } from '../preview/vendor/controls/OrbitControls.js';
 import { loadMap } from './map-loader.js';
 
 const query=new URLSearchParams(location.search);
@@ -16,7 +16,7 @@ if(phaseUI){
   document.body.classList.add('phase01');
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';stylesheet.href=new URL('../ui/theme.css',import.meta.url).href;
-  phaseStyle=new Promise((resolve,reject)=>{stylesheet.onload=resolve;stylesheet.onerror=reject;});
+  phaseStyle=new Promise(resolve=>{stylesheet.onload=resolve;stylesheet.onerror=resolve;});
   document.head.append(stylesheet);
   const menuStatus=document.querySelector('#status');
   arrival=createArrival(menuStatus,{exploration:exploreMode});
@@ -80,7 +80,11 @@ async function preview(){
   const scene=new T.Scene();
   const mobile=matchMedia('(pointer: coarse), (max-width: 650px)').matches;
   const startsLow=phaseUI&&loadSettings().quality==='low';
-  const renderer=new T.WebGLRenderer({antialias:!mobile&&!startsLow,powerPreference:'high-performance'});
+  const canvas=document.createElement('canvas');
+  const context=canvas.getContext('webgl2',{antialias:!mobile&&!startsLow,powerPreference:'high-performance'});
+  if(!context)
+    throw new Error('Trình duyệt chưa mở được WebGL 2. Hãy thử mở game trực tiếp bằng Safari hoặc Chrome.');
+  const renderer=new T.WebGLRenderer({canvas,context,antialias:!mobile&&!startsLow,powerPreference:'high-performance'});
   renderer.domElement.setAttribute('aria-label','Khu mẫu 3D trường THPT Nguyễn Trãi');
   renderer.setPixelRatio(capture?1.22:Math.min(devicePixelRatio,mobile?1.35:2));
   renderer.outputColorSpace=T.SRGBColorSpace;

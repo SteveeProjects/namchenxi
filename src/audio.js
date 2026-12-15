@@ -1,7 +1,7 @@
 import {loadSettings} from '../ui/settings.js';
 
 const base=new URL('../assets/audio/',import.meta.url);
-let context,suspended=false,channels,config=loadSettings(),music=null,musicPending=false,musicEpoch=0,wantsMusic=false;
+let context,suspended=false,channels,config=loadSettings(),music=null,wantsMusic=false,resumeLobby=false;
 let currentVoice=null,pendingVoice=null,voiceEpoch=0,manifestPromise;
 const cooldowns=new Map(),voiceVariants=new Map(),buffers=new Map();
 let effects=0;
@@ -13,10 +13,13 @@ if(subtitle){
 }
 
 function mix(){
+  if(music){
+    music.volume=config.master*config.music*.62/10000;
+    music.muted=config.mute||!config.master||!config.music;
+  }
   if(!channels)return;
   const t=context.currentTime, gain=(name,value)=>channels[name].gain.setTargetAtTime(value,t,.09);
   gain('master',config.mute?0:config.master/100);
-  gain('music',config.music/100*(currentVoice?.72:1)*.62);
   gain('voice',config.voice/100);
   gain('sfx',config.sfx/100);
 }
@@ -26,9 +29,9 @@ function driver(){
   const Driver=window.AudioContext||window.webkitAudioContext;
   if(!Driver)return null;
   context=new Driver();
-  channels=Object.fromEntries(['master','music','voice','sfx'].map(name=>[name,context.createGain()]));
+  channels=Object.fromEntries(['master','voice','sfx'].map(name=>[name,context.createGain()]));
   channels.master.connect(context.destination);
-  for(const name of ['music','voice','sfx'])channels[name].connect(channels.master);
+  for(const name of ['voice','sfx'])channels[name].connect(channels.master);
   mix();
   return context;
 }
@@ -48,54 +51,49 @@ async function unlock(){
     const audio=driver();
     if(!audio)return;
     if(audio.state!=='running')await audio.resume();
-    if(wantsMusic)void startMusic();
   }catch{}
 }
-for(const type of ['pointerdown','keydown','click'])globalThis.addEventListener?.(type,event=>{if(event.isTrusted)void unlock();},{capture:true});
+for(const type of ['touchend','click','keydown'])globalThis.addEventListener?.(type,event=>{
+  if(!event.isTrusted)return;
+  // Safari unlocks media only when play() runs directly in the gesture.
+  if(wantsMusic)void startMusic();
+  else void unlock();
+},{capture:true,passive:true});
 function lifecycle(){
-  if(!context)return;
-  if(suspended||document.hidden){void context.suspend().catch(()=>{});return;}
-  void unlock();
+  if(suspended||document.hidden){
+    music?.pause();
+    void context?.suspend().catch(()=>{});
+    return;
+  }
+  if(wantsMusic)void startMusic();
+  else if(context)void unlock();
 }
 globalThis.document?.addEventListener('visibilitychange',lifecycle);
 globalThis.addEventListener?.('ncx-app-paused',()=>{suspended=true;lifecycle();});
 globalThis.addEventListener?.('ncx-app-resumed',()=>{suspended=false;lifecycle();});
 
 async function startMusic(){
-  if(!context||context.state!=='running'||!wantsMusic||music||musicPending||config.mute||!config.music)return;
-  musicPending=true;
-  const epoch=musicEpoch;
+  if(!wantsMusic||suspended||document.hidden||config.mute||!config.master||!config.music)return false;
+  if(!music){
+    music=new Audio(new URL('lobby.mp3',base).href);
+    music.loop=true;
+    music.preload='metadata';
+    mix();
+  }
   try{
-    const buffer=await decode('lobby.mp3');
-    if(epoch!==musicEpoch||!wantsMusic)return;
-    const source=context.createBufferSource(),fade=context.createGain();
-    source.buffer=buffer;
-    source.loop=true;
-    fade.gain.setValueAtTime(0,context.currentTime);
-    fade.gain.linearRampToValueAtTime(1,context.currentTime+.08);
-    source.connect(fade).connect(channels.music);
-    source.start();
-    music={source,fade};
-  }catch(error){console.warn('Không nghe được nhạc sảnh.',error);}
-  finally{musicPending=false;}
+    if(music.paused)await music.play();
+    return !music.paused;
+  }catch{return false;}
 }
 export function lobbyMusic(){
   wantsMusic=true;
-  if(!config.mute&&config.music){
-    try{if(driver())void decode('lobby.mp3').catch(()=>{});}catch{}
-    void unlock();
-  }
+  return startMusic();
 }
-globalThis.addEventListener?.('pageshow',event=>{if(event.persisted&&!wantsMusic&&musicEpoch)lobbyMusic();});
-export async function fadeLobby(){
+globalThis.addEventListener?.('pageshow',event=>{if(event.persisted&&resumeLobby)void lobbyMusic();});
+export function stopLobby(){
+  resumeLobby=wantsMusic;
   wantsMusic=false;
-  musicEpoch++;
-  if(!music)return;
-  const {source,fade}=music;
-  music=null;
-  fade.gain.setTargetAtTime(0,context.currentTime,.055);
-  source.stop(context.currentTime+.23);
-  await new Promise(resolve=>setTimeout(resolve,230));
+  music?.pause();
 }
 function finishVoice(entry){
   if(currentVoice!==entry)return;

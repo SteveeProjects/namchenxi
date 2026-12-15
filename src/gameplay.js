@@ -2,7 +2,7 @@ import {configureAudio,stopVoice,tone as sound,voice} from './audio.js';
 import {difficultyProfiles,trackSight} from './perception.js';
 import {paintPuzzle} from '../ui/puzzle-display.js';
 import {placeEvidence} from './game-stations.js';
-import * as T from 'three';
+import * as T from '../preview/vendor/three.module.js';
 import {beamHalfAngle,beamRange} from './lighting-cycle.js';
 import {playerMovement} from './walk.js';
 import {actor,prop,namForms,CampusRoutes} from './game-actors.js';
@@ -171,12 +171,22 @@ export async function attachGame({map,scene,camera,walker,setPower,setLighting,s
   const initialForm=select.value;
   const puzzle=createPuzzles({panel,state:proxyState(),save,grant,advance,noise:queueNoise,restorePower});
   const legacyPuzzle=createLegacyPuzzles({panel,state:proxyState(),save,grant,noise:queueNoise,sound,discovered});
+  async function loadStationObjects(){
+    const props=[...stations.values()].filter(station=>station.model);
+    const batch=matchMedia('(pointer: coarse)').matches?4:8;
+    for(let offset=0;offset<props.length;offset+=batch){
+      await Promise.all(props.slice(offset,offset+batch).map(async station=>{
+        const visual=station.model==='Legacy_Optics'?observationDevice():await prop(station.model,station.height,.44);
+        addStationObject(station,visual);
+      }));
+    }
+  }
   try{
     const [models,,hand]=await Promise.all([
       Promise.all([
         actor(initialForm,1.82),actor('dang',1.68),actor('thinh',1.72),actor('thao',1.69),
       ]),
-      Promise.all([...stations.values()].filter(s=>s.model).map(async s=>addStationObject(s,s.model==='Legacy_Optics'?observationDevice():await prop(s.model,s.height,.44)))),
+      loadStationObjects(),
       prop('Flashlight',.14),
     ]);
     [namVisual]=models;formId=initialForm;

@@ -1,5 +1,6 @@
 """Serve the standalone preview and optional review downloads locally."""
 import argparse
+import re
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -25,7 +26,40 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header('Location','/game/')
             self.end_headers()
             return None
-        return super().send_head()
+        self._audio_range = None
+        path = Path(self.translate_path(self.path))
+        match = re.fullmatch(r'bytes=(\d+)-(\d*)', self.headers.get('Range', ''))
+        if not (match and path.suffix.lower() == '.mp3' and path.is_file()):
+            return super().send_head()
+        size = path.stat().st_size
+        start = int(match[1])
+        end = min(int(match[2]) if match[2] else size - 1, size - 1)
+        if start > end:
+            self.send_response(416)
+            self.send_header('Content-Range', f'bytes */{size}')
+            self.end_headers()
+            return None
+        stream = path.open('rb')
+        stream.seek(start)
+        self._audio_range = end - start + 1
+        self.send_response(206)
+        self.send_header('Content-Type', 'audio/mpeg')
+        self.send_header('Content-Length', str(self._audio_range))
+        self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Accept-Ranges', 'bytes')
+        self.end_headers()
+        return stream
+
+    def copyfile(self, source, outputfile):
+        left = self._audio_range
+        if left is None:
+            return super().copyfile(source, outputfile)
+        while left:
+            data = source.read(min(left, 65536))
+            if not data:
+                break
+            outputfile.write(data)
+            left -= len(data)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

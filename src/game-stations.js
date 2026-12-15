@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../preview/vendor/three.module.js';
 
 const desk=new T.MeshStandardMaterial({color:0x755842,roughness:.78});
 const steel=new T.MeshStandardMaterial({color:0x343f49,roughness:.61});

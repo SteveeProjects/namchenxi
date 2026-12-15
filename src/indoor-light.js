@@ -1,4 +1,4 @@
-import {MathUtils} from 'three';
+import {MathUtils} from '../preview/vendor/three.module.js';
 
 // Use authored room extents and the two enclosed Nhà A stair shafts.
 export function shelterAt(x,y,z,rooms,buildingA){

@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from '../preview/vendor/three.module.js';
 // V36Investigation (embedded in the V54 index) and V39 soundPanel.
 export const nightStations=[
   ['night-visitor','Sổ khách Cổng Nam','building.guard.room.1.inside','Notebook',.065],

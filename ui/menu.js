@@ -1,4 +1,4 @@
-import {configureAudio,fadeLobby,lobbyMusic} from '../src/audio.js';
+import {configureAudio,stopLobby,lobbyMusic} from '../src/audio.js';
 import {wordmark,createArrival} from './arrival.js';
 import {credits,help,notice} from './legacy.js';
 import {bodyDialog,button,deviceCards,graphicsPresetButtons,icon,sectionList,settingsView,useStyle} from './components.js';
@@ -7,7 +7,7 @@ import {loadSettings,loadStory,presetSettings,read,saveKey,settingsKey,validateS
 const root=document.querySelector('#ncx-menu');
 let config=loadSettings();
 useStyle(config);
-lobbyMusic();
+void lobbyMusic();
 const save=loadStory();
 const qualityNames={auto:'Tự động',low:'Tiết kiệm',medium:'Trung bình',high:'Cao',ultra:'Ultra',custom:'Tùy chỉnh'};
 const chunkHint=radius=>radius<=1?'Nhẹ nhất · tầm tải ngắn, hợp máy yếu.':radius===2?'Khuyến nghị cho điện thoại · tải nhanh, ít lag.':radius===3?'Cân bằng cho PC · tầm nhìn tốt.':'Đẹp nhưng nặng · chỉ dùng khi máy khỏe.';
@@ -54,8 +54,9 @@ root.innerHTML=`<div class="ncx-menu-backdrop"></div><div class="ncx-menu-conten
   <nav class="ncx-menu-secondary" aria-label="Tùy chọn trò chơi">
     ${button('Cài đặt','settings','settings')}${button('Hướng dẫn','help','help')}
     ${button('Thông tin','about','info')}${button('Credits','credits','evidence')}
+    ${button('Bật nhạc sảnh','music','audio')}<output data-music-status role="status"></output>
   </nav>
-  <footer><b>V58.5 · Album sân trường</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
+  <footer><b>V58.6 · Album sân trường</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
 renderQuick();
 const modal=bodyDialog(root);
 const back=()=>modal.close();
@@ -105,7 +106,7 @@ function openSetup(mode){
     if(hint)hint.textContent=chunkHint(draft.chunkRadius);
   };
 }
-async function enterGame(mode,draft){
+function enterGame(mode,draft){
   if(mode==='new'&&loadStory()&&!write(saveKey+'.backup.phase01',read(saveKey))){
     modal.content.querySelector('[data-preload-status]').textContent='Không thể sao lưu tiến độ hiện tại. Hãy thử lại.';
     return;
@@ -114,7 +115,7 @@ async function enterGame(mode,draft){
   modal.close();
   const loading=document.createElement('section');
   loading.setAttribute('role','status');root.append(loading);createArrival(loading,{exploration:mode==='exploration'});
-  await fadeLobby();
+  stopLobby();
   location.assign(mode==='exploration'?'../preview/?mode=exploration':'../preview/?game=1&phase=1&play='+mode);
 }
 function show(title,html,close=back){
@@ -173,10 +174,18 @@ root.addEventListener('click',e=>{
         if(action==='story'){back();root.querySelector('[data-action="new"]').click();}
         if(action==='exploration')enterGame('exploration',config);
       };break;
+    case 'music':{
+      const status=root.querySelector('[data-music-status]');
+      if(config.mute||!config.master||!config.music){
+        persist({...config,mute:false,master:config.master||100,music:config.music||65});
+      }
+      void lobbyMusic().then(playing=>{status.textContent=playing?'Đang phát nhạc sảnh.':'Không phát được nhạc. Thử chạm lại.';});
+      break;
+    }
     case 'settings':settingsView(modal,config,s=>{config=s;useStyle(s);configureAudio(s);renderQuick();},back);break;
     case 'help':show('Hướng dẫn',sectionList(help));break;
     case 'credits':
-      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V58.5</span></div>');break;
+      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V58.6</span></div>');break;
     case 'about':
       show('Thông tin game','<img class="ncx-game-cover" src="../ui/art/ncx-cover.webp" alt="Trốn Thoát Khỏi Nam Chen-Xi" width="1280" height="720">'+sectionList([
         ['Trốn Thoát Khỏi Nam Chen-Xi','Game phiêu lưu, hài hước và giải đố. An tìm manh mối và tìm đường rời trường THPT Nguyễn Trãi.'],

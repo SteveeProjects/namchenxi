@@ -1,7 +1,7 @@
 import {shelterAt} from './indoor-light.js';
 import {hours,sampleLighting} from './lighting-cycle.js';
-import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as T from '../preview/vendor/three.module.js';
+import { GLTFLoader } from '../preview/vendor/loaders/GLTFLoader.js';
 import { compileMap } from './recipe.js';
 import { buildChunk, gltfPrototype } from './geometry.js';
 

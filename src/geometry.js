@@ -1,5 +1,5 @@
-import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as T from '../preview/vendor/three.module.js';
+import { mergeGeometries } from '../preview/vendor/utils/BufferGeometryUtils.js';
 
 const UP=new T.Vector3(0,1,0);
 const WHITE=new T.Color(1,1,1);

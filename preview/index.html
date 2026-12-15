@@ -7,9 +7,6 @@
 <link rel="icon" href="../assets/textures/school-logo.png">
 <link rel="stylesheet" href="./preview.css">
 <link rel="stylesheet" href="./game.css">
-<script type="importmap">
-{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
-</script>
 </head>
 <body>
 <main id="viewer" aria-label="Bản xem khuôn viên 3D">
@@ -133,6 +130,17 @@
   <div id="metrics" aria-label="Thống kê WebGL"></div>
   <div id="status" role="status">Đang tải khu mẫu 3D…</div>
 </main>
-<script type="module" src="../src/map-preview.js"></script>
+<script type="module">
+import('../src/map-preview.js').catch(error=>{
+  const status=document.querySelector('#status');
+  status.hidden=false;
+  status.textContent='Không tải được game. Hãy mở bằng Safari hoặc Chrome đã cập nhật và tải lại trang. ';
+  const link=document.createElement('a');
+  link.href='../game/';
+  link.textContent='Về menu chính';
+  status.append(link);
+  console.error(error);
+});
+</script>
 </body>
 </html>

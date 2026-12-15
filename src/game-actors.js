@@ -1,6 +1,6 @@
-import * as T from 'three';
-import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as T from '../preview/vendor/three.module.js';
+import {clone as cloneRig} from '../preview/vendor/utils/SkeletonUtils.js';
+import {GLTFLoader} from '../preview/vendor/loaders/GLTFLoader.js';
 import {WalkSurface,cellOf,indexDoors} from './walk.js';
 
 const loader=new GLTFLoader(),cache=new Map(),propBounds=new WeakMap();

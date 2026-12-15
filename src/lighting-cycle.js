@@ -1,4 +1,4 @@
-import {Color,Vector3,MathUtils} from 'three';
+import {Color,Vector3,MathUtils} from '../preview/vendor/three.module.js';
 export const beamRange=24,beamHalfAngle=Math.PI/8;
 
 const frames=[

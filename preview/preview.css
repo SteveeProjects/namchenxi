@@ -1,0 +1,54 @@
+:root {
+  font: 14px/1.35 system-ui, sans-serif;
+  color: #f1ebdc;
+  color-scheme: dark;
+  --panel: #172321ee;
+  --line: #81908770;
+  --accent: #ebcf92;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #1c2428; }
+#viewer, #viewport { position: fixed; inset: 0; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.heading, .tools, #metrics, #panel, #status {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 10px 27px #1119;
+}
+.heading { position: fixed; top: 18px; left: 18px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.heading img { border-radius: 50%; }
+h1 { font: 600 22px/1.15 Georgia, serif; margin: 0; }
+p { font-size: 12px; margin: 3px 0 0; color: #d9ceb4; }
+.tools { position: fixed; right: 18px; top: 18px; padding: 14px; width: 274px; max-height: calc(100dvh - 105px); overflow: auto; }
+fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 6px; font-size: 12px; color: #e8d7b2; }
+.buttons, .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+button { font: inherit; cursor: pointer; color: inherit; background: #2d3835; border: 1px solid #81908760; padding: 6px 8px; min-height: 34px; border-radius: 5px; }
+button[aria-pressed="true"] { background: #5b5136; border-color: #c5a461; color: #fff1cc; }
+button:hover { border-color: #eacb8b; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label { font-size: 12px; white-space: nowrap; display: flex; align-items: center; gap: 4px; min-height: 26px; cursor: pointer; }
+input { accent-color: #e5c98f; }
+.footer { border-top: 1px solid var(--line); padding-top: 9px; color: #d3d0c2; font-size: 11px; display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+a { color: #f4d89b; text-underline-offset: 3px; }
+#metrics { position: fixed; left: 18px; bottom: 18px; padding: 8px 12px; color: #eadcbf; font-variant-numeric: tabular-nums; font-size: 12px; }
+#panel { position: fixed; right: 18px; bottom: 18px; padding: 8px 14px; }
+#status { position: fixed; left: 50%; top: 49%; transform: translate(-50%,-50%); padding: 14px 20px; width: max-content; max-width: 88vw; }
+[hidden] { display: none !important; }
+html.capture .heading, html.capture .tools, html.capture #panel, html.capture #metrics { display: none; }
+@media (max-width: 650px) {
+  .heading { top: 10px; left: 10px; }
+  .heading h1 { font-size: 19px; }
+  .tools { top: auto; bottom: 61px; right: 10px; width: min(274px,calc(100% - 20px)); max-height: calc(100dvh - 140px); }
+  #metrics { bottom: 12px; left: 10px; max-width: calc(100% - 121px); }
+  #panel { right: 10px; bottom: 12px; min-height: 40px; }
+  button { min-height: 40px; }
+}
+
+.tools{overflow:auto;max-height:82dvh}.tools small{display:block;margin:.4em 0}
+#walk-ui{position:fixed;bottom:16px;left:16px;right:16px;z-index:4;display:flex;align-items:end;justify-content:space-between;pointer-events:none}#walk-ui button{pointer-events:auto}#stick{border-radius:50%;width:86px;height:86px;touch-action:none;background:#23382ac9;font-size:30px}#walk-ui[hidden]{display:none}
+#campus-time{width:100%;margin:8px 0}#campus-time-label{margin-left:auto;font-variant-numeric:tabular-nums}#power-state{display:block;margin:0 0 8px;color:#ffe2ab}#walk-ui>div{max-width:calc(100% - 95px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}button:disabled{opacity:.48;cursor:default}
+#walk-power{flex-basis:100%;text-align:right;color:#ffe5b5;text-shadow:0 1px 3px #000}
+#walk{position:fixed;left:16px;bottom:56px;z-index:3;padding:9px 22px;font-weight:700;color:#17211a;background:#f0d09a;min-height:44px}
+html.capture #walk,body.walking #walk,body.walking #panel,body.walking #metrics,body.walking .heading{display:none}
+#walk-ui{bottom:max(16px,env(safe-area-inset-bottom))}
+@media(max-width:650px){#walk{bottom:max(60px,calc(env(safe-area-inset-bottom) + 54px));left:10px}#walk-ui button{min-height:42px}#walk-ui #stick{width:78px;height:78px}}

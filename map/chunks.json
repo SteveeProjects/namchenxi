@@ -1,0 +1,2916 @@
+[
+  {
+    "id": "site.ground",
+    "bounds": [
+      [
+        -125,
+        -0.88,
+        -125
+      ],
+      [
+        125,
+        0.01,
+        125
+      ]
+    ]
+  },
+  {
+    "id": "site.court",
+    "bounds": [
+      [
+        -34,
+        0,
+        -23
+      ],
+      [
+        34,
+        11,
+        87
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "site.gate",
+    "bounds": [
+      [
+        -125,
+        -0.1,
+        90
+      ],
+      [
+        125,
+        10,
+        138.38
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ],
+    "offset": [
+      0,
+      60
+    ]
+  },
+  {
+    "id": "site.gate.roof",
+    "bounds": [
+      [
+        -5.4,
+        4.51,
+        116.48
+      ],
+      [
+        5.4,
+        5.5,
+        119.12
+      ]
+    ],
+    "roof": true,
+    "dependencies": [
+      "site.gate"
+    ],
+    "offset": [
+      0,
+      60
+    ]
+  },
+  {
+    "id": "A.portico.roof",
+    "bounds": [
+      [
+        -4.81,
+        3.55,
+        -23.54
+      ],
+      [
+        4.81,
+        4.3,
+        -20.58
+      ]
+    ],
+    "roof": true,
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "site.edge",
+    "bounds": [
+      [
+        -259,
+        -0.6,
+        -247
+      ],
+      [
+        259,
+        29,
+        247
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "A.roof",
+    "bounds": [
+      [
+        -34,
+        10.65,
+        -37.2
+      ],
+      [
+        34,
+        14.7,
+        -21.3
+      ]
+    ],
+    "roof": true
+  },
+  {
+    "id": "A.11A2",
+    "level": 2,
+    "bounds": [
+      [
+        0.2,
+        3.76,
+        -36.2
+      ],
+      [
+        9.2,
+        7.17,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A.L1",
+    "level": 1,
+    "bounds": [
+      [
+        -33.4,
+        -0.04000000000000001,
+        -38.5
+      ],
+      [
+        36.2,
+        3.77,
+        -20.6
+      ]
+    ]
+  },
+  {
+    "id": "A1.bay1.interior",
+    "level": 1,
+    "bounds": [
+      [
+        -26.8,
+        0.16,
+        -36.2
+      ],
+      [
+        -17.8,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A1.bay2.interior",
+    "level": 1,
+    "bounds": [
+      [
+        -17.8,
+        0.16,
+        -36.2
+      ],
+      [
+        -8.8,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A1.bay3.interior",
+    "level": 1,
+    "bounds": [
+      [
+        -8.8,
+        0.16,
+        -36.2
+      ],
+      [
+        0.2,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A1.bay4.interior",
+    "level": 1,
+    "bounds": [
+      [
+        0.2,
+        0.16,
+        -36.2
+      ],
+      [
+        9.2,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A1.bay5.interior",
+    "level": 1,
+    "bounds": [
+      [
+        9.2,
+        0.16,
+        -36.2
+      ],
+      [
+        18.2,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A1.bay6.interior",
+    "level": 1,
+    "bounds": [
+      [
+        18.2,
+        0.16,
+        -36.2
+      ],
+      [
+        26.8,
+        3.6100000000000003,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1"
+    ]
+  },
+  {
+    "id": "A.CT2.1",
+    "level": 1,
+    "bounds": [
+      [
+        27.03,
+        -0.07,
+        -34.15
+      ],
+      [
+        32.76,
+        4.76,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1",
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A.CT1.1",
+    "level": 1,
+    "bounds": [
+      [
+        -32.76,
+        -0.07,
+        -34.15
+      ],
+      [
+        -27.03,
+        4.76,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L1",
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A.L2",
+    "level": 2,
+    "bounds": [
+      [
+        -33.4,
+        3.5599999999999996,
+        -38.5
+      ],
+      [
+        36.2,
+        7.369999999999999,
+        -21.3
+      ]
+    ]
+  },
+  {
+    "id": "A2.bay1.interior",
+    "level": 2,
+    "bounds": [
+      [
+        -26.8,
+        3.76,
+        -36.2
+      ],
+      [
+        -17.8,
+        7.21,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A2.bay2.interior",
+    "level": 2,
+    "bounds": [
+      [
+        -17.8,
+        3.76,
+        -36.2
+      ],
+      [
+        -8.8,
+        7.21,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A2.bay3.interior",
+    "level": 2,
+    "bounds": [
+      [
+        -8.8,
+        3.76,
+        -36.2
+      ],
+      [
+        0.2,
+        7.21,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A2.bay5.interior",
+    "level": 2,
+    "bounds": [
+      [
+        9.2,
+        3.76,
+        -36.2
+      ],
+      [
+        18.2,
+        7.21,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A2.bay6.interior",
+    "level": 2,
+    "bounds": [
+      [
+        18.2,
+        3.76,
+        -36.2
+      ],
+      [
+        26.8,
+        7.21,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2"
+    ]
+  },
+  {
+    "id": "A.CT2.2",
+    "level": 2,
+    "bounds": [
+      [
+        27.03,
+        3.53,
+        -34.15
+      ],
+      [
+        32.76,
+        8.36,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2",
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A.CT1.2",
+    "level": 2,
+    "bounds": [
+      [
+        -32.76,
+        3.53,
+        -34.15
+      ],
+      [
+        -27.03,
+        8.36,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L2",
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A.L3",
+    "level": 3,
+    "bounds": [
+      [
+        -33.4,
+        7.16,
+        -38.5
+      ],
+      [
+        36.2,
+        10.97,
+        -21.3
+      ]
+    ]
+  },
+  {
+    "id": "A3.bay1.interior",
+    "level": 3,
+    "bounds": [
+      [
+        -26.8,
+        7.36,
+        -36.2
+      ],
+      [
+        -17.8,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A3.bay2.interior",
+    "level": 3,
+    "bounds": [
+      [
+        -17.8,
+        7.36,
+        -36.2
+      ],
+      [
+        -8.8,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A3.bay3.interior",
+    "level": 3,
+    "bounds": [
+      [
+        -8.8,
+        7.36,
+        -36.2
+      ],
+      [
+        0.2,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A3.bay4.interior",
+    "level": 3,
+    "bounds": [
+      [
+        0.2,
+        7.36,
+        -36.2
+      ],
+      [
+        9.2,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A3.bay5.interior",
+    "level": 3,
+    "bounds": [
+      [
+        9.2,
+        7.36,
+        -36.2
+      ],
+      [
+        18.2,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "A3.bay6.interior",
+    "level": 3,
+    "bounds": [
+      [
+        18.2,
+        7.36,
+        -36.2
+      ],
+      [
+        26.8,
+        10.81,
+        -26.05
+      ]
+    ],
+    "dependencies": [
+      "A.L3"
+    ]
+  },
+  {
+    "id": "building.B",
+    "bounds": [
+      [
+        -106,
+        -0.22,
+        51
+      ],
+      [
+        -71,
+        3.77,
+        69
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.B.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -106,
+        2.774,
+        51
+      ],
+      [
+        -71,
+        5.75,
+        69
+      ]
+    ],
+    "dependencies": [
+      "building.B"
+    ]
+  },
+  {
+    "id": "building.B.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -104.8,
+        0,
+        52.2
+      ],
+      [
+        -88.5,
+        3.65,
+        67.14
+      ]
+    ],
+    "dependencies": [
+      "building.B"
+    ]
+  },
+  {
+    "id": "building.B.room.2.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -88.5,
+        0,
+        52.2
+      ],
+      [
+        -72.2,
+        3.65,
+        67.14
+      ]
+    ],
+    "dependencies": [
+      "building.B"
+    ]
+  },
+  {
+    "id": "building.library",
+    "bounds": [
+      [
+        -101,
+        -0.22,
+        11
+      ],
+      [
+        -71,
+        4.7700000000000005,
+        36
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.library.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -101,
+        3.5340000000000003,
+        11
+      ],
+      [
+        -71,
+        6.75,
+        36
+      ]
+    ],
+    "dependencies": [
+      "building.library"
+    ]
+  },
+  {
+    "id": "building.library.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -99.8,
+        0,
+        12.2
+      ],
+      [
+        -81.30799999999999,
+        4.65,
+        34.14
+      ]
+    ],
+    "dependencies": [
+      "building.library"
+    ]
+  },
+  {
+    "id": "building.library.room.2.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -81.30799999999999,
+        0,
+        12.2
+      ],
+      [
+        -72.2,
+        4.65,
+        34.14
+      ]
+    ],
+    "dependencies": [
+      "building.library"
+    ]
+  },
+  {
+    "id": "building.gym",
+    "bounds": [
+      [
+        61,
+        -0.22,
+        -115
+      ],
+      [
+        107,
+        7.2700000000000005,
+        -84
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.gym.roof",
+    "roof": true,
+    "bounds": [
+      [
+        61,
+        5.434,
+        -115
+      ],
+      [
+        107,
+        9.25,
+        -84
+      ]
+    ],
+    "dependencies": [
+      "building.gym"
+    ]
+  },
+  {
+    "id": "building.gym.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        62.2,
+        0,
+        -113.8
+      ],
+      [
+        105.8,
+        7.15,
+        -85.86
+      ]
+    ],
+    "dependencies": [
+      "building.gym"
+    ]
+  },
+  {
+    "id": "building.medical",
+    "bounds": [
+      [
+        -71,
+        -0.22,
+        51
+      ],
+      [
+        -57,
+        3.5,
+        69
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.medical.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -71,
+        2.5688,
+        51
+      ],
+      [
+        -57,
+        5.48,
+        69
+      ]
+    ],
+    "dependencies": [
+      "building.medical"
+    ]
+  },
+  {
+    "id": "building.medical.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -69.8,
+        0,
+        52.2
+      ],
+      [
+        -58.2,
+        3.38,
+        67.14
+      ]
+    ],
+    "dependencies": [
+      "building.medical"
+    ]
+  },
+  {
+    "id": "building.guard",
+    "bounds": [
+      [
+        11,
+        -0.22,
+        107
+      ],
+      [
+        21,
+        3.22,
+        116
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.guard.roof",
+    "roof": true,
+    "bounds": [
+      [
+        11,
+        2.3560000000000003,
+        107
+      ],
+      [
+        21,
+        5.2,
+        116
+      ]
+    ],
+    "dependencies": [
+      "building.guard"
+    ]
+  },
+  {
+    "id": "building.guard.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        12.2,
+        0,
+        108.2
+      ],
+      [
+        19.8,
+        3.1,
+        114.14
+      ]
+    ],
+    "dependencies": [
+      "building.guard"
+    ]
+  },
+  {
+    "id": "building.storage",
+    "bounds": [
+      [
+        -109,
+        -0.22,
+        -81
+      ],
+      [
+        -81,
+        3.87,
+        -68
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.storage.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -109,
+        2.85,
+        -81
+      ],
+      [
+        -81,
+        5.85,
+        -68
+      ]
+    ],
+    "dependencies": [
+      "building.storage"
+    ]
+  },
+  {
+    "id": "building.storage.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -107.8,
+        0,
+        -79.8
+      ],
+      [
+        -95,
+        3.75,
+        -69.86
+      ]
+    ],
+    "dependencies": [
+      "building.storage"
+    ]
+  },
+  {
+    "id": "building.storage.room.2.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -95,
+        0,
+        -79.8
+      ],
+      [
+        -82.2,
+        3.75,
+        -69.86
+      ]
+    ],
+    "dependencies": [
+      "building.storage"
+    ]
+  },
+  {
+    "id": "building.technical",
+    "bounds": [
+      [
+        -109,
+        -0.22,
+        -111
+      ],
+      [
+        -78,
+        4.2700000000000005,
+        -87
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.technical.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -109,
+        3.1540000000000004,
+        -111
+      ],
+      [
+        -78,
+        6.25,
+        -87
+      ]
+    ],
+    "dependencies": [
+      "building.technical"
+    ]
+  },
+  {
+    "id": "building.technical.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        -107.8,
+        0,
+        -109.8
+      ],
+      [
+        -79.2,
+        4.15,
+        -88.86
+      ]
+    ],
+    "dependencies": [
+      "building.technical"
+    ]
+  },
+  {
+    "id": "building.hall",
+    "bounds": [
+      [
+        63,
+        -0.22,
+        -73
+      ],
+      [
+        105,
+        5.5200000000000005,
+        -41
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.hall.roof",
+    "roof": true,
+    "bounds": [
+      [
+        63,
+        4.104,
+        -73
+      ],
+      [
+        105,
+        7.5,
+        -41
+      ]
+    ],
+    "dependencies": [
+      "building.hall"
+    ]
+  },
+  {
+    "id": "building.hall.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        64.2,
+        0,
+        -71.8
+      ],
+      [
+        94.29599999999999,
+        5.4,
+        -42.86
+      ]
+    ],
+    "dependencies": [
+      "building.hall"
+    ]
+  },
+  {
+    "id": "building.hall.room.2.interior",
+    "interior": true,
+    "bounds": [
+      [
+        94.29599999999999,
+        0,
+        -71.8
+      ],
+      [
+        103.8,
+        5.4,
+        -42.86
+      ]
+    ],
+    "dependencies": [
+      "building.hall"
+    ]
+  },
+  {
+    "id": "building.canteen",
+    "bounds": [
+      [
+        60,
+        -0.22,
+        13
+      ],
+      [
+        100,
+        3.87,
+        36
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.canteen.roof",
+    "roof": true,
+    "bounds": [
+      [
+        60,
+        2.85,
+        13
+      ],
+      [
+        100,
+        5.85,
+        36
+      ]
+    ],
+    "dependencies": [
+      "building.canteen"
+    ]
+  },
+  {
+    "id": "building.canteen.room.1.interior",
+    "interior": true,
+    "bounds": [
+      [
+        61.2,
+        0,
+        14.2
+      ],
+      [
+        85.264,
+        3.75,
+        34.14
+      ]
+    ],
+    "dependencies": [
+      "building.canteen"
+    ]
+  },
+  {
+    "id": "building.canteen.room.2.interior",
+    "interior": true,
+    "bounds": [
+      [
+        85.264,
+        0,
+        14.2
+      ],
+      [
+        98.8,
+        3.75,
+        34.14
+      ]
+    ],
+    "dependencies": [
+      "building.canteen"
+    ]
+  },
+  {
+    "id": "building.parking",
+    "bounds": [
+      [
+        54,
+        -0.2,
+        93
+      ],
+      [
+        111,
+        5.2,
+        109
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "garden.sw",
+    "bounds": [
+      [
+        -86,
+        -0.2,
+        -45
+      ],
+      [
+        -64,
+        11,
+        -15
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ],
+    "offset": [
+      -20,
+      -67
+    ]
+  },
+  {
+    "id": "walkway.east",
+    "bounds": [
+      [
+        35,
+        -0.2,
+        -15
+      ],
+      [
+        41,
+        5,
+        28
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "walkway.west",
+    "bounds": [
+      [
+        -65,
+        -0.2,
+        -11
+      ],
+      [
+        -59,
+        5,
+        37
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.student-parking",
+    "bounds": [
+      [
+        -110,
+        -0.2,
+        93
+      ],
+      [
+        -59,
+        5.2,
+        109
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "site.pond",
+    "bounds": [
+      [
+        -2.8,
+        -1.5,
+        -57
+      ],
+      [
+        14,
+        7,
+        -42
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "court.sports",
+    "bounds": [
+      [
+        -55,
+        -0.2,
+        -118
+      ],
+      [
+        43,
+        8,
+        -71
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "gate.side",
+    "bounds": [
+      [
+        121,
+        -0.2,
+        -30
+      ],
+      [
+        126,
+        6.2,
+        -22
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ],
+    "offset": [
+      55,
+      0
+    ]
+  },
+  {
+    "id": "campus.perimeter",
+    "bounds": [
+      [
+        -125.4,
+        -0.2,
+        -125.4
+      ],
+      [
+        125.4,
+        3,
+        125.4
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "walkway.east.roof",
+    "roof": true,
+    "bounds": [
+      [
+        35.8,
+        3.09,
+        -14.2
+      ],
+      [
+        40.2,
+        4.37,
+        27.2
+      ]
+    ],
+    "dependencies": [
+      "walkway.east"
+    ]
+  },
+  {
+    "id": "walkway.west.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -64.2,
+        3.09,
+        -10.2
+      ],
+      [
+        -59.8,
+        4.37,
+        36.2
+      ]
+    ],
+    "dependencies": [
+      "walkway.west"
+    ]
+  },
+  {
+    "id": "building.parking.roof",
+    "roof": true,
+    "bounds": [
+      [
+        54.8,
+        3.09,
+        93.8
+      ],
+      [
+        110.2,
+        4.37,
+        108.2
+      ]
+    ],
+    "dependencies": [
+      "building.parking"
+    ]
+  },
+  {
+    "id": "building.student-parking.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -109.2,
+        3.09,
+        93.8
+      ],
+      [
+        -59.8,
+        4.37,
+        108.2
+      ]
+    ],
+    "dependencies": [
+      "building.student-parking"
+    ]
+  },
+  {
+    "id": "gate.side.roof",
+    "roof": true,
+    "bounds": [
+      [
+        123.87,
+        3.14,
+        -26.39
+      ],
+      [
+        125.53,
+        3.96,
+        -19.61
+      ]
+    ],
+    "dependencies": [
+      "gate.side"
+    ],
+    "offset": [
+      55,
+      0
+    ]
+  },
+  {
+    "id": "site.pond.roof",
+    "roof": true,
+    "bounds": [
+      [
+        8.1,
+        2.5,
+        -49.2
+      ],
+      [
+        13.1,
+        5,
+        -43.4
+      ]
+    ],
+    "dependencies": [
+      "site.pond"
+    ]
+  },
+  {
+    "id": "site.circulation",
+    "bounds": [
+      [
+        -125,
+        -0.2,
+        -125
+      ],
+      [
+        125,
+        10,
+        125
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "garden.sw.shelter.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -81.03,
+        2.98,
+        -33.84
+      ],
+      [
+        -75.47,
+        4.2,
+        -28.86
+      ]
+    ],
+    "dependencies": [
+      "garden.sw"
+    ],
+    "offset": [
+      -20,
+      -67
+    ]
+  },
+  {
+    "id": "building.C.L1",
+    "level": 1,
+    "bounds": [
+      [
+        -55.4,
+        -0.09,
+        -31.4
+      ],
+      [
+        -36.6,
+        3.81,
+        41.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.C.L1.r0.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        -55,
+        0.16,
+        -19
+      ],
+      [
+        -40,
+        3.71,
+        -7.199999999999999
+      ]
+    ],
+    "dependencies": [
+      "building.C.L1"
+    ]
+  },
+  {
+    "id": "building.C.L1.r1.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        -55,
+        0.16,
+        -7.199999999999999
+      ],
+      [
+        -40,
+        3.71,
+        4.600000000000001
+      ]
+    ],
+    "dependencies": [
+      "building.C.L1"
+    ]
+  },
+  {
+    "id": "building.C.L1.r2.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        -55,
+        0.16,
+        4.600000000000001
+      ],
+      [
+        -40,
+        3.71,
+        16.4
+      ]
+    ],
+    "dependencies": [
+      "building.C.L1"
+    ]
+  },
+  {
+    "id": "building.C.L1.r3.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        -55,
+        0.16,
+        16.4
+      ],
+      [
+        -40,
+        3.71,
+        28.200000000000003
+      ]
+    ],
+    "dependencies": [
+      "building.C.L1"
+    ]
+  },
+  {
+    "id": "building.C.L1.r4.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        -55,
+        0.16,
+        28.200000000000003
+      ],
+      [
+        -40,
+        3.71,
+        40
+      ]
+    ],
+    "dependencies": [
+      "building.C.L1"
+    ]
+  },
+  {
+    "id": "building.C.L2",
+    "level": 2,
+    "bounds": [
+      [
+        -55.4,
+        3.5100000000000002,
+        -31.4
+      ],
+      [
+        -36.6,
+        7.41,
+        41.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.C.L2.r0.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        -55,
+        3.7600000000000002,
+        -19
+      ],
+      [
+        -40,
+        7.3100000000000005,
+        -7.199999999999999
+      ]
+    ],
+    "dependencies": [
+      "building.C.L2"
+    ]
+  },
+  {
+    "id": "building.C.L2.r1.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        -55,
+        3.7600000000000002,
+        -7.199999999999999
+      ],
+      [
+        -40,
+        7.3100000000000005,
+        4.600000000000001
+      ]
+    ],
+    "dependencies": [
+      "building.C.L2"
+    ]
+  },
+  {
+    "id": "building.C.L2.r2.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        -55,
+        3.7600000000000002,
+        4.600000000000001
+      ],
+      [
+        -40,
+        7.3100000000000005,
+        16.4
+      ]
+    ],
+    "dependencies": [
+      "building.C.L2"
+    ]
+  },
+  {
+    "id": "building.C.L2.r3.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        -55,
+        3.7600000000000002,
+        16.4
+      ],
+      [
+        -40,
+        7.3100000000000005,
+        28.200000000000003
+      ]
+    ],
+    "dependencies": [
+      "building.C.L2"
+    ]
+  },
+  {
+    "id": "building.C.L2.r4.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        -55,
+        3.7600000000000002,
+        28.200000000000003
+      ],
+      [
+        -40,
+        7.3100000000000005,
+        40
+      ]
+    ],
+    "dependencies": [
+      "building.C.L2"
+    ]
+  },
+  {
+    "id": "building.C.L3",
+    "level": 3,
+    "bounds": [
+      [
+        -55.4,
+        7.11,
+        -31.4
+      ],
+      [
+        -36.6,
+        11.01,
+        41.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.C.L3.r0.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        -55,
+        7.36,
+        -19
+      ],
+      [
+        -40,
+        10.91,
+        -7.199999999999999
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.C.L3.r1.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        -55,
+        7.36,
+        -7.199999999999999
+      ],
+      [
+        -40,
+        10.91,
+        4.600000000000001
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.C.L3.r2.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        -55,
+        7.36,
+        4.600000000000001
+      ],
+      [
+        -40,
+        10.91,
+        16.4
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.C.L3.r3.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        -55,
+        7.36,
+        16.4
+      ],
+      [
+        -40,
+        10.91,
+        28.200000000000003
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.C.L3.r4.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        -55,
+        7.36,
+        28.200000000000003
+      ],
+      [
+        -40,
+        10.91,
+        40
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.C.roof",
+    "roof": true,
+    "bounds": [
+      [
+        -55.8,
+        10.8,
+        -31.8
+      ],
+      [
+        -36.2,
+        14.200000000000001,
+        40.8
+      ]
+    ],
+    "dependencies": [
+      "building.C.L3"
+    ]
+  },
+  {
+    "id": "building.admin.L1",
+    "level": 1,
+    "bounds": [
+      [
+        47.6,
+        -0.09,
+        47.6
+      ],
+      [
+        65.4,
+        3.81,
+        81.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.admin.L1.r0.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        48,
+        0.16,
+        60
+      ],
+      [
+        62,
+        3.71,
+        70
+      ]
+    ],
+    "dependencies": [
+      "building.admin.L1"
+    ]
+  },
+  {
+    "id": "building.admin.L1.r1.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        48,
+        0.16,
+        70
+      ],
+      [
+        62,
+        3.71,
+        80
+      ]
+    ],
+    "dependencies": [
+      "building.admin.L1"
+    ]
+  },
+  {
+    "id": "building.admin.L2",
+    "level": 2,
+    "bounds": [
+      [
+        47.6,
+        3.5100000000000002,
+        47.6
+      ],
+      [
+        65.4,
+        7.41,
+        81.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.admin.L2.r0.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        48,
+        3.7600000000000002,
+        60
+      ],
+      [
+        62,
+        7.3100000000000005,
+        70
+      ]
+    ],
+    "dependencies": [
+      "building.admin.L2"
+    ]
+  },
+  {
+    "id": "building.admin.L2.r1.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        48,
+        3.7600000000000002,
+        70
+      ],
+      [
+        62,
+        7.3100000000000005,
+        80
+      ]
+    ],
+    "dependencies": [
+      "building.admin.L2"
+    ]
+  },
+  {
+    "id": "building.admin.roof",
+    "roof": true,
+    "bounds": [
+      [
+        47.2,
+        7.2,
+        47.2
+      ],
+      [
+        65.8,
+        10.6,
+        80.8
+      ]
+    ],
+    "dependencies": [
+      "building.admin.L2"
+    ]
+  },
+  {
+    "id": "building.admin3.L1",
+    "level": 1,
+    "bounds": [
+      [
+        75.6,
+        -0.09,
+        42.6
+      ],
+      [
+        97.4,
+        3.81,
+        81.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.admin3.L1.r0.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        76,
+        0.16,
+        55
+      ],
+      [
+        94,
+        3.71,
+        67.5
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L1"
+    ]
+  },
+  {
+    "id": "building.admin3.L1.r1.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        76,
+        0.16,
+        67.5
+      ],
+      [
+        94,
+        3.71,
+        80
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L1"
+    ]
+  },
+  {
+    "id": "building.admin3.L2",
+    "level": 2,
+    "bounds": [
+      [
+        75.6,
+        3.5100000000000002,
+        42.6
+      ],
+      [
+        97.4,
+        7.41,
+        81.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.admin3.L2.r0.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        76,
+        3.7600000000000002,
+        55
+      ],
+      [
+        94,
+        7.3100000000000005,
+        67.5
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L2"
+    ]
+  },
+  {
+    "id": "building.admin3.L2.r1.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        76,
+        3.7600000000000002,
+        67.5
+      ],
+      [
+        94,
+        7.3100000000000005,
+        80
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L2"
+    ]
+  },
+  {
+    "id": "building.admin3.L3",
+    "level": 3,
+    "bounds": [
+      [
+        75.6,
+        7.11,
+        42.6
+      ],
+      [
+        97.4,
+        11.01,
+        81.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.admin3.L3.r0.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        76,
+        7.36,
+        55
+      ],
+      [
+        94,
+        10.91,
+        67.5
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L3"
+    ]
+  },
+  {
+    "id": "building.admin3.L3.r1.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        76,
+        7.36,
+        67.5
+      ],
+      [
+        94,
+        10.91,
+        80
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L3"
+    ]
+  },
+  {
+    "id": "building.admin3.roof",
+    "roof": true,
+    "bounds": [
+      [
+        75.2,
+        10.8,
+        42.2
+      ],
+      [
+        97.8,
+        14.200000000000001,
+        80.8
+      ]
+    ],
+    "dependencies": [
+      "building.admin3.L3"
+    ]
+  },
+  {
+    "id": "building.lab.L1",
+    "level": 1,
+    "bounds": [
+      [
+        59.6,
+        -0.09,
+        -26.4
+      ],
+      [
+        99.4,
+        3.81,
+        3.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.lab.L1.r0.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        60,
+        0.16,
+        -14
+      ],
+      [
+        96,
+        3.71,
+        -6
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L1"
+    ]
+  },
+  {
+    "id": "building.lab.L1.r1.interior",
+    "interior": true,
+    "level": 1,
+    "bounds": [
+      [
+        60,
+        0.16,
+        -6
+      ],
+      [
+        96,
+        3.71,
+        2
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L1"
+    ]
+  },
+  {
+    "id": "building.lab.L2",
+    "level": 2,
+    "bounds": [
+      [
+        59.6,
+        3.5100000000000002,
+        -26.4
+      ],
+      [
+        99.4,
+        7.41,
+        3.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.lab.L2.r0.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        60,
+        3.7600000000000002,
+        -14
+      ],
+      [
+        96,
+        7.3100000000000005,
+        -6
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L2"
+    ]
+  },
+  {
+    "id": "building.lab.L2.r1.interior",
+    "interior": true,
+    "level": 2,
+    "bounds": [
+      [
+        60,
+        3.7600000000000002,
+        -6
+      ],
+      [
+        96,
+        7.3100000000000005,
+        2
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L2"
+    ]
+  },
+  {
+    "id": "building.lab.L3",
+    "level": 3,
+    "bounds": [
+      [
+        59.6,
+        7.11,
+        -26.4
+      ],
+      [
+        99.4,
+        11.01,
+        3.8
+      ]
+    ],
+    "dependencies": [
+      "site.ground"
+    ]
+  },
+  {
+    "id": "building.lab.L3.r0.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        60,
+        7.36,
+        -14
+      ],
+      [
+        96,
+        10.91,
+        -6
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L3"
+    ]
+  },
+  {
+    "id": "building.lab.L3.r1.interior",
+    "interior": true,
+    "level": 3,
+    "bounds": [
+      [
+        60,
+        7.36,
+        -6
+      ],
+      [
+        96,
+        10.91,
+        2
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L3"
+    ]
+  },
+  {
+    "id": "building.lab.roof",
+    "roof": true,
+    "bounds": [
+      [
+        59.2,
+        10.8,
+        -26.8
+      ],
+      [
+        99.8,
+        14.200000000000001,
+        2.8
+      ]
+    ],
+    "dependencies": [
+      "building.lab.L3"
+    ]
+  },
+  {
+    "id": "detail.campus.0.3",
+    "detail": true,
+    "bounds": [
+      [
+        -120.3,
+        0,
+        -57.6
+      ],
+      [
+        -99.2,
+        7.6,
+        -39.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.1.3",
+    "detail": true,
+    "bounds": [
+      [
+        -104.3,
+        0,
+        -62.6
+      ],
+      [
+        -85.2,
+        8.6,
+        -42.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.3.1",
+    "detail": true,
+    "bounds": [
+      [
+        -70.6,
+        0,
+        -106.6
+      ],
+      [
+        -54.199999999999996,
+        7.6,
+        -88.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.2.1",
+    "detail": true,
+    "bounds": [
+      [
+        -75.3,
+        0,
+        -104.5
+      ],
+      [
+        -58.1,
+        8.6,
+        -87.30000000000001
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.1",
+    "detail": true,
+    "bounds": [
+      [
+        37.699999999999996,
+        0,
+        -105.6
+      ],
+      [
+        60.800000000000004,
+        8.6,
+        -85.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.2",
+    "detail": true,
+    "bounds": [
+      [
+        33.699999999999996,
+        0,
+        -80.6
+      ],
+      [
+        54.800000000000004,
+        7.6,
+        -62.49999999999999
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.7.3",
+    "detail": true,
+    "bounds": [
+      [
+        9.4,
+        0,
+        -71.6
+      ],
+      [
+        27.799999999999997,
+        8.6,
+        -41.4
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.6.3",
+    "detail": true,
+    "bounds": [
+      [
+        8.700000000000001,
+        0,
+        -65.5
+      ],
+      [
+        19.9,
+        5.6,
+        -54.3
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.4.3",
+    "detail": true,
+    "bounds": [
+      [
+        -39.3,
+        0,
+        -67.6
+      ],
+      [
+        -19.4,
+        8.6,
+        -48.3
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.5.3",
+    "detail": true,
+    "bounds": [
+      [
+        -29.4,
+        0,
+        -60.7
+      ],
+      [
+        -5.200000000000001,
+        8.6,
+        -38.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.7.4",
+    "detail": true,
+    "bounds": [
+      [
+        11.700000000000001,
+        0,
+        -50.5
+      ],
+      [
+        32.8,
+        7.6,
+        -34.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.2.6",
+    "detail": true,
+    "bounds": [
+      [
+        -86.3,
+        0,
+        -13.6
+      ],
+      [
+        -65.9,
+        8.6,
+        9.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.6",
+    "detail": true,
+    "bounds": [
+      [
+        37.699999999999996,
+        0,
+        -6.6
+      ],
+      [
+        58.800000000000004,
+        8.6,
+        12.7
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.1.10",
+    "detail": true,
+    "bounds": [
+      [
+        -111.3,
+        0,
+        70.4
+      ],
+      [
+        -87.9,
+        8.6,
+        90.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.3.10",
+    "detail": true,
+    "bounds": [
+      [
+        -67.1,
+        0,
+        73.9
+      ],
+      [
+        -41.4,
+        7.1,
+        97.69999999999999
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.4.10",
+    "detail": true,
+    "bounds": [
+      [
+        -51.4,
+        0,
+        85.30000000000001
+      ],
+      [
+        -36.199999999999996,
+        7.6,
+        100.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.11",
+    "detail": true,
+    "bounds": [
+      [
+        28.4,
+        0,
+        92.4
+      ],
+      [
+        46.800000000000004,
+        8.6,
+        112.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.7.11",
+    "detail": true,
+    "bounds": [
+      [
+        23.9,
+        0,
+        98.5
+      ],
+      [
+        38.9,
+        7.1,
+        113.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.12.9",
+    "detail": true,
+    "bounds": [
+      [
+        107.4,
+        0,
+        57.4
+      ],
+      [
+        123.8,
+        7.6,
+        75.5
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.11.9",
+    "detail": true,
+    "bounds": [
+      [
+        102.7,
+        0,
+        59.49999999999999
+      ],
+      [
+        119.89999999999999,
+        8.6,
+        76.69999999999999
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.4.8",
+    "detail": true,
+    "bounds": [
+      [
+        -40.1,
+        0,
+        44.9
+      ],
+      [
+        -27.9,
+        6.1,
+        57.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.10",
+    "detail": true,
+    "bounds": [
+      [
+        28.9,
+        0,
+        70.9
+      ],
+      [
+        45.1,
+        8.1,
+        87.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.8",
+    "detail": true,
+    "bounds": [
+      [
+        30.9,
+        0,
+        26.9
+      ],
+      [
+        49.1,
+        9.1,
+        45.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.5",
+    "detail": true,
+    "bounds": [
+      [
+        42.9,
+        0,
+        -15.1
+      ],
+      [
+        55.1,
+        6.1,
+        -2.9000000000000004
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.8.3",
+    "detail": true,
+    "bounds": [
+      [
+        35.9,
+        0,
+        -63.1
+      ],
+      [
+        50.1,
+        7.1,
+        -48.9
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.2.3",
+    "detail": true,
+    "bounds": [
+      [
+        -77.1,
+        0,
+        -56.1
+      ],
+      [
+        -60.9,
+        8.1,
+        -39.9
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.3.2",
+    "detail": true,
+    "bounds": [
+      [
+        -71.1,
+        0,
+        -86.1
+      ],
+      [
+        -52.9,
+        9.1,
+        -67.9
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.1.4",
+    "detail": true,
+    "bounds": [
+      [
+        -102.1,
+        0,
+        -52.1
+      ],
+      [
+        -87.9,
+        7.1,
+        -37.9
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.10.10",
+    "detail": true,
+    "bounds": [
+      [
+        84.9,
+        0,
+        77.9
+      ],
+      [
+        103.1,
+        9.1,
+        96.1
+      ]
+    ]
+  },
+  {
+    "id": "detail.campus.4.11",
+    "detail": true,
+    "bounds": [
+      [
+        -42.1,
+        0,
+        95.9
+      ],
+      [
+        -25.9,
+        8.1,
+        112.1
+      ]
+    ]
+  }
+]

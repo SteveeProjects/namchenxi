@@ -1,3 +1,0 @@
-[gd_scene format=3]
-; V21 Core Character Scene (Dang.tscn) referencing ../../SharedAssets/Characters/Dang/dang.glb
-[node name="Dang" type="CharacterBody3D"]

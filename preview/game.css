@@ -1,0 +1,24 @@
+.game-only{display:none}
+body.story .game-only{display:inline}
+body.story .preview-only,body.story #walk,body.story #panel,body.story .heading,body.story .tools,body.story #metrics,body.story #walk-night,body.story #walk-trip,body.story #leave-walk,body.story #reset-walk{display:none}
+#game-hud,#game-dialog{color:#f1ede4}
+#game-start,#game-dialog{position:fixed;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;padding:24px;background:#17231df0}
+#game-start h1{font:700 clamp(28px,7vw,54px)/1.05 Georgia,serif;text-align:center;max-width:16ch;margin:0 0 8px}
+#game-start p{font-size:15px;text-align:center;margin:7px 0 14px}
+#game-start label{gap:12px;margin:10px 0;font-size:14px}
+.game-start-buttons{display:none;gap:10px;margin:12px 0 16px}
+#game-start.ready .game-start-buttons{display:flex}
+#game-new{background:#f0c989;color:#19231e;font-weight:750}
+#nam-form{padding:5px;background:#263b30;color:inherit;border:1px solid #a9a38c;border-radius:4px}
+#game-play{display:none;position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:4;background:#122019e5;border:1px solid #74857570;border-radius:9px;padding:9px;max-width:min(420px,calc(100vw - 24px));font-size:13px}
+#game-hud.playing #game-play{display:grid;gap:5px}
+#game-status{color:#ffe0a5}
+#game-state-line{color:#c4cbbd}
+#game-dialog{background:#0c1511bb;z-index:10}
+#game-dialog>div{width:min(100%,540px);max-height:90dvh;overflow:auto;background:#202f27;padding:20px;border:1px solid #96a59770;border-radius:12px}
+#game-title{margin:0 0 8px;font:700 24px/1.15 Georgia,serif}
+#game-copy{white-space:pre-wrap;font-size:15px;margin:0 0 10px}
+#game-feedback{color:#ffdb9f}
+#game-options{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+#game-options button,#game-close,.game-start-buttons button{min-height:44px}
+body.story #walk-ui>div{max-width:calc(100% - 84px)}

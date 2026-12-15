@@ -1,0 +1,1127 @@
+{
+  "drain_grate": {
+    "path": "assets/environment/Drain_Grate.glb",
+    "catalogId": "c41300af9751c2e9",
+    "bounds": [
+      [
+        -0.5,
+        2.2351741291171123e-10,
+        -0.25
+      ],
+      [
+        0.5,
+        0.125,
+        0.25
+      ]
+    ],
+    "dimensions": [
+      1,
+      0.12499999977648259,
+      0.5
+    ],
+    "triangleCount": 336
+  },
+  "outdoor_bench": {
+    "path": "assets/environment/Outdoor_Bench.glb",
+    "catalogId": "e02b3ad4b86f96a1",
+    "bounds": [
+      [
+        -0.8999999761581421,
+        -0.003935476765036583,
+        -0.36000001430511475
+      ],
+      [
+        0.8999999761581421,
+        0.9046328663825989,
+        0.27000001072883606
+      ]
+    ],
+    "dimensions": [
+      1.7999999523162842,
+      0.9085683431476355,
+      0.6300000250339508
+    ],
+    "triangleCount": 248
+  },
+  "blackboard": {
+    "path": "assets/interiors/Blackboard.glb",
+    "catalogId": "463c979c02629d95",
+    "bounds": [
+      [
+        -1.8550000190734863,
+        0,
+        -0.043500000028871
+      ],
+      [
+        1.8550000190734863,
+        1.3149999976158142,
+        0.043500000028871
+      ]
+    ],
+    "dimensions": [
+      3.7100000381469727,
+      1.3149999976158142,
+      0.087000000057742
+    ],
+    "triangleCount": 514
+  },
+  "wall_clock": {
+    "path": "assets/interiors/Wall_Clock.glb",
+    "catalogId": "61a58af69efd5f71",
+    "bounds": [
+      [
+        -0.16200000047683716,
+        0,
+        -0.024150000132247808
+      ],
+      [
+        0.16200000047683716,
+        0.3240000009536743,
+        0.024150000132247808
+      ]
+    ],
+    "dimensions": [
+      0.3240000009536743,
+      0.3240000009536743,
+      0.048300000264495616
+    ],
+    "triangleCount": 388
+  },
+  "teacher_desk": {
+    "path": "assets/interiors/Teacher_Desk.glb",
+    "catalogId": "9d0079da3330e718",
+    "bounds": [
+      [
+        -0.699999988079071,
+        0,
+        -0.3372499949485064
+      ],
+      [
+        0.699999988079071,
+        0.7599999999999998,
+        0.3372499949485064
+      ]
+    ],
+    "dimensions": [
+      1.399999976158142,
+      0.7599999999999998,
+      0.6744999898970128
+    ],
+    "triangleCount": 896
+  },
+  "teacher_chair": {
+    "path": "assets/interiors/Teacher_Chair.glb",
+    "catalogId": "dac85d2a61f7de38",
+    "bounds": [
+      [
+        -0.29224054515361786,
+        0,
+        -0.2816573828458786
+      ],
+      [
+        0.29224054515361786,
+        0.914016738999635,
+        0.2816573828458786
+      ]
+    ],
+    "dimensions": [
+      0.5844810903072357,
+      0.914016738999635,
+      0.5633147656917572
+    ],
+    "triangleCount": 616
+  },
+  "stack_of_books": {
+    "path": "assets/interiors/Stack_Of_Books.glb",
+    "catalogId": "272338ebc007b171",
+    "bounds": [
+      [
+        -0.10154765844345093,
+        -1.3038516447072546e-11,
+        -0.13276708126068115
+      ],
+      [
+        0.11080189794301987,
+        0.25600001215934753,
+        0.14542531967163086
+      ]
+    ],
+    "dimensions": [
+      0.2123495563864708,
+      0.25600001217238605,
+      0.278192400932312
+    ],
+    "triangleCount": 888
+  },
+  "hiding_locker": {
+    "path": "assets/interiors/Hiding_Locker.glb",
+    "catalogId": "2862955ae1434273",
+    "bounds": [
+      [
+        -0.40753109600394966,
+        0,
+        -0.3772499967366457
+      ],
+      [
+        0.40753109600394966,
+        1.9500000478327275,
+        0.3772499967366457
+      ]
+    ],
+    "dimensions": [
+      0.8150621920078993,
+      1.9500000478327275,
+      0.7544999934732914
+    ],
+    "triangleCount": 1052
+  },
+  "metal_locker": {
+    "path": "assets/interiors/Metal_Locker.glb",
+    "catalogId": "8de7a2ca255bf9db",
+    "bounds": [
+      [
+        -0.45059807016700504,
+        0,
+        -0.23749999663233756
+      ],
+      [
+        0.45059807016700504,
+        1.7999999526888133,
+        0.23749999663233756
+      ]
+    ],
+    "dimensions": [
+      0.9011961403340101,
+      1.7999999526888133,
+      0.4749999932646751
+    ],
+    "triangleCount": 1172
+  },
+  "broom": {
+    "path": "assets/interiors/Broom.glb",
+    "catalogId": "4f1ddc314a45652c",
+    "bounds": [
+      [
+        -0.14646480977535248,
+        0,
+        -0.14811119437217712
+      ],
+      [
+        0.14285939931869507,
+        1.315999984741211,
+        0.14368657767772675
+      ]
+    ],
+    "dimensions": [
+      0.28932420909404755,
+      1.315999984741211,
+      0.29179777204990387
+    ],
+    "triangleCount": 484
+  },
+  "school_speaker": {
+    "path": "assets/interiors/School_Speaker.glb",
+    "catalogId": "bf4a8af38087c34e",
+    "bounds": [
+      [
+        -0.11750000018998981,
+        0,
+        -0.09524999981187283
+      ],
+      [
+        0.11750000018998981,
+        0.3400000062584877,
+        0.09524999981187283
+      ]
+    ],
+    "dimensions": [
+      0.23500000037997962,
+      0.3400000062584877,
+      0.19049999962374567
+    ],
+    "triangleCount": 804
+  },
+  "double_desk": {
+    "path": "assets/interiors/Double_Desk.glb",
+    "catalogId": "b66db9be1088fb7c",
+    "bounds": [
+      [
+        -0.6000000238418579,
+        0,
+        -0.25
+      ],
+      [
+        0.6000000238418579,
+        0.7518000007197261,
+        0.25
+      ]
+    ],
+    "dimensions": [
+      1.2000000476837158,
+      0.7518000007197261,
+      0.5
+    ],
+    "triangleCount": 724
+  },
+  "student_chair": {
+    "path": "assets/interiors/Student_Chair.glb",
+    "catalogId": "f4d9b9afb471c733",
+    "bounds": [
+      [
+        -0.20000000298023224,
+        0,
+        -0.21179862320423126
+      ],
+      [
+        0.20000000298023224,
+        0.8500990272089839,
+        0.21179862320423126
+      ]
+    ],
+    "dimensions": [
+      0.4000000059604645,
+      0.8500990272089839,
+      0.4235972464084625
+    ],
+    "triangleCount": 516
+  },
+  "textbook": {
+    "path": "assets/interiors/Textbook.glb",
+    "catalogId": "396e9a609747fe7f",
+    "bounds": [
+      [
+        -0.09809999912977219,
+        0,
+        -0.16004997113179503
+      ],
+      [
+        0.09809999912977219,
+        0.02279999998989515,
+        0.16004997113179503
+      ]
+    ],
+    "dimensions": [
+      0.19619999825954437,
+      0.02279999998989515,
+      0.32009994226359006
+    ],
+    "triangleCount": 380
+  },
+  "backpack": {
+    "path": "assets/interiors/Backpack.glb",
+    "catalogId": "3539c0189e480f2c",
+    "bounds": [
+      [
+        -0.18400000035762787,
+        0.001000000280328095,
+        -0.1447332799434662
+      ],
+      [
+        0.18400000035762787,
+        0.4769834578037262,
+        0.10100000351667404
+      ]
+    ],
+    "dimensions": [
+      0.36800000071525574,
+      0.4759834575233981,
+      0.24573328346014023
+    ],
+    "triangleCount": 1156
+  },
+  "ceiling_fan": {
+    "path": "assets/interiors/Ceiling_Fan.glb",
+    "catalogId": "d4598d6e82be0a0a",
+    "bounds": [
+      [
+        -0.36864951252937317,
+        0,
+        -0.5701777338981628
+      ],
+      [
+        0.6200000047683716,
+        0.5949999976158142,
+        0.5701777338981628
+      ]
+    ],
+    "dimensions": [
+      0.9886495172977448,
+      0.5949999976158142,
+      1.1403554677963257
+    ],
+    "triangleCount": 640
+  },
+  "bookshelf": {
+    "path": "assets/interiors/Bookshelf.glb",
+    "catalogId": "2816871b6199c24b",
+    "bounds": [
+      [
+        -0.44999998807907104,
+        0,
+        -0.15000000596046448
+      ],
+      [
+        0.44999998807907104,
+        1.7999999524652959,
+        0.15000000596046448
+      ]
+    ],
+    "dimensions": [
+      0.8999999761581421,
+      1.7999999524652959,
+      0.30000001192092896
+    ],
+    "triangleCount": 1296
+  },
+  "printer": {
+    "path": "assets/interiors/Printer.glb",
+    "catalogId": "708c21b086395d39",
+    "bounds": [
+      [
+        -0.2150000035762787,
+        0,
+        -0.21447358099861066
+      ],
+      [
+        0.2150000035762787,
+        0.2122861453157082,
+        0.21494624237933252
+      ]
+    ],
+    "dimensions": [
+      0.4300000071525574,
+      0.2122861453157082,
+      0.42941982337794316
+    ],
+    "triangleCount": 944
+  },
+  "file_cabinet": {
+    "path": "assets/interiors/File_Cabinet.glb",
+    "catalogId": "3f4d2093e66443fb",
+    "bounds": [
+      [
+        -0.23000000417232513,
+        0,
+        -0.32975000210106375
+      ],
+      [
+        0.23000000417232513,
+        1.3200000517815351,
+        0.32975000210106375
+      ]
+    ],
+    "dimensions": [
+      0.46000000834465027,
+      1.3200000517815351,
+      0.6595000042021275
+    ],
+    "triangleCount": 904
+  },
+  "v2_toilet": {
+    "path": "assets/v2/toilet.glb",
+    "bounds": [
+      [
+        -0.205,
+        0,
+        -0.45
+      ],
+      [
+        0.205,
+        0.8135,
+        0.2665
+      ]
+    ],
+    "dimensions": [
+      0.41,
+      0.8135,
+      0.7165
+    ],
+    "triangleCount": 2384,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I07_Toilet.glb"
+  },
+  "v2_basin": {
+    "path": "assets/v2/basin.glb",
+    "bounds": [
+      [
+        -0.31,
+        0,
+        0
+      ],
+      [
+        0.31,
+        1.02087,
+        0.483
+      ]
+    ],
+    "dimensions": [
+      0.62,
+      1.0209,
+      0.483
+    ],
+    "triangleCount": 1972,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I08_Wash_Basin.glb"
+  },
+  "fire_extinguisher": {
+    "path": "assets/interiors/Fire_Extinguisher.glb",
+    "catalogId": "9773dc79e0671f74",
+    "bounds": [
+      [
+        -0.07423660904169083,
+        -2.1606683716507424e-10,
+        -0.07500000298023224
+      ],
+      [
+        0.12863947451114655,
+        0.48299999988824127,
+        0.0775
+      ]
+    ],
+    "dimensions": [
+      0.20287608355283737,
+      0.4830000001043081,
+      0.15250000298023225
+    ],
+    "triangleCount": 1412,
+    "normalization": "1 legacy string extras.pivot renamed to sourcePivot for Three r183"
+  },
+  "computer_monitor": {
+    "path": "assets/interiors/Computer_Monitor.glb",
+    "catalogId": "b30b7b4b8538d2cf",
+    "bounds": [
+      [
+        -0.25,
+        0,
+        -0.10000000149011612
+      ],
+      [
+        0.25,
+        0.4150000061765313,
+        0.10000000149011612
+      ]
+    ],
+    "dimensions": [
+      0.5,
+      0.4150000061765313,
+      0.20000000298023224
+    ],
+    "triangleCount": 770
+  },
+  "keyboard": {
+    "path": "assets/interiors/Keyboard.glb",
+    "catalogId": "e39cd70ec6496d33",
+    "bounds": [
+      [
+        -0.2199999988079071,
+        0.0002797714352082339,
+        -0.08512406353913546
+      ],
+      [
+        0.2199999988079071,
+        0.03448465765208194,
+        0.0848442921364969
+      ]
+    ],
+    "dimensions": [
+      0.4399999976158142,
+      0.0342048862168737,
+      0.16996835567563234
+    ],
+    "triangleCount": 1420
+  },
+  "desktop_pc": {
+    "path": "assets/interiors/Desktop_PC.glb",
+    "catalogId": "5505ab0db75f772c",
+    "bounds": [
+      [
+        -0.09574999941047281,
+        0,
+        -0.20924999994412066
+      ],
+      [
+        0.09574999941047281,
+        0.4200000027567148,
+        0.20924999994412066
+      ]
+    ],
+    "dimensions": [
+      0.19149999882094562,
+      0.4200000027567148,
+      0.4184999998882413
+    ],
+    "triangleCount": 1320
+  },
+  "reception_counter": {
+    "path": "assets/interiors/Reception_Counter.glb",
+    "catalogId": "06dae21072ec53ae",
+    "bounds": [
+      [
+        -0.9300000071525574,
+        0,
+        -0.35324999554455283
+      ],
+      [
+        0.9300000071525574,
+        1.0499999514222145,
+        0.35324999554455283
+      ]
+    ],
+    "dimensions": [
+      1.8600000143051147,
+      1.0499999514222145,
+      0.7064999910891057
+    ],
+    "triangleCount": 872
+  },
+  "basketball_hoop": {
+    "path": "assets/interiors/Basketball_Hoop.glb",
+    "catalogId": "c57f143cf97d8762",
+    "bounds": [
+      [
+        -0.8999999761581421,
+        -5.9604645663569045e-9,
+        -1.040000081062317
+      ],
+      [
+        0.8999999761581421,
+        3.950000047683716,
+        1.0438917875289917
+      ]
+    ],
+    "dimensions": [
+      1.7999999523162842,
+      3.9500000536441804,
+      2.0838918685913086
+    ],
+    "triangleCount": 642
+  },
+  "sports_bleacher": {
+    "path": "assets/interiors/Sports_Bleacher.glb",
+    "catalogId": "a6e86bb8eae51a09",
+    "bounds": [
+      [
+        -1.5,
+        -2.1457672971791908e-8,
+        -1.0750000476837158
+      ],
+      [
+        1.5,
+        2.5737764835357666,
+        1.0674633979797363
+      ]
+    ],
+    "dimensions": [
+      3,
+      2.5737765049934396,
+      2.142463445663452
+    ],
+    "triangleCount": 468
+  },
+  "storage_shelf": {
+    "path": "assets/interiors/Storage_Shelf.glb",
+    "catalogId": "3263b50ea98a0b1a",
+    "bounds": [
+      [
+        -0.503000020980835,
+        0,
+        -0.2280000001192093
+      ],
+      [
+        0.503000020980835,
+        1.850000023894012,
+        0.2280000001192093
+      ]
+    ],
+    "dimensions": [
+      1.00600004196167,
+      1.850000023894012,
+      0.4560000002384186
+    ],
+    "triangleCount": 756
+  },
+  "medical_bed": {
+    "path": "assets/interiors/Medical_Bed.glb",
+    "catalogId": "d3b4c6c07f12dace",
+    "bounds": [
+      [
+        -0.4659999907016754,
+        0,
+        -0.9800000190734863
+      ],
+      [
+        0.4659999907016754,
+        0.9499999888241291,
+        0.9800000190734863
+      ]
+    ],
+    "dimensions": [
+      0.9319999814033508,
+      0.9499999888241291,
+      1.9600000381469727
+    ],
+    "triangleCount": 1056
+  },
+  "first_aid_kit": {
+    "path": "assets/interiors/First_Aid_Kit.glb",
+    "catalogId": "0160089f495b7671",
+    "bounds": [
+      [
+        -0.1200000000949949,
+        -7.450580569168253e-10,
+        -0.049000000189989804
+      ],
+      [
+        0.1200000000949949,
+        0.18900000080466273,
+        0.04850000002607703
+      ]
+    ],
+    "dimensions": [
+      0.2400000001899898,
+      0.1890000015497208,
+      0.09750000021606683
+    ],
+    "triangleCount": 774,
+    "normalization": "1 legacy string extras.pivot renamed to sourcePivot for Three r183"
+  },
+  "lab_cabinet": {
+    "path": "assets/interiors/Lab_Cabinet.glb",
+    "catalogId": "5891c5858ec46852",
+    "bounds": [
+      [
+        -0.44999998807907104,
+        0,
+        -0.2497499979287386
+      ],
+      [
+        0.44999998807907104,
+        1.800000070631504,
+        0.24974999792873862
+      ]
+    ],
+    "dimensions": [
+      0.8999999761581421,
+      1.800000070631504,
+      0.4994999958574772
+    ],
+    "triangleCount": 1220
+  },
+  "cardboard_box": {
+    "path": "assets/interiors/Cardboard_Box.glb",
+    "catalogId": "4cef728262121205",
+    "bounds": [
+      [
+        -0.20350000262260437,
+        -5.364418242947977e-9,
+        -0.1509999930858612
+      ],
+      [
+        0.20350000262260437,
+        0.28999999165534973,
+        0.15150000154972076
+      ]
+    ],
+    "dimensions": [
+      0.40700000524520874,
+      0.289999997019768,
+      0.30249999463558197
+    ],
+    "triangleCount": 668
+  },
+  "v2_tools": {
+    "path": "assets/v2/tools.glb",
+    "bounds": [
+      [
+        -0.2,
+        -0.005,
+        -0.107
+      ],
+      [
+        0.2,
+        0.204,
+        0.112
+      ]
+    ],
+    "dimensions": [
+      0.4,
+      0.209,
+      0.219
+    ],
+    "triangleCount": 2964,
+    "source": "Update Model V2.zip!Update Model V2/P07_Electrical_Repair_Kit.glb"
+  },
+  "v2_generator": {
+    "path": "assets/v2/generator.glb",
+    "bounds": [
+      [
+        -0.9,
+        0,
+        -0.4
+      ],
+      [
+        0.903,
+        1.3002,
+        0.42573
+      ]
+    ],
+    "dimensions": [
+      1.803,
+      1.3002,
+      0.8257
+    ],
+    "triangleCount": 7444,
+    "source": "Update Model V2.zip!Update Model V2/P01_Backup_Generator.glb"
+  },
+  "electrical_panel": {
+    "path": "assets/interiors/Electrical_Panel.glb",
+    "catalogId": "e44a75b407903e27",
+    "bounds": [
+      [
+        -0.20665739551186563,
+        -0.2500002086162567,
+        -2.6077032026783353e-11
+      ],
+      [
+        0.20000000298023224,
+        0.2524392604827881,
+        0.1460000003799796
+      ]
+    ],
+    "dimensions": [
+      0.40665739849209787,
+      0.5024394690990448,
+      0.14600000040605662
+    ],
+    "triangleCount": 1222,
+    "normalization": "1 legacy string extras.pivot renamed to sourcePivot for Three r183"
+  },
+  "v2_lectern": {
+    "path": "assets/v2/lectern.glb",
+    "bounds": [
+      [
+        -0.29,
+        0,
+        -0.22522
+      ],
+      [
+        0.29,
+        1.13282,
+        0.22522
+      ]
+    ],
+    "dimensions": [
+      0.58,
+      1.1328,
+      0.4504
+    ],
+    "triangleCount": 1140,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I22_Lectern.glb"
+  },
+  "v2_fridge": {
+    "path": "assets/v2/fridge.glb",
+    "bounds": [
+      [
+        -0.3,
+        0,
+        -0.3
+      ],
+      [
+        0.3,
+        1.7,
+        0.384
+      ]
+    ],
+    "dimensions": [
+      0.6,
+      1.7,
+      0.684
+    ],
+    "triangleCount": 964,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I15_Refrigerator.glb"
+  },
+  "v2_stove": {
+    "path": "assets/v2/stove.glb",
+    "bounds": [
+      [
+        -0.45,
+        0,
+        -0.275
+      ],
+      [
+        0.45,
+        1,
+        0.3169
+      ]
+    ],
+    "dimensions": [
+      0.9,
+      1,
+      0.5919
+    ],
+    "triangleCount": 2420,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I16_Canteen_Stove.glb"
+  },
+  "bike_rack": {
+    "path": "assets/interiors/Bike_Rack.glb",
+    "catalogId": "1387c061c596ae9b",
+    "bounds": [
+      [
+        -1.350000023841858,
+        4.4703482582342247e-10,
+        -0.4050000011920929
+      ],
+      [
+        1.350000023841858,
+        0.6851896643638611,
+        0.4050000011920929
+      ]
+    ],
+    "dimensions": [
+      2.700000047683716,
+      0.6851896639168262,
+      0.8100000023841858
+    ],
+    "triangleCount": 424
+  },
+  "motorbike_lowpoly": {
+    "path": "assets/interiors/Motorbike_LowPoly.glb",
+    "catalogId": "8c285cc373e8a3eb",
+    "bounds": [
+      [
+        -0.4075528383255005,
+        0.0021144235506653786,
+        -0.9449999928474426
+      ],
+      [
+        0.4075528383255005,
+        1.2549999952316284,
+        0.8899999856948853
+      ]
+    ],
+    "dimensions": [
+      0.815105676651001,
+      1.252885571680963,
+      1.8349999785423279
+    ],
+    "triangleCount": 2278
+  },
+  "bicycle": {
+    "path": "assets/interiors/Bicycle.glb",
+    "catalogId": "2dace637343e3ab4",
+    "bounds": [
+      [
+        -0.32600000500679016,
+        0.004464413970708847,
+        -0.8980000019073486
+      ],
+      [
+        0.32600000500679016,
+        1.0959999561309814,
+        0.8980000019073486
+      ]
+    ],
+    "dimensions": [
+      0.6520000100135803,
+      1.0915355421602726,
+      1.7960000038146973
+    ],
+    "triangleCount": 2252
+  },
+  "v2_electric": {
+    "path": "assets/v2/electric.glb",
+    "bounds": [
+      [
+        -0.35902,
+        0,
+        -0.865
+      ],
+      [
+        0.35902,
+        1.1168,
+        0.88986
+      ]
+    ],
+    "dimensions": [
+      0.718,
+      1.1168,
+      1.7549
+    ],
+    "triangleCount": 4736,
+    "source": "Update Model V2.zip!Update Model V2/V56_Landscape_Expansion.zip!V56_Landscape_Expansion/models/Electric_Bicycle__Red.glb"
+  },
+  "v2_stone": {
+    "path": "assets/v2/stone.glb",
+    "bounds": [
+      [
+        -0.19259,
+        0,
+        -0.16439
+      ],
+      [
+        0.17124,
+        0.20207,
+        0.13476
+      ]
+    ],
+    "dimensions": [
+      0.3638,
+      0.2021,
+      0.2992
+    ],
+    "triangleCount": 180,
+    "source": "Update Model V2.zip!Update Model V2/V56_Landscape_Expansion.zip!V56_Landscape_Expansion/models/Landscape_Rocks__Small_A.glb"
+  },
+  "v2_bloom": {
+    "path": "assets/v2/bloom.glb",
+    "bounds": [
+      [
+        -0.10016,
+        -0.12057,
+        -0.1137
+      ],
+      [
+        0.14375,
+        0.94155,
+        0.12403
+      ]
+    ],
+    "dimensions": [
+      0.2439,
+      1.0621,
+      0.2377
+    ],
+    "triangleCount": 1160,
+    "source": "Update Model V2.zip!Update Model V2/V56_Landscape_Expansion.zip!V56_Landscape_Expansion/models/Lotus_Flower__bloom_pink.glb"
+  },
+  "flower_pot": {
+    "path": "assets/interiors/Flower_Pot.glb",
+    "catalogId": "1c8e73afe69fa247",
+    "bounds": [
+      [
+        -0.31996768712997437,
+        3.3527614018424856e-10,
+        -0.3151516020298004
+      ],
+      [
+        0.2953287363052368,
+        0.7250937223434448,
+        0.3372262120246887
+      ]
+    ],
+    "dimensions": [
+      0.6152964234352112,
+      0.7250937220081687,
+      0.6523778140544891
+    ],
+    "triangleCount": 582
+  },
+  "lab_table": {
+    "path": "assets/interiors/Lab_Table.glb",
+    "catalogId": "8a3a104295b1fd94",
+    "bounds": [
+      [
+        -0.75,
+        0,
+        -0.3499999940395355
+      ],
+      [
+        0.75,
+        0.9509999752566218,
+        0.3499999940395355
+      ]
+    ],
+    "dimensions": [
+      1.5,
+      0.9509999752566218,
+      0.699999988079071
+    ],
+    "triangleCount": 1180
+  },
+  "v2_testTubes": {
+    "path": "assets/v2/testTubes.glb",
+    "bounds": [
+      [
+        -0.15,
+        0,
+        -0.0375
+      ],
+      [
+        0.15,
+        0.162,
+        0.0375
+      ]
+    ],
+    "dimensions": [
+      0.3,
+      0.162,
+      0.075
+    ],
+    "triangleCount": 2188,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I11_Test_Tube_Set.glb"
+  },
+  "v2_chemistry": {
+    "path": "assets/v2/chemistry.glb",
+    "bounds": [
+      [
+        -0.31875,
+        0,
+        -0.05
+      ],
+      [
+        0.2855,
+        0.203,
+        0.05
+      ]
+    ],
+    "dimensions": [
+      0.6042,
+      0.203,
+      0.1
+    ],
+    "triangleCount": 4144,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I12_Chemistry_Glassware_Set.glb"
+  },
+  "v2_physics": {
+    "path": "assets/v2/physics.glb",
+    "bounds": [
+      [
+        -0.33,
+        0,
+        -0.08
+      ],
+      [
+        0.54,
+        0.615,
+        0.21072
+      ]
+    ],
+    "dimensions": [
+      0.87,
+      0.615,
+      0.2907
+    ],
+    "triangleCount": 3888,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I14_Physics_Experiment_Set.glb"
+  },
+  "v2_scope": {
+    "path": "assets/v2/scope.glb",
+    "bounds": [
+      [
+        -0.085,
+        0,
+        -0.13175
+      ],
+      [
+        0.085,
+        0.44576,
+        0.12139
+      ]
+    ],
+    "dimensions": [
+      0.17,
+      0.4458,
+      0.2531
+    ],
+    "triangleCount": 3316,
+    "source": "Update Model V2.zip!Update Model V2/V56_Interior_Expansion.zip!V56_Interior_Expansion/models/I10_Laboratory_Microscope.glb"
+  }
+}

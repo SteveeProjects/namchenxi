@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THPT Nguyễn Trãi · Duyệt khu mẫu 3D</title>
+<link rel="icon" href="../assets/textures/school-logo.png">
+<link rel="stylesheet" href="./preview.css">
+<link rel="stylesheet" href="./game.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+</script>
+</head>
+<body>
+<main id="viewer" aria-label="Bản xem khuôn viên 3D">
+  <div id="viewport"></div>
+  <header class="heading">
+    <img src="../assets/textures/school-logo.png" alt="" width="35" height="35">
+    <div><h1>THPT Nguyễn Trãi</h1><p>Standalone Map · UPDATE_05</p></div>
+  </header>
+  <div id="walk-ui" hidden><button id="stick" aria-label="Cần di chuyển">✥</button><div><output id="walk-power" aria-live="polite"></output><button id="use-door"><span class="preview-only">Cửa</span><span class="game-only">Tương tác</span> · E</button> <button id="walk-flash">Đèn pin · F</button> <button id="walk-breaker">Cầu dao · G</button> <button id="walk-night">Ngày / Đêm</button> <button id="walk-trip">Cúp điện</button> <button id="reset-walk">Về cổng</button> <button id="leave-walk">Xem tự do</button></div></div><aside class="tools" aria-label="Điều khiển preview">
+    <label>Đồ họa <select id="quality"><option value="normal">Tiêu chuẩn</option><option value="low">Tiết kiệm</option></select></label><small>WASD di chuyển · Shift chạy · Kéo để nhìn</small><fieldset>
+      <legend>Góc nhìn</legend>
+      <div class="buttons" id="views"><button data-view="street">Khu phố</button><button data-view="skyCampus">Bầu trời</button><button data-view="moonCourtyard">Sân dưới ánh trăng</button><button data-view="entryNight">Cổng ban đêm</button><button data-view="admin">Hai tòa quản trị</button><button data-view="west">Dãy học phía tây</button><button data-view="rescue">Kho bảo trì</button>
+        <button type="button" data-view="campus" aria-pressed="true">Toàn trường</button>
+        <button type="button" data-view="wide" aria-pressed="false">Sân trường</button>
+        <button type="button" data-view="top" aria-pressed="false">Trên cao</button>
+        <button type="button" data-view="eye" aria-pressed="false">Tầm mắt</button>
+        <button type="button" data-view="pavingDetail" aria-pressed="false">Lối lát gạch</button>
+        <button type="button" data-view="planterDetail" aria-pressed="false">Bồn cây</button>
+        <button type="button" data-view="roofDetail" aria-pressed="false">Mái ngói</button>
+        <button type="button" data-view="facade" aria-pressed="false">Mặt tiền</button>
+        <button type="button" data-view="corridor" aria-pressed="false">Hành lang</button>
+        <button type="button" data-view="classroom" aria-pressed="false">Lớp 11A2</button>
+        <button type="button" data-view="stair" aria-pressed="false">Cầu thang</button>
+        <button type="button" data-view="stairEast" aria-pressed="false">Cầu thang Đông</button>
+        <button type="button" data-view="computer" aria-pressed="false">Phòng tin học</button>
+        <button type="button" data-view="teachers" aria-pressed="false">Phòng giáo viên</button>
+        <button type="button" data-view="library" aria-pressed="false">Thư viện</button>
+        <button type="button" data-view="lab" aria-pressed="false">Phòng thực hành</button>
+        <button type="button" data-view="gym" aria-pressed="false">Nhà thể chất</button>
+        <button type="button" data-view="sports" aria-pressed="false">Sân thể thao</button>
+        <button type="button" data-view="garden" aria-pressed="false">Vườn Tây Nam</button>
+        <button type="button" data-view="gardenNight" aria-pressed="false">Vườn ban đêm</button>
+        <button type="button" data-view="cutaway" aria-pressed="false">Kiểm tra chòi tắt mái</button>
+        <button type="button" data-view="canopy" aria-pressed="false">Khán đài</button>
+        <button type="button" data-view="sideGate" aria-pressed="false">Cổng phụ</button>
+        <button type="button" data-view="rearCampus" aria-pressed="false">Toàn cảnh phía sau</button>
+        <button type="button" data-view="pond" aria-pressed="false">Hồ sen</button>
+        <button type="button" data-view="pondNight" aria-pressed="false">Hồ sen ban đêm</button>
+        <button type="button" data-view="hall" aria-pressed="false">Nhà đa năng</button>
+        <button type="button" data-view="hallInside" aria-pressed="false">Bên trong hội trường</button>
+        <button type="button" data-view="canteen" aria-pressed="false">Căn tin</button>
+        <button type="button" data-view="technical" aria-pressed="false">Trạm phát điện</button>
+        <button type="button" data-view="studentParking" aria-pressed="false">Nhà xe học sinh</button>
+        <button type="button" data-view="evening">Sân lúc chiều tà</button>
+        <button type="button" data-view="gate" aria-pressed="false">Cổng</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Kiểm tra tầng</legend>
+      <div class="buttons" id="levels">
+        <button type="button" data-level="all" aria-pressed="true">Tất cả</button>
+        <button type="button" data-level="1" aria-pressed="false">Tầng 1</button>
+        <button type="button" data-level="2" aria-pressed="false">Tầng 2</button>
+        <button type="button" data-level="3" aria-pressed="false">Tầng 3</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Hiển thị</legend>
+      <div class="checks">
+        <label><input type="checkbox" id="roof" checked> Mái</label>
+        <label><input type="checkbox" id="collision"> Collider</label>
+        <label><input type="checkbox" id="navigation"> Điểm điều hướng</label>
+        <label><input type="checkbox" id="chunks"> Ranh giới chunk</label>
+      </div>
+    <p id="roof-note" hidden>Góc kiểm tra đang tạm ẩn mái.</p>
+      </fieldset>
+    <fieldset>
+      <legend>Ánh sáng</legend>
+      <div class="buttons" id="lighting">
+        <button type="button" data-mode="day" aria-pressed="true">Ngày</button>
+        <button type="button" data-mode="dusk" aria-pressed="false">Chiều tà</button>
+        <button type="button" data-mode="night" aria-pressed="false">Đêm</button>
+      </div>
+      <label for="campus-time">Giờ trong trường <output id="campus-time-label"></output></label>
+      <input id="campus-time" type="range" min="8" max="22" step="0.0166666667" value="12">
+      <button type="button" id="campus-auto" aria-pressed="false">Chạy từ sáng đến tối</button>
+    </fieldset>
+    <fieldset>
+      <legend>Điện trong trường</legend>
+      <output id="power-state" aria-live="polite">Có điện</output>
+      <div class="buttons">
+        <button id="trip-power">Thử mất điện</button>
+        <button id="flashlight" aria-pressed="false">Đèn pin · F</button>
+        <button id="reset-breaker">Gạt cầu dao · G</button>
+        <button data-view="breaker">Xem tủ điện</button>
+      </div>
+    </fieldset>
+    <div class="footer">
+      <span>Kéo để xoay · Cuộn để thu phóng</span>
+      <a href="../game/">Chơi tuyến truyện</a>
+    </div>
+  </aside>
+  <section id="game-hud" hidden aria-label="Chơi tuyến truyện">
+    <div id="game-start">
+      <h1>Trốn thoát khỏi Nam Chen-Xi</h1>
+      <p>Giải mã manh mối, tìm Đăng và rời khỏi trường.</p>
+      <p id="game-loading" role="status">Đang tải nhân vật và vật phẩm…</p>
+      <label for="nam-form">Model Nam <select id="nam-form"></select></label>
+      <div class="game-start-buttons"><button id="game-new">Chơi mới</button><button id="game-continue">Chơi tiếp</button></div>
+      <a href="./">Xem map tự do</a>
+    </div>
+    <div id="game-play">
+      <strong id="game-objective"></strong>
+      <span id="game-state-line"></span>
+      <span id="game-direction"></span>
+      <output id="game-status"></output>
+      <div><button id="game-journal">Nhật ký · J</button> <button id="game-settings">Đổi Nam</button> <button id="game-item">Vật phẩm · Q</button></div>
+    </div>
+  </section>
+  <section id="game-dialog" class="ncx" role="dialog" aria-modal="true" aria-labelledby="game-title" hidden>
+    <div>
+      <div class="ncx-game-dialog-head"><h2 id="game-title"></h2><button id="game-close" type="button">Đóng</button></div>
+      <p id="game-copy"></p>
+      <div id="game-instrument" hidden></div>
+      <output id="game-feedback" aria-live="polite"></output>
+      <div id="game-options"></div>
+    </div>
+  </section>
+  <button type="button" id="walk">Đi bộ</button>
+  <button type="button" id="panel" aria-expanded="true">Điều khiển</button>
+  <div id="metrics" aria-label="Thống kê WebGL"></div>
+  <div id="status" role="status">Đang tải khu mẫu 3D…</div>
+</main>
+<script type="module" src="../src/map-preview.js"></script>
+</body>
+</html>

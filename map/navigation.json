@@ -1,0 +1,7488 @@
+{
+  "nodes": [
+    {
+      "id": "yard.entry",
+      "chunk": "site.ground",
+      "position": [
+        0,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.south",
+      "chunk": "site.ground",
+      "position": [
+        0,
+        0,
+        17
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.front",
+      "chunk": "site.ground",
+      "position": [
+        0,
+        0,
+        -16
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.approach",
+      "chunk": "site.ground",
+      "position": [
+        0,
+        0,
+        -21.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.sw",
+      "chunk": "site.court",
+      "position": [
+        -7,
+        0,
+        9
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.se",
+      "chunk": "site.court",
+      "position": [
+        7,
+        0,
+        9
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.nw",
+      "chunk": "site.court",
+      "position": [
+        -7,
+        0,
+        -10
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "yard.ne",
+      "chunk": "site.court",
+      "position": [
+        7,
+        0,
+        -10
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "gate.threshold",
+      "chunk": "site.gate",
+      "position": [
+        0,
+        0,
+        116.85
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "gate.exit",
+      "chunk": "site.gate",
+      "position": [
+        0,
+        0,
+        119.5
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.B.room.1.outside",
+      "chunk": "building.B",
+      "position": [
+        -103.38,
+        0,
+        68.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.B.room.1.inside",
+      "chunk": "building.B",
+      "position": [
+        -103.38,
+        0,
+        66.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.B.room.1.aisle",
+      "chunk": "building.B",
+      "position": [
+        -103.38,
+        0,
+        53.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.B.room.2.outside",
+      "chunk": "building.B",
+      "position": [
+        -87.08,
+        0,
+        68.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.B.room.2.inside",
+      "chunk": "building.B",
+      "position": [
+        -87.08,
+        0,
+        66.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.B.room.2.aisle",
+      "chunk": "building.B",
+      "position": [
+        -87.08,
+        0,
+        53.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.library.room.1.outside",
+      "chunk": "building.library",
+      "position": [
+        -98.38,
+        0,
+        35.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.library.room.1.inside",
+      "chunk": "building.library",
+      "position": [
+        -98.38,
+        0,
+        33.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.library.room.1.aisle",
+      "chunk": "building.library",
+      "position": [
+        -98.38,
+        0,
+        13.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.library.room.2.outside",
+      "chunk": "building.library",
+      "position": [
+        -79.888,
+        0,
+        35.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.library.room.2.inside",
+      "chunk": "building.library",
+      "position": [
+        -79.888,
+        0,
+        33.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.library.room.2.aisle",
+      "chunk": "building.library",
+      "position": [
+        -79.888,
+        0,
+        13.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.gym.room.1.outside",
+      "chunk": "building.gym",
+      "position": [
+        63.62,
+        0,
+        -84.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.gym.room.1.inside",
+      "chunk": "building.gym",
+      "position": [
+        63.62,
+        0,
+        -86.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.gym.room.1.aisle",
+      "chunk": "building.gym",
+      "position": [
+        63.62,
+        0,
+        -112.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.medical.room.1.outside",
+      "chunk": "building.medical",
+      "position": [
+        -68.38,
+        0,
+        68.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.medical.room.1.inside",
+      "chunk": "building.medical",
+      "position": [
+        -68.38,
+        0,
+        66.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.medical.room.1.aisle",
+      "chunk": "building.medical",
+      "position": [
+        -68.38,
+        0,
+        53.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.guard.room.1.outside",
+      "chunk": "building.guard",
+      "position": [
+        13.62,
+        0,
+        115.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.guard.room.1.inside",
+      "chunk": "building.guard",
+      "position": [
+        13.62,
+        0,
+        113.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.guard.room.1.aisle",
+      "chunk": "building.guard",
+      "position": [
+        13.62,
+        0,
+        109.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.storage.room.1.outside",
+      "chunk": "building.storage",
+      "position": [
+        -106.38,
+        0,
+        -68.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.storage.room.1.inside",
+      "chunk": "building.storage",
+      "position": [
+        -106.38,
+        0,
+        -70.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.storage.room.1.aisle",
+      "chunk": "building.storage",
+      "position": [
+        -106.38,
+        0,
+        -78.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.storage.room.2.outside",
+      "chunk": "building.storage",
+      "position": [
+        -93.58,
+        0,
+        -68.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.storage.room.2.inside",
+      "chunk": "building.storage",
+      "position": [
+        -93.58,
+        0,
+        -70.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.storage.room.2.aisle",
+      "chunk": "building.storage",
+      "position": [
+        -93.58,
+        0,
+        -78.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.technical.room.1.outside",
+      "chunk": "building.technical",
+      "position": [
+        -106.38,
+        0,
+        -87.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.technical.room.1.inside",
+      "chunk": "building.technical",
+      "position": [
+        -106.38,
+        0,
+        -89.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.technical.room.1.aisle",
+      "chunk": "building.technical",
+      "position": [
+        -106.38,
+        0,
+        -108.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.technical.room.1.service-start",
+      "chunk": "building.technical.room.1.interior",
+      "position": [
+        -106.38,
+        0,
+        -103
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.technical.room.1.service-turn",
+      "chunk": "building.technical.room.1.interior",
+      "position": [
+        -80.62,
+        0,
+        -103
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.technical.room.1.breaker",
+      "chunk": "building.technical.room.1.interior",
+      "position": [
+        -80.62,
+        0,
+        -106.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.hall.room.1.rear.outside",
+      "chunk": "building.hall",
+      "position": [
+        65.62,
+        0,
+        -72.78
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.hall.room.1.rear.inside",
+      "chunk": "building.hall",
+      "position": [
+        65.62,
+        0,
+        -70.82
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.hall.room.1.outside",
+      "chunk": "building.hall",
+      "position": [
+        65.62,
+        0,
+        -41.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.hall.room.1.inside",
+      "chunk": "building.hall",
+      "position": [
+        65.62,
+        0,
+        -43.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.hall.room.1.aisle",
+      "chunk": "building.hall",
+      "position": [
+        65.62,
+        0,
+        -70.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.hall.room.2.outside",
+      "chunk": "building.hall",
+      "position": [
+        95.716,
+        0,
+        -41.28
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.hall.room.2.inside",
+      "chunk": "building.hall",
+      "position": [
+        95.716,
+        0,
+        -43.72
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.hall.room.2.aisle",
+      "chunk": "building.hall",
+      "position": [
+        95.716,
+        0,
+        -70.47
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.canteen.room.1.rear.outside",
+      "chunk": "building.canteen",
+      "position": [
+        62.62,
+        0,
+        13.22
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.canteen.room.1.rear.inside",
+      "chunk": "building.canteen",
+      "position": [
+        62.62,
+        0,
+        15.18
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.canteen.room.1.outside",
+      "chunk": "building.canteen",
+      "position": [
+        62.62,
+        0,
+        35.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.canteen.room.1.inside",
+      "chunk": "building.canteen",
+      "position": [
+        62.62,
+        0,
+        33.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.canteen.room.1.aisle",
+      "chunk": "building.canteen",
+      "position": [
+        62.62,
+        0,
+        15.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.canteen.room.2.outside",
+      "chunk": "building.canteen",
+      "position": [
+        86.684,
+        0,
+        35.72
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.canteen.room.2.inside",
+      "chunk": "building.canteen",
+      "position": [
+        86.684,
+        0,
+        33.28
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.canteen.room.2.aisle",
+      "chunk": "building.canteen",
+      "position": [
+        86.684,
+        0,
+        15.53
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "building.C.L1.north",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.lower",
+      "chunk": "building.C.L1",
+      "position": [
+        -42,
+        0.16,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.upper",
+      "chunk": "building.C.L1",
+      "position": [
+        -42,
+        0.16,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.stairExit",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.flightStart",
+      "chunk": "building.C.L1",
+      "position": [
+        -42,
+        0.16,
+        -29
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.flightEnd",
+      "chunk": "building.C.L1",
+      "position": [
+        -42,
+        3.76,
+        -20.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.inside0",
+      "chunk": "building.C.L1",
+      "position": [
+        -40.95,
+        0.16,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.out0",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.inside1",
+      "chunk": "building.C.L1",
+      "position": [
+        -40.95,
+        0.16,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.out1",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.inside2",
+      "chunk": "building.C.L1",
+      "position": [
+        -40.95,
+        0.16,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.out2",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.inside3",
+      "chunk": "building.C.L1",
+      "position": [
+        -40.95,
+        0.16,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.out3",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.inside4",
+      "chunk": "building.C.L1",
+      "position": [
+        -40.95,
+        0.16,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.out4",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.south",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        39.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.threshold",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.approach",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0,
+        41.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L1.bridge",
+      "chunk": "building.C.L1",
+      "position": [
+        -38.4,
+        0.16,
+        -24.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.north",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.lower",
+      "chunk": "building.C.L2",
+      "position": [
+        -42,
+        3.76,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.upper",
+      "chunk": "building.C.L2",
+      "position": [
+        -42,
+        3.76,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.stairExit",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.flightStart",
+      "chunk": "building.C.L2",
+      "position": [
+        -42,
+        3.76,
+        -29
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.flightEnd",
+      "chunk": "building.C.L2",
+      "position": [
+        -42,
+        7.36,
+        -20.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.inside0",
+      "chunk": "building.C.L2",
+      "position": [
+        -40.95,
+        3.76,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.out0",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.inside1",
+      "chunk": "building.C.L2",
+      "position": [
+        -40.95,
+        3.76,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.out1",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.inside2",
+      "chunk": "building.C.L2",
+      "position": [
+        -40.95,
+        3.76,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.out2",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.inside3",
+      "chunk": "building.C.L2",
+      "position": [
+        -40.95,
+        3.76,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.out3",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.inside4",
+      "chunk": "building.C.L2",
+      "position": [
+        -40.95,
+        3.76,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.out4",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.south",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        39.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L2.bridge",
+      "chunk": "building.C.L2",
+      "position": [
+        -38.4,
+        3.76,
+        -24.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.north",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.lower",
+      "chunk": "building.C.L3",
+      "position": [
+        -42,
+        7.36,
+        -29.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.upper",
+      "chunk": "building.C.L3",
+      "position": [
+        -42,
+        7.36,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.stairExit",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        -19.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.inside0",
+      "chunk": "building.C.L3",
+      "position": [
+        -40.95,
+        7.36,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.out0",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        -17.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.inside1",
+      "chunk": "building.C.L3",
+      "position": [
+        -40.95,
+        7.36,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.out1",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        -5.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.inside2",
+      "chunk": "building.C.L3",
+      "position": [
+        -40.95,
+        7.36,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.out2",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        6.05
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.inside3",
+      "chunk": "building.C.L3",
+      "position": [
+        -40.95,
+        7.36,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.out3",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        17.85
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.inside4",
+      "chunk": "building.C.L3",
+      "position": [
+        -40.95,
+        7.36,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.out4",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        29.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.south",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        39.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.C.L3.bridge",
+      "chunk": "building.C.L3",
+      "position": [
+        -38.4,
+        7.36,
+        -24.65
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.north",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        49.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.lower",
+      "chunk": "building.admin.L1",
+      "position": [
+        60,
+        0.16,
+        49.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.upper",
+      "chunk": "building.admin.L1",
+      "position": [
+        60,
+        0.16,
+        59.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.stairExit",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        59.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.flightStart",
+      "chunk": "building.admin.L1",
+      "position": [
+        60,
+        0.16,
+        50
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.flightEnd",
+      "chunk": "building.admin.L1",
+      "position": [
+        60,
+        3.76,
+        58.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.inside0",
+      "chunk": "building.admin.L1",
+      "position": [
+        61.05,
+        0.16,
+        61.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.out0",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        61.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.inside1",
+      "chunk": "building.admin.L1",
+      "position": [
+        61.05,
+        0.16,
+        71.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.out1",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        71.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.south",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        79.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.threshold",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0.16,
+        80
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L1.approach",
+      "chunk": "building.admin.L1",
+      "position": [
+        63.6,
+        0,
+        81.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.north",
+      "chunk": "building.admin.L2",
+      "position": [
+        63.6,
+        3.76,
+        49.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.lower",
+      "chunk": "building.admin.L2",
+      "position": [
+        60,
+        3.76,
+        49.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.upper",
+      "chunk": "building.admin.L2",
+      "position": [
+        60,
+        3.76,
+        59.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.stairExit",
+      "chunk": "building.admin.L2",
+      "position": [
+        63.6,
+        3.76,
+        59.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.inside0",
+      "chunk": "building.admin.L2",
+      "position": [
+        61.05,
+        3.76,
+        61.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.out0",
+      "chunk": "building.admin.L2",
+      "position": [
+        63.6,
+        3.76,
+        61.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.inside1",
+      "chunk": "building.admin.L2",
+      "position": [
+        61.05,
+        3.76,
+        71.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.out1",
+      "chunk": "building.admin.L2",
+      "position": [
+        63.6,
+        3.76,
+        71.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin.L2.south",
+      "chunk": "building.admin.L2",
+      "position": [
+        63.6,
+        3.76,
+        79.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.north",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.lower",
+      "chunk": "building.admin3.L1",
+      "position": [
+        92,
+        0.16,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.upper",
+      "chunk": "building.admin3.L1",
+      "position": [
+        92,
+        0.16,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.stairExit",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.flightStart",
+      "chunk": "building.admin3.L1",
+      "position": [
+        92,
+        0.16,
+        45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.flightEnd",
+      "chunk": "building.admin3.L1",
+      "position": [
+        92,
+        3.76,
+        53.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.inside0",
+      "chunk": "building.admin3.L1",
+      "position": [
+        93.05,
+        0.16,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.out0",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.inside1",
+      "chunk": "building.admin3.L1",
+      "position": [
+        93.05,
+        0.16,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.out1",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.south",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        79.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.threshold",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0.16,
+        80
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L1.approach",
+      "chunk": "building.admin3.L1",
+      "position": [
+        95.6,
+        0,
+        81.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.north",
+      "chunk": "building.admin3.L2",
+      "position": [
+        95.6,
+        3.76,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.lower",
+      "chunk": "building.admin3.L2",
+      "position": [
+        92,
+        3.76,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.upper",
+      "chunk": "building.admin3.L2",
+      "position": [
+        92,
+        3.76,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.stairExit",
+      "chunk": "building.admin3.L2",
+      "position": [
+        95.6,
+        3.76,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.flightStart",
+      "chunk": "building.admin3.L2",
+      "position": [
+        92,
+        3.76,
+        45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.flightEnd",
+      "chunk": "building.admin3.L2",
+      "position": [
+        92,
+        7.36,
+        53.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.inside0",
+      "chunk": "building.admin3.L2",
+      "position": [
+        93.05,
+        3.76,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.out0",
+      "chunk": "building.admin3.L2",
+      "position": [
+        95.6,
+        3.76,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.inside1",
+      "chunk": "building.admin3.L2",
+      "position": [
+        93.05,
+        3.76,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.out1",
+      "chunk": "building.admin3.L2",
+      "position": [
+        95.6,
+        3.76,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L2.south",
+      "chunk": "building.admin3.L2",
+      "position": [
+        95.6,
+        3.76,
+        79.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.north",
+      "chunk": "building.admin3.L3",
+      "position": [
+        95.6,
+        7.36,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.lower",
+      "chunk": "building.admin3.L3",
+      "position": [
+        92,
+        7.36,
+        44.25
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.upper",
+      "chunk": "building.admin3.L3",
+      "position": [
+        92,
+        7.36,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.stairExit",
+      "chunk": "building.admin3.L3",
+      "position": [
+        95.6,
+        7.36,
+        54.18
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.inside0",
+      "chunk": "building.admin3.L3",
+      "position": [
+        93.05,
+        7.36,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.out0",
+      "chunk": "building.admin3.L3",
+      "position": [
+        95.6,
+        7.36,
+        56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.inside1",
+      "chunk": "building.admin3.L3",
+      "position": [
+        93.05,
+        7.36,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.out1",
+      "chunk": "building.admin3.L3",
+      "position": [
+        95.6,
+        7.36,
+        68.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.admin3.L3.south",
+      "chunk": "building.admin3.L3",
+      "position": [
+        95.6,
+        7.36,
+        79.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.north",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.lower",
+      "chunk": "building.lab.L1",
+      "position": [
+        94,
+        0.16,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.upper",
+      "chunk": "building.lab.L1",
+      "position": [
+        94,
+        0.16,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.stairExit",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.flightStart",
+      "chunk": "building.lab.L1",
+      "position": [
+        94,
+        0.16,
+        -24
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.flightEnd",
+      "chunk": "building.lab.L1",
+      "position": [
+        94,
+        3.76,
+        -15.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.inside0",
+      "chunk": "building.lab.L1",
+      "position": [
+        95.05,
+        0.16,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.out0",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.inside1",
+      "chunk": "building.lab.L1",
+      "position": [
+        95.05,
+        0.16,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.out1",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.south",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        1.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.threshold",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0.16,
+        2
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L1.approach",
+      "chunk": "building.lab.L1",
+      "position": [
+        97.6,
+        0,
+        3.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.north",
+      "chunk": "building.lab.L2",
+      "position": [
+        97.6,
+        3.76,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.lower",
+      "chunk": "building.lab.L2",
+      "position": [
+        94,
+        3.76,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.upper",
+      "chunk": "building.lab.L2",
+      "position": [
+        94,
+        3.76,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.stairExit",
+      "chunk": "building.lab.L2",
+      "position": [
+        97.6,
+        3.76,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.flightStart",
+      "chunk": "building.lab.L2",
+      "position": [
+        94,
+        3.76,
+        -24
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.flightEnd",
+      "chunk": "building.lab.L2",
+      "position": [
+        94,
+        7.36,
+        -15.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.inside0",
+      "chunk": "building.lab.L2",
+      "position": [
+        95.05,
+        3.76,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.out0",
+      "chunk": "building.lab.L2",
+      "position": [
+        97.6,
+        3.76,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.inside1",
+      "chunk": "building.lab.L2",
+      "position": [
+        95.05,
+        3.76,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.out1",
+      "chunk": "building.lab.L2",
+      "position": [
+        97.6,
+        3.76,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L2.south",
+      "chunk": "building.lab.L2",
+      "position": [
+        97.6,
+        3.76,
+        1.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.north",
+      "chunk": "building.lab.L3",
+      "position": [
+        97.6,
+        7.36,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.lower",
+      "chunk": "building.lab.L3",
+      "position": [
+        94,
+        7.36,
+        -24.75
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.upper",
+      "chunk": "building.lab.L3",
+      "position": [
+        94,
+        7.36,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.stairExit",
+      "chunk": "building.lab.L3",
+      "position": [
+        97.6,
+        7.36,
+        -14.82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.inside0",
+      "chunk": "building.lab.L3",
+      "position": [
+        95.05,
+        7.36,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.out0",
+      "chunk": "building.lab.L3",
+      "position": [
+        97.6,
+        7.36,
+        -12.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.inside1",
+      "chunk": "building.lab.L3",
+      "position": [
+        95.05,
+        7.36,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.out1",
+      "chunk": "building.lab.L3",
+      "position": [
+        97.6,
+        7.36,
+        -4.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.lab.L3.south",
+      "chunk": "building.lab.L3",
+      "position": [
+        97.6,
+        7.36,
+        1.4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.node.0",
+      "chunk": "garden.sw",
+      "position": [
+        -84.6,
+        0,
+        -25.299999999999997
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.node.1",
+      "chunk": "garden.sw",
+      "position": [
+        -74.8,
+        0,
+        -25.299999999999997
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.node.2",
+      "chunk": "garden.sw",
+      "position": [
+        -74.8,
+        0,
+        -34.2
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.node.3",
+      "chunk": "garden.sw",
+      "position": [
+        -69.4,
+        0,
+        -34.2
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.node.4",
+      "chunk": "garden.sw",
+      "position": [
+        -69.4,
+        0,
+        -25.299999999999997
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.sw.shelter.junction",
+      "chunk": "garden.sw",
+      "position": [
+        -74.8,
+        0,
+        -31.35
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "garden.sw.shelter.seat",
+      "chunk": "garden.sw",
+      "position": [
+        -77.87,
+        0,
+        -31.35
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "gate.side.portal",
+      "chunk": "gate.side",
+      "position": [
+        123.29,
+        0,
+        -23
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "gate.side.exit",
+      "chunk": "gate.side",
+      "position": [
+        124.99,
+        0,
+        -23
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "sports.entry",
+      "chunk": "court.sports",
+      "position": [
+        -6,
+        0,
+        -71.3
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "sports.aisle",
+      "chunk": "court.sports",
+      "position": [
+        -6,
+        0,
+        -92.5
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "parking.center",
+      "chunk": "building.parking",
+      "position": [
+        82.5,
+        0,
+        105.28
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "parking.door",
+      "chunk": "building.parking",
+      "position": [
+        82.5,
+        0,
+        108.8
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "building.student-parking.center",
+      "chunk": "building.student-parking",
+      "position": [
+        -84.5,
+        0,
+        105.28
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "building.student-parking.door",
+      "chunk": "building.student-parking",
+      "position": [
+        -84.5,
+        0,
+        108.8
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "pond.south",
+      "chunk": "site.pond",
+      "position": [
+        5.6,
+        0,
+        -42.55
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "pond.junction",
+      "chunk": "site.pond",
+      "position": [
+        5.6,
+        0.01,
+        -46.29
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "pond.north",
+      "chunk": "site.pond",
+      "position": [
+        5.6,
+        0,
+        -56.45
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "pond.shelter",
+      "chunk": "site.pond",
+      "position": [
+        10.65,
+        0.01,
+        -46.29
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.0",
+      "chunk": "site.circulation",
+      "position": [
+        -38.4,
+        0,
+        42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.1",
+      "chunk": "site.circulation",
+      "position": [
+        -36,
+        0,
+        42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.2",
+      "chunk": "site.circulation",
+      "position": [
+        -36,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.3",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        35.72
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.4",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.5",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        13.22
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.6",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        12
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.7",
+      "chunk": "site.circulation",
+      "position": [
+        60,
+        0,
+        12
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.8",
+      "chunk": "site.circulation",
+      "position": [
+        60,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.9",
+      "chunk": "site.circulation",
+      "position": [
+        -68.38,
+        0,
+        70
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.10",
+      "chunk": "site.circulation",
+      "position": [
+        -56,
+        0,
+        70
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.11",
+      "chunk": "site.circulation",
+      "position": [
+        -56,
+        0,
+        42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.12",
+      "chunk": "site.circulation",
+      "position": [
+        63.6,
+        0,
+        82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.13",
+      "chunk": "site.circulation",
+      "position": [
+        66,
+        0,
+        82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.14",
+      "chunk": "site.circulation",
+      "position": [
+        66,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.15",
+      "chunk": "site.circulation",
+      "position": [
+        13.62,
+        0,
+        116
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.16",
+      "chunk": "site.circulation",
+      "position": [
+        22,
+        0,
+        116
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.17",
+      "chunk": "site.circulation",
+      "position": [
+        22,
+        0,
+        84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.18",
+      "chunk": "site.circulation",
+      "position": [
+        26,
+        0,
+        84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.19",
+      "chunk": "site.circulation",
+      "position": [
+        26,
+        0,
+        82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.20",
+      "chunk": "site.circulation",
+      "position": [
+        -80,
+        0,
+        35.72
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.21",
+      "chunk": "site.circulation",
+      "position": [
+        -80,
+        0,
+        42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.22",
+      "chunk": "site.circulation",
+      "position": [
+        5.6,
+        0,
+        -42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.23",
+      "chunk": "site.circulation",
+      "position": [
+        6,
+        0,
+        -42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.24",
+      "chunk": "site.circulation",
+      "position": [
+        6,
+        0,
+        -38
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.25",
+      "chunk": "site.circulation",
+      "position": [
+        34,
+        0,
+        -38
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.26",
+      "chunk": "site.circulation",
+      "position": [
+        34,
+        0,
+        12
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.27",
+      "chunk": "site.circulation",
+      "position": [
+        35.28,
+        0,
+        -38
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.28",
+      "chunk": "site.circulation",
+      "position": [
+        86,
+        0,
+        35.72
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.29",
+      "chunk": "site.circulation",
+      "position": [
+        86,
+        0,
+        40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.30",
+      "chunk": "site.circulation",
+      "position": [
+        -88,
+        0,
+        68.72
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.31",
+      "chunk": "site.circulation",
+      "position": [
+        -88,
+        0,
+        70
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.32",
+      "chunk": "site.circulation",
+      "position": [
+        5.6,
+        0,
+        -58
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.33",
+      "chunk": "site.circulation",
+      "position": [
+        14,
+        0,
+        -58
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.34",
+      "chunk": "site.circulation",
+      "position": [
+        14,
+        0,
+        -38
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.35",
+      "chunk": "site.circulation",
+      "position": [
+        -98.38,
+        0,
+        36
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.36",
+      "chunk": "site.circulation",
+      "position": [
+        -98,
+        0,
+        36
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.37",
+      "chunk": "site.circulation",
+      "position": [
+        -98,
+        0,
+        42
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.38",
+      "chunk": "site.circulation",
+      "position": [
+        97.6,
+        0,
+        4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.39",
+      "chunk": "site.circulation",
+      "position": [
+        98,
+        0,
+        4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.40",
+      "chunk": "site.circulation",
+      "position": [
+        98,
+        0,
+        12
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.41",
+      "chunk": "site.circulation",
+      "position": [
+        95.6,
+        0,
+        82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.42",
+      "chunk": "site.circulation",
+      "position": [
+        65.62,
+        0,
+        -40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.43",
+      "chunk": "site.circulation",
+      "position": [
+        66,
+        0,
+        -40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.44",
+      "chunk": "site.circulation",
+      "position": [
+        66,
+        0,
+        -38
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.45",
+      "chunk": "site.circulation",
+      "position": [
+        -84.6,
+        0,
+        -26
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.46",
+      "chunk": "site.circulation",
+      "position": [
+        -84,
+        0,
+        -26
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.47",
+      "chunk": "site.circulation",
+      "position": [
+        -84,
+        0,
+        10
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.48",
+      "chunk": "site.circulation",
+      "position": [
+        -102,
+        0,
+        10
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.49",
+      "chunk": "site.circulation",
+      "position": [
+        -102,
+        0,
+        36
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.50",
+      "chunk": "site.circulation",
+      "position": [
+        -104,
+        0,
+        68.72
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.51",
+      "chunk": "site.circulation",
+      "position": [
+        -104,
+        0,
+        70
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.52",
+      "chunk": "site.circulation",
+      "position": [
+        82,
+        0,
+        108.8
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.53",
+      "chunk": "site.circulation",
+      "position": [
+        82,
+        0,
+        116
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.54",
+      "chunk": "site.circulation",
+      "position": [
+        -84.5,
+        0,
+        110
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.55",
+      "chunk": "site.circulation",
+      "position": [
+        -58,
+        0,
+        110
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.56",
+      "chunk": "site.circulation",
+      "position": [
+        -58,
+        0,
+        84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.57",
+      "chunk": "site.circulation",
+      "position": [
+        -56,
+        0,
+        84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.58",
+      "chunk": "site.circulation",
+      "position": [
+        -6,
+        0,
+        -58
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.59",
+      "chunk": "site.circulation",
+      "position": [
+        95.716,
+        0,
+        -40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.60",
+      "chunk": "site.circulation",
+      "position": [
+        65.62,
+        0,
+        -74
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.61",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        -74
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.62",
+      "chunk": "site.circulation",
+      "position": [
+        62,
+        0,
+        -40
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.63",
+      "chunk": "site.circulation",
+      "position": [
+        123.29,
+        0,
+        -24
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.64",
+      "chunk": "site.circulation",
+      "position": [
+        124,
+        0,
+        -24
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.65",
+      "chunk": "site.circulation",
+      "position": [
+        124,
+        0,
+        -22
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.66",
+      "chunk": "site.circulation",
+      "position": [
+        122,
+        0,
+        -22
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.67",
+      "chunk": "site.circulation",
+      "position": [
+        122,
+        0,
+        4
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.68",
+      "chunk": "site.circulation",
+      "position": [
+        63.62,
+        0,
+        -84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.69",
+      "chunk": "site.circulation",
+      "position": [
+        64,
+        0,
+        -84
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.70",
+      "chunk": "site.circulation",
+      "position": [
+        64,
+        0,
+        -74
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.71",
+      "chunk": "site.circulation",
+      "position": [
+        -94,
+        0,
+        -68.28
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.72",
+      "chunk": "site.circulation",
+      "position": [
+        -94,
+        0,
+        -26
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.73",
+      "chunk": "site.circulation",
+      "position": [
+        -106.38,
+        0,
+        -68
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.74",
+      "chunk": "site.circulation",
+      "position": [
+        -106,
+        0,
+        -68
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.75",
+      "chunk": "site.circulation",
+      "position": [
+        -106,
+        0,
+        -26
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.76",
+      "chunk": "site.circulation",
+      "position": [
+        -106.38,
+        0,
+        -86
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.77",
+      "chunk": "site.circulation",
+      "position": [
+        -106,
+        0,
+        -86
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.78",
+      "chunk": "site.circulation",
+      "position": [
+        -106,
+        0,
+        -82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.79",
+      "chunk": "site.circulation",
+      "position": [
+        -110,
+        0,
+        -82
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "path.80",
+      "chunk": "site.circulation",
+      "position": [
+        -110,
+        0,
+        -68
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "corr.L1.bay0",
+      "chunk": "A.L1",
+      "position": [
+        -25.515,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay1.threshold",
+      "chunk": "A.L1",
+      "position": [
+        -25.515,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L1.bay1",
+      "chunk": "A.L1",
+      "position": [
+        -16.515,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay2.threshold",
+      "chunk": "A.L1",
+      "position": [
+        -16.515,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L1.bay2",
+      "chunk": "A.L1",
+      "position": [
+        -7.515,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay3.threshold",
+      "chunk": "A.L1",
+      "position": [
+        -7.515,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L1.bay3",
+      "chunk": "A.L1",
+      "position": [
+        1.485,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay4.threshold",
+      "chunk": "A.L1",
+      "position": [
+        1.485,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L1.bay4",
+      "chunk": "A.L1",
+      "position": [
+        10.485,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay5.threshold",
+      "chunk": "A.L1",
+      "position": [
+        10.485,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L1.bay5",
+      "chunk": "A.L1",
+      "position": [
+        19.485,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A1.bay6.threshold",
+      "chunk": "A.L1",
+      "position": [
+        19.485,
+        0.16,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay1.aisle",
+      "chunk": "A1.bay1.interior",
+      "position": [
+        -25.53,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay2.aisle",
+      "chunk": "A1.bay2.interior",
+      "position": [
+        -16.53,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay3.aisle",
+      "chunk": "A1.bay3.interior",
+      "position": [
+        -7.53,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay4.aisle",
+      "chunk": "A1.bay4.interior",
+      "position": [
+        1.47,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay5.aisle",
+      "chunk": "A1.bay5.interior",
+      "position": [
+        10.47,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A1.bay6.aisle",
+      "chunk": "A1.bay6.interior",
+      "position": [
+        19.47,
+        0.16,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "A.east.sill",
+      "chunk": "A.L1",
+      "position": [
+        33.96,
+        0.16,
+        -24.63
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "A.east.turn",
+      "chunk": "A.L1",
+      "position": [
+        35.28,
+        0.16,
+        -24.63
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "A.east.path",
+      "chunk": "A.L1",
+      "position": [
+        35.28,
+        0,
+        -25.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "A.rear.approach",
+      "chunk": "A.L1",
+      "position": [
+        35.28,
+        0,
+        -38.14
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "corr.L1.west",
+      "chunk": "A.L1",
+      "position": [
+        -29.9,
+        0.16,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "corr.L1.east",
+      "chunk": "A.L1",
+      "position": [
+        30.15,
+        0.16,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "stair.CT1.L1.south-w",
+      "chunk": "A.L1",
+      "position": [
+        -31.42,
+        0.16,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L1.south-e",
+      "chunk": "A.L1",
+      "position": [
+        -28.48,
+        0.16,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L1.south-w",
+      "chunk": "A.L1",
+      "position": [
+        31.42,
+        0.16,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L1.south-e",
+      "chunk": "A.L1",
+      "position": [
+        28.48,
+        0.16,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "A.entrance",
+      "chunk": "A.L1",
+      "position": [
+        0,
+        0.16,
+        -23
+      ],
+      "kind": "portal"
+    },
+    {
+      "id": "A.entrance.hall",
+      "chunk": "A.L1",
+      "position": [
+        0,
+        0.16,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "A.entrance.low",
+      "chunk": "A.L1",
+      "position": [
+        0,
+        0,
+        -21.95
+      ],
+      "kind": "walk"
+    },
+    {
+      "id": "corr.L2.bay0",
+      "chunk": "A.L2",
+      "position": [
+        -25.515,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A2.bay1.threshold",
+      "chunk": "A.L2",
+      "position": [
+        -25.515,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.bay1",
+      "chunk": "A.L2",
+      "position": [
+        -16.515,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A2.bay2.threshold",
+      "chunk": "A.L2",
+      "position": [
+        -16.515,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.bay2",
+      "chunk": "A.L2",
+      "position": [
+        -7.515,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A2.bay3.threshold",
+      "chunk": "A.L2",
+      "position": [
+        -7.515,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.bay3",
+      "chunk": "A.L2",
+      "position": [
+        1.485,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A203.threshold",
+      "chunk": "A.L2",
+      "position": [
+        1.485,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.bay4",
+      "chunk": "A.L2",
+      "position": [
+        10.485,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A2.bay5.threshold",
+      "chunk": "A.L2",
+      "position": [
+        10.485,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.bay5",
+      "chunk": "A.L2",
+      "position": [
+        19.485,
+        3.76,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A2.bay6.threshold",
+      "chunk": "A.L2",
+      "position": [
+        19.485,
+        3.76,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A2.bay1.aisle",
+      "chunk": "A2.bay1.interior",
+      "position": [
+        -25.53,
+        3.76,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A2.bay2.aisle",
+      "chunk": "A2.bay2.interior",
+      "position": [
+        -16.53,
+        3.76,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A2.bay3.aisle",
+      "chunk": "A2.bay3.interior",
+      "position": [
+        -7.53,
+        3.76,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A2.bay5.aisle",
+      "chunk": "A2.bay5.interior",
+      "position": [
+        10.47,
+        3.76,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A2.bay6.aisle",
+      "chunk": "A2.bay6.interior",
+      "position": [
+        19.47,
+        3.76,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L2.west",
+      "chunk": "A.L2",
+      "position": [
+        -29.9,
+        3.76,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "corr.L2.east",
+      "chunk": "A.L2",
+      "position": [
+        30.15,
+        3.76,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "stair.CT1.L2.south-w",
+      "chunk": "A.L2",
+      "position": [
+        -31.42,
+        3.76,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L2.south-e",
+      "chunk": "A.L2",
+      "position": [
+        -28.48,
+        3.76,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L2.south-w",
+      "chunk": "A.L2",
+      "position": [
+        31.42,
+        3.76,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L2.south-e",
+      "chunk": "A.L2",
+      "position": [
+        28.48,
+        3.76,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "corr.L3.bay0",
+      "chunk": "A.L3",
+      "position": [
+        -25.515,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay1.threshold",
+      "chunk": "A.L3",
+      "position": [
+        -25.515,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.bay1",
+      "chunk": "A.L3",
+      "position": [
+        -16.515,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay2.threshold",
+      "chunk": "A.L3",
+      "position": [
+        -16.515,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.bay2",
+      "chunk": "A.L3",
+      "position": [
+        -7.515,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay3.threshold",
+      "chunk": "A.L3",
+      "position": [
+        -7.515,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.bay3",
+      "chunk": "A.L3",
+      "position": [
+        1.485,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay4.threshold",
+      "chunk": "A.L3",
+      "position": [
+        1.485,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.bay4",
+      "chunk": "A.L3",
+      "position": [
+        10.485,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay5.threshold",
+      "chunk": "A.L3",
+      "position": [
+        10.485,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.bay5",
+      "chunk": "A.L3",
+      "position": [
+        19.485,
+        7.36,
+        -24.6
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "room.A3.bay6.threshold",
+      "chunk": "A.L3",
+      "position": [
+        19.485,
+        7.36,
+        -26.9
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay1.aisle",
+      "chunk": "A3.bay1.interior",
+      "position": [
+        -25.53,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay2.aisle",
+      "chunk": "A3.bay2.interior",
+      "position": [
+        -16.53,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay3.aisle",
+      "chunk": "A3.bay3.interior",
+      "position": [
+        -7.53,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay4.aisle",
+      "chunk": "A3.bay4.interior",
+      "position": [
+        1.47,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay5.aisle",
+      "chunk": "A3.bay5.interior",
+      "position": [
+        10.47,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A3.bay6.aisle",
+      "chunk": "A3.bay6.interior",
+      "position": [
+        19.47,
+        7.36,
+        -33.75
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "corr.L3.west",
+      "chunk": "A.L3",
+      "position": [
+        -29.9,
+        7.36,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "corr.L3.east",
+      "chunk": "A.L3",
+      "position": [
+        30.15,
+        7.36,
+        -24.65
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "stair.CT1.L3.south-w",
+      "chunk": "A.L3",
+      "position": [
+        -31.42,
+        7.36,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L3.south-e",
+      "chunk": "A.L3",
+      "position": [
+        -28.48,
+        7.36,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L3.south-w",
+      "chunk": "A.L3",
+      "position": [
+        31.42,
+        7.36,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L3.south-e",
+      "chunk": "A.L3",
+      "position": [
+        28.48,
+        7.36,
+        -27.27
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L1.start",
+      "chunk": "A.CT1.1",
+      "position": [
+        -31.42,
+        0.16,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L1.lower-end",
+      "chunk": "A.CT1.1",
+      "position": [
+        -31.42,
+        1.96,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L1.mid-w",
+      "chunk": "A.CT1.1",
+      "position": [
+        -31.42,
+        1.96,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L1.mid-e",
+      "chunk": "A.CT1.1",
+      "position": [
+        -28.48,
+        1.96,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L1.upper-start",
+      "chunk": "A.CT1.1",
+      "position": [
+        -28.48,
+        1.96,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L2.finish",
+      "chunk": "A.CT1.1",
+      "position": [
+        -28.48,
+        3.76,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L2.start",
+      "chunk": "A.CT1.2",
+      "position": [
+        -31.42,
+        3.76,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L2.lower-end",
+      "chunk": "A.CT1.2",
+      "position": [
+        -31.42,
+        5.56,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L2.mid-w",
+      "chunk": "A.CT1.2",
+      "position": [
+        -31.42,
+        5.56,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L2.mid-e",
+      "chunk": "A.CT1.2",
+      "position": [
+        -28.48,
+        5.56,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT1.L2.upper-start",
+      "chunk": "A.CT1.2",
+      "position": [
+        -28.48,
+        5.56,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT1.L3.finish",
+      "chunk": "A.CT1.2",
+      "position": [
+        -28.48,
+        7.36,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L1.start",
+      "chunk": "A.CT2.1",
+      "position": [
+        31.42,
+        0.16,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L1.lower-end",
+      "chunk": "A.CT2.1",
+      "position": [
+        31.42,
+        1.96,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L1.mid-w",
+      "chunk": "A.CT2.1",
+      "position": [
+        31.42,
+        1.96,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L1.mid-e",
+      "chunk": "A.CT2.1",
+      "position": [
+        28.48,
+        1.96,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L1.upper-start",
+      "chunk": "A.CT2.1",
+      "position": [
+        28.48,
+        1.96,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L2.finish",
+      "chunk": "A.CT2.1",
+      "position": [
+        28.48,
+        3.76,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L2.start",
+      "chunk": "A.CT2.2",
+      "position": [
+        31.42,
+        3.76,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L2.lower-end",
+      "chunk": "A.CT2.2",
+      "position": [
+        31.42,
+        5.56,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L2.mid-w",
+      "chunk": "A.CT2.2",
+      "position": [
+        31.42,
+        5.56,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L2.mid-e",
+      "chunk": "A.CT2.2",
+      "position": [
+        28.48,
+        5.56,
+        -32.22
+      ],
+      "kind": "landing"
+    },
+    {
+      "id": "stair.CT2.L2.upper-start",
+      "chunk": "A.CT2.2",
+      "position": [
+        28.48,
+        5.56,
+        -31.54
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "stair.CT2.L3.finish",
+      "chunk": "A.CT2.2",
+      "position": [
+        28.48,
+        7.36,
+        -27.8
+      ],
+      "kind": "stairs"
+    },
+    {
+      "id": "room.A203.aisle.entry",
+      "chunk": "A.11A2",
+      "position": [
+        1.15,
+        3.76,
+        -27.36
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A203.aisle.front",
+      "chunk": "A.11A2",
+      "position": [
+        1.15,
+        3.76,
+        -33.4
+      ],
+      "kind": "room"
+    },
+    {
+      "id": "room.A203.teaching",
+      "chunk": "A.11A2",
+      "position": [
+        3.46,
+        3.76,
+        -33.9
+      ],
+      "kind": "room"
+    }
+  ],
+  "links": [
+    {
+      "from": "yard.entry",
+      "to": "yard.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.front",
+      "to": "yard.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.south",
+      "to": "yard.sw",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.south",
+      "to": "yard.se",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.sw",
+      "to": "yard.nw",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.se",
+      "to": "yard.ne",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.nw",
+      "to": "yard.front",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.ne",
+      "to": "yard.front",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.sw",
+      "to": "yard.se",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.nw",
+      "to": "yard.ne",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "gate.exit",
+      "to": "gate.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "gate.main.leaf.-1"
+    },
+    {
+      "from": "gate.threshold",
+      "to": "yard.entry",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.B.room.1.outside",
+      "to": "building.B.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.B.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.B.room.1.inside",
+      "to": "building.B.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.B.room.2.outside",
+      "to": "building.B.room.2.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.B.room.2",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.B.room.2.inside",
+      "to": "building.B.room.2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.library.room.1.outside",
+      "to": "building.library.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.library.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.library.room.1.inside",
+      "to": "building.library.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.library.room.2.outside",
+      "to": "building.library.room.2.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.library.room.2",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.library.room.2.inside",
+      "to": "building.library.room.2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.gym.room.1.outside",
+      "to": "building.gym.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.gym.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.gym.room.1.inside",
+      "to": "building.gym.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.medical.room.1.outside",
+      "to": "building.medical.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.medical.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.medical.room.1.inside",
+      "to": "building.medical.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.guard.room.1.outside",
+      "to": "building.guard.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.guard.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.guard.room.1.inside",
+      "to": "building.guard.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.storage.room.1.outside",
+      "to": "building.storage.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.storage.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.storage.room.1.inside",
+      "to": "building.storage.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.storage.room.2.outside",
+      "to": "building.storage.room.2.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.storage.room.2",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.storage.room.2.inside",
+      "to": "building.storage.room.2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.technical.room.1.outside",
+      "to": "building.technical.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.technical.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.technical.room.1.inside",
+      "to": "building.technical.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.technical.room.1.aisle",
+      "to": "building.technical.room.1.service-start",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.technical.room.1.service-start",
+      "to": "building.technical.room.1.service-turn",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.technical.room.1.service-turn",
+      "to": "building.technical.room.1.breaker",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.1.rear.outside",
+      "to": "building.hall.room.1.rear.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.hall.room.1.rear",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.hall.room.1.rear.inside",
+      "to": "building.hall.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.1.outside",
+      "to": "building.hall.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.hall.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.hall.room.1.inside",
+      "to": "building.hall.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.2.outside",
+      "to": "building.hall.room.2.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.hall.room.2",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.hall.room.2.inside",
+      "to": "building.hall.room.2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.1.rear.outside",
+      "to": "building.canteen.room.1.rear.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.canteen.room.1.rear",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.canteen.room.1.rear.inside",
+      "to": "building.canteen.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.1.outside",
+      "to": "building.canteen.room.1.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.canteen.room.1",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.canteen.room.1.inside",
+      "to": "building.canteen.room.1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.2.outside",
+      "to": "building.canteen.room.2.inside",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.canteen.room.2",
+      "minWidth": 1.2
+    },
+    {
+      "from": "building.canteen.room.2.inside",
+      "to": "building.canteen.room.2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.north",
+      "to": "building.C.L1.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.north",
+      "to": "building.C.L1.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.stairExit",
+      "to": "building.C.L1.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.lower",
+      "to": "building.C.L1.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.flightStart",
+      "to": "building.C.L1.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.flightEnd",
+      "to": "building.C.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.stairExit",
+      "to": "building.C.L1.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.out0",
+      "to": "building.C.L1.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L1.r0"
+    },
+    {
+      "from": "building.C.L1.out0",
+      "to": "building.C.L1.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.out1",
+      "to": "building.C.L1.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L1.r1"
+    },
+    {
+      "from": "building.C.L1.out1",
+      "to": "building.C.L1.out2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.out2",
+      "to": "building.C.L1.inside2",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L1.r2"
+    },
+    {
+      "from": "building.C.L1.out2",
+      "to": "building.C.L1.out3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.out3",
+      "to": "building.C.L1.inside3",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L1.r3"
+    },
+    {
+      "from": "building.C.L1.out3",
+      "to": "building.C.L1.out4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.out4",
+      "to": "building.C.L1.inside4",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L1.r4"
+    },
+    {
+      "from": "building.C.L1.out4",
+      "to": "building.C.L1.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.south",
+      "to": "building.C.L1.threshold",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.threshold",
+      "to": "building.C.L1.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.bridge",
+      "to": "building.C.L1.north",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.bridge",
+      "to": "corr.L1.west",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.north",
+      "to": "building.C.L2.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.north",
+      "to": "building.C.L2.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.stairExit",
+      "to": "building.C.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.lower",
+      "to": "building.C.L2.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.flightStart",
+      "to": "building.C.L2.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.flightEnd",
+      "to": "building.C.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.stairExit",
+      "to": "building.C.L2.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.out0",
+      "to": "building.C.L2.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L2.r0"
+    },
+    {
+      "from": "building.C.L2.out0",
+      "to": "building.C.L2.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.out1",
+      "to": "building.C.L2.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L2.r1"
+    },
+    {
+      "from": "building.C.L2.out1",
+      "to": "building.C.L2.out2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.out2",
+      "to": "building.C.L2.inside2",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L2.r2"
+    },
+    {
+      "from": "building.C.L2.out2",
+      "to": "building.C.L2.out3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.out3",
+      "to": "building.C.L2.inside3",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L2.r3"
+    },
+    {
+      "from": "building.C.L2.out3",
+      "to": "building.C.L2.out4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.out4",
+      "to": "building.C.L2.inside4",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L2.r4"
+    },
+    {
+      "from": "building.C.L2.out4",
+      "to": "building.C.L2.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.bridge",
+      "to": "building.C.L2.north",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L2.bridge",
+      "to": "corr.L2.west",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.north",
+      "to": "building.C.L3.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.north",
+      "to": "building.C.L3.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.stairExit",
+      "to": "building.C.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.stairExit",
+      "to": "building.C.L3.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.out0",
+      "to": "building.C.L3.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L3.r0"
+    },
+    {
+      "from": "building.C.L3.out0",
+      "to": "building.C.L3.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.out1",
+      "to": "building.C.L3.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L3.r1"
+    },
+    {
+      "from": "building.C.L3.out1",
+      "to": "building.C.L3.out2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.out2",
+      "to": "building.C.L3.inside2",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L3.r2"
+    },
+    {
+      "from": "building.C.L3.out2",
+      "to": "building.C.L3.out3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.out3",
+      "to": "building.C.L3.inside3",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L3.r3"
+    },
+    {
+      "from": "building.C.L3.out3",
+      "to": "building.C.L3.out4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.out4",
+      "to": "building.C.L3.inside4",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.C.L3.r4"
+    },
+    {
+      "from": "building.C.L3.out4",
+      "to": "building.C.L3.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.bridge",
+      "to": "building.C.L3.north",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L3.bridge",
+      "to": "corr.L3.west",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.north",
+      "to": "building.admin.L1.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.north",
+      "to": "building.admin.L1.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.stairExit",
+      "to": "building.admin.L1.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.lower",
+      "to": "building.admin.L1.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.flightStart",
+      "to": "building.admin.L1.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.flightEnd",
+      "to": "building.admin.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.stairExit",
+      "to": "building.admin.L1.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.out0",
+      "to": "building.admin.L1.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin.L1.r0"
+    },
+    {
+      "from": "building.admin.L1.out0",
+      "to": "building.admin.L1.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.out1",
+      "to": "building.admin.L1.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin.L1.r1"
+    },
+    {
+      "from": "building.admin.L1.out1",
+      "to": "building.admin.L1.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.south",
+      "to": "building.admin.L1.threshold",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.threshold",
+      "to": "building.admin.L1.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.north",
+      "to": "building.admin.L2.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.north",
+      "to": "building.admin.L2.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.stairExit",
+      "to": "building.admin.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.stairExit",
+      "to": "building.admin.L2.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.out0",
+      "to": "building.admin.L2.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin.L2.r0"
+    },
+    {
+      "from": "building.admin.L2.out0",
+      "to": "building.admin.L2.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L2.out1",
+      "to": "building.admin.L2.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin.L2.r1"
+    },
+    {
+      "from": "building.admin.L2.out1",
+      "to": "building.admin.L2.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.north",
+      "to": "building.admin3.L1.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.north",
+      "to": "building.admin3.L1.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.stairExit",
+      "to": "building.admin3.L1.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.lower",
+      "to": "building.admin3.L1.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.flightStart",
+      "to": "building.admin3.L1.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.flightEnd",
+      "to": "building.admin3.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.stairExit",
+      "to": "building.admin3.L1.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.out0",
+      "to": "building.admin3.L1.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L1.r0"
+    },
+    {
+      "from": "building.admin3.L1.out0",
+      "to": "building.admin3.L1.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.out1",
+      "to": "building.admin3.L1.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L1.r1"
+    },
+    {
+      "from": "building.admin3.L1.out1",
+      "to": "building.admin3.L1.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.south",
+      "to": "building.admin3.L1.threshold",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.threshold",
+      "to": "building.admin3.L1.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.north",
+      "to": "building.admin3.L2.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.north",
+      "to": "building.admin3.L2.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.stairExit",
+      "to": "building.admin3.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.lower",
+      "to": "building.admin3.L2.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.flightStart",
+      "to": "building.admin3.L2.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.flightEnd",
+      "to": "building.admin3.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.stairExit",
+      "to": "building.admin3.L2.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.out0",
+      "to": "building.admin3.L2.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L2.r0"
+    },
+    {
+      "from": "building.admin3.L2.out0",
+      "to": "building.admin3.L2.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L2.out1",
+      "to": "building.admin3.L2.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L2.r1"
+    },
+    {
+      "from": "building.admin3.L2.out1",
+      "to": "building.admin3.L2.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.north",
+      "to": "building.admin3.L3.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.north",
+      "to": "building.admin3.L3.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.stairExit",
+      "to": "building.admin3.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.stairExit",
+      "to": "building.admin3.L3.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.out0",
+      "to": "building.admin3.L3.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L3.r0"
+    },
+    {
+      "from": "building.admin3.L3.out0",
+      "to": "building.admin3.L3.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L3.out1",
+      "to": "building.admin3.L3.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.admin3.L3.r1"
+    },
+    {
+      "from": "building.admin3.L3.out1",
+      "to": "building.admin3.L3.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.north",
+      "to": "building.lab.L1.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.north",
+      "to": "building.lab.L1.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.stairExit",
+      "to": "building.lab.L1.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.lower",
+      "to": "building.lab.L1.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.flightStart",
+      "to": "building.lab.L1.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.flightEnd",
+      "to": "building.lab.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.stairExit",
+      "to": "building.lab.L1.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.out0",
+      "to": "building.lab.L1.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L1.r0"
+    },
+    {
+      "from": "building.lab.L1.out0",
+      "to": "building.lab.L1.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.out1",
+      "to": "building.lab.L1.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L1.r1"
+    },
+    {
+      "from": "building.lab.L1.out1",
+      "to": "building.lab.L1.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.south",
+      "to": "building.lab.L1.threshold",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.threshold",
+      "to": "building.lab.L1.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.north",
+      "to": "building.lab.L2.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.north",
+      "to": "building.lab.L2.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.stairExit",
+      "to": "building.lab.L2.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.lower",
+      "to": "building.lab.L2.flightStart",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.flightStart",
+      "to": "building.lab.L2.flightEnd",
+      "kind": "stairs",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.flightEnd",
+      "to": "building.lab.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.stairExit",
+      "to": "building.lab.L2.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.out0",
+      "to": "building.lab.L2.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L2.r0"
+    },
+    {
+      "from": "building.lab.L2.out0",
+      "to": "building.lab.L2.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L2.out1",
+      "to": "building.lab.L2.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L2.r1"
+    },
+    {
+      "from": "building.lab.L2.out1",
+      "to": "building.lab.L2.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.north",
+      "to": "building.lab.L3.lower",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.north",
+      "to": "building.lab.L3.stairExit",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.stairExit",
+      "to": "building.lab.L3.upper",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.stairExit",
+      "to": "building.lab.L3.out0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.out0",
+      "to": "building.lab.L3.inside0",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L3.r0"
+    },
+    {
+      "from": "building.lab.L3.out0",
+      "to": "building.lab.L3.out1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L3.out1",
+      "to": "building.lab.L3.inside1",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.building.lab.L3.r1"
+    },
+    {
+      "from": "building.lab.L3.out1",
+      "to": "building.lab.L3.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.0",
+      "to": "garden.node.1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.2",
+      "to": "garden.node.3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.3",
+      "to": "garden.node.4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.1",
+      "to": "garden.sw.shelter.junction",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.sw.shelter.junction",
+      "to": "garden.node.2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.sw.shelter.junction",
+      "to": "garden.sw.shelter.seat",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.4",
+      "to": "garden.node.1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "gate.side.portal",
+      "to": "gate.side.exit",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "gate.side.leaf.-1"
+    },
+    {
+      "from": "sports.entry",
+      "to": "sports.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "parking.door",
+      "to": "parking.center",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.student-parking.door",
+      "to": "building.student-parking.center",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "pond.junction",
+      "to": "pond.south",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "pond.junction",
+      "to": "pond.north",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "pond.junction",
+      "to": "pond.shelter",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.C.L1.approach",
+      "to": "path.0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.0",
+      "to": "path.1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.1",
+      "to": "path.2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.2",
+      "to": "yard.entry",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.1.outside",
+      "to": "path.3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.3",
+      "to": "path.4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.4",
+      "to": "yard.entry",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.1.rear.outside",
+      "to": "path.5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.5",
+      "to": "path.6",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.6",
+      "to": "path.7",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.7",
+      "to": "path.8",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.8",
+      "to": "path.4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.medical.room.1.outside",
+      "to": "path.9",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.9",
+      "to": "path.10",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.10",
+      "to": "path.11",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.11",
+      "to": "path.1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin.L1.approach",
+      "to": "path.12",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.12",
+      "to": "path.13",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.13",
+      "to": "path.14",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.14",
+      "to": "path.4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.guard.room.1.outside",
+      "to": "path.15",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.15",
+      "to": "path.16",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.16",
+      "to": "path.17",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.17",
+      "to": "path.18",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.18",
+      "to": "path.19",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.19",
+      "to": "path.13",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.library.room.2.outside",
+      "to": "path.20",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.20",
+      "to": "path.21",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.21",
+      "to": "path.11",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "pond.south",
+      "to": "path.22",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.22",
+      "to": "path.23",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.23",
+      "to": "path.24",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.24",
+      "to": "path.25",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.25",
+      "to": "path.26",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.26",
+      "to": "path.7",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.rear.approach",
+      "to": "path.27",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.27",
+      "to": "path.25",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.canteen.room.2.outside",
+      "to": "path.28",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.28",
+      "to": "path.29",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.29",
+      "to": "path.14",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.B.room.2.outside",
+      "to": "path.30",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.30",
+      "to": "path.31",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.31",
+      "to": "path.10",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "pond.north",
+      "to": "path.32",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.32",
+      "to": "path.33",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.33",
+      "to": "path.34",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.34",
+      "to": "path.24",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.library.room.1.outside",
+      "to": "path.35",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.35",
+      "to": "path.36",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.36",
+      "to": "path.37",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.37",
+      "to": "path.21",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.lab.L1.approach",
+      "to": "path.38",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.38",
+      "to": "path.39",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.39",
+      "to": "path.40",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.40",
+      "to": "path.6",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.admin3.L1.approach",
+      "to": "path.41",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.41",
+      "to": "path.13",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.1.outside",
+      "to": "path.42",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.42",
+      "to": "path.43",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.43",
+      "to": "path.44",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.44",
+      "to": "path.25",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "garden.node.0",
+      "to": "path.45",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.45",
+      "to": "path.46",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.46",
+      "to": "path.47",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.47",
+      "to": "path.48",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.48",
+      "to": "path.49",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.49",
+      "to": "path.36",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.B.room.1.outside",
+      "to": "path.50",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.50",
+      "to": "path.51",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.51",
+      "to": "path.31",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "parking.door",
+      "to": "path.52",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.52",
+      "to": "path.53",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.53",
+      "to": "path.16",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.student-parking.door",
+      "to": "path.54",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.54",
+      "to": "path.55",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.55",
+      "to": "path.56",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.56",
+      "to": "path.57",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.57",
+      "to": "path.10",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "sports.entry",
+      "to": "path.58",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.58",
+      "to": "path.33",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.2.outside",
+      "to": "path.59",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.59",
+      "to": "path.43",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.hall.room.1.rear.outside",
+      "to": "path.60",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.60",
+      "to": "path.61",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.61",
+      "to": "path.62",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.62",
+      "to": "path.43",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "gate.side.portal",
+      "to": "path.63",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.63",
+      "to": "path.64",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.64",
+      "to": "path.65",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.65",
+      "to": "path.66",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.66",
+      "to": "path.67",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.67",
+      "to": "path.39",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.gym.room.1.outside",
+      "to": "path.68",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.68",
+      "to": "path.69",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.69",
+      "to": "path.70",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.70",
+      "to": "path.61",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.storage.room.2.outside",
+      "to": "path.71",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.71",
+      "to": "path.72",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.72",
+      "to": "path.46",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.storage.room.1.outside",
+      "to": "path.73",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.73",
+      "to": "path.74",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.74",
+      "to": "path.75",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.75",
+      "to": "path.72",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "building.technical.room.1.outside",
+      "to": "path.76",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.76",
+      "to": "path.77",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.77",
+      "to": "path.78",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.78",
+      "to": "path.79",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.79",
+      "to": "path.80",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "path.80",
+      "to": "path.74",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.bay0",
+      "to": "room.A1.bay1.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay1",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay1",
+      "to": "room.A1.bay2.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay2",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay0",
+      "to": "corr.L1.bay1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.bay2",
+      "to": "room.A1.bay3.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay3",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay1",
+      "to": "corr.L1.bay2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.bay3",
+      "to": "room.A1.bay4.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay4",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay2",
+      "to": "corr.L1.bay3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.bay4",
+      "to": "room.A1.bay5.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay5",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay3",
+      "to": "corr.L1.bay4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.bay5",
+      "to": "room.A1.bay6.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A1.bay6",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L1.bay4",
+      "to": "corr.L1.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay1.threshold",
+      "to": "room.A1.bay1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay2.threshold",
+      "to": "room.A1.bay2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay3.threshold",
+      "to": "room.A1.bay3.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay4.threshold",
+      "to": "room.A1.bay4.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay5.threshold",
+      "to": "room.A1.bay5.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A1.bay6.threshold",
+      "to": "room.A1.bay6.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.east",
+      "to": "A.east.sill",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.east.sill",
+      "to": "A.east.turn",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.east.turn",
+      "to": "A.east.path",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.east.path",
+      "to": "A.rear.approach",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.west",
+      "to": "stair.CT1.L1.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.west",
+      "to": "stair.CT1.L1.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.west",
+      "to": "corr.L1.bay0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.east",
+      "to": "corr.L1.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.east",
+      "to": "stair.CT2.L1.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L1.east",
+      "to": "stair.CT2.L1.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "yard.approach",
+      "to": "A.entrance.low",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.entrance.low",
+      "to": "A.entrance",
+      "kind": "ramp",
+      "bidirectional": true,
+      "minWidth": 6.38
+    },
+    {
+      "from": "A.entrance",
+      "to": "A.entrance.hall",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "A.entrance.hall",
+      "to": "corr.L1.bay3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.bay0",
+      "to": "room.A2.bay1.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A2.bay1",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay1",
+      "to": "room.A2.bay2.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A2.bay2",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay0",
+      "to": "corr.L2.bay1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.bay2",
+      "to": "room.A2.bay3.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A2.bay3",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay1",
+      "to": "corr.L2.bay2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.bay3",
+      "to": "room.A203.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A203",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay2",
+      "to": "corr.L2.bay3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.bay4",
+      "to": "room.A2.bay5.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A2.bay5",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay3",
+      "to": "corr.L2.bay4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.bay5",
+      "to": "room.A2.bay6.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A2.bay6",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L2.bay4",
+      "to": "corr.L2.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A2.bay1.threshold",
+      "to": "room.A2.bay1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A2.bay2.threshold",
+      "to": "room.A2.bay2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A2.bay3.threshold",
+      "to": "room.A2.bay3.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A2.bay5.threshold",
+      "to": "room.A2.bay5.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A2.bay6.threshold",
+      "to": "room.A2.bay6.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.west",
+      "to": "stair.CT1.L2.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.west",
+      "to": "stair.CT1.L2.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.west",
+      "to": "corr.L2.bay0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.east",
+      "to": "corr.L2.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.east",
+      "to": "stair.CT2.L2.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L2.east",
+      "to": "stair.CT2.L2.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.bay0",
+      "to": "room.A3.bay1.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay1",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay1",
+      "to": "room.A3.bay2.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay2",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay0",
+      "to": "corr.L3.bay1",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.bay2",
+      "to": "room.A3.bay3.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay3",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay1",
+      "to": "corr.L3.bay2",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.bay3",
+      "to": "room.A3.bay4.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay4",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay2",
+      "to": "corr.L3.bay3",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.bay4",
+      "to": "room.A3.bay5.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay5",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay3",
+      "to": "corr.L3.bay4",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.bay5",
+      "to": "room.A3.bay6.threshold",
+      "kind": "door",
+      "bidirectional": true,
+      "doorId": "door.A3.bay6",
+      "minWidth": 1.26
+    },
+    {
+      "from": "corr.L3.bay4",
+      "to": "corr.L3.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay1.threshold",
+      "to": "room.A3.bay1.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay2.threshold",
+      "to": "room.A3.bay2.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay3.threshold",
+      "to": "room.A3.bay3.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay4.threshold",
+      "to": "room.A3.bay4.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay5.threshold",
+      "to": "room.A3.bay5.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A3.bay6.threshold",
+      "to": "room.A3.bay6.aisle",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.west",
+      "to": "stair.CT1.L3.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.west",
+      "to": "stair.CT1.L3.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.west",
+      "to": "corr.L3.bay0",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.east",
+      "to": "corr.L3.bay5",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.east",
+      "to": "stair.CT2.L3.south-w",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "corr.L3.east",
+      "to": "stair.CT2.L3.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT1.L1.start",
+      "to": "stair.CT1.L1.lower-end",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L1.lower-end",
+      "to": "stair.CT1.L1.mid-w",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L1.mid-w",
+      "to": "stair.CT1.L1.mid-e",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L1.mid-e",
+      "to": "stair.CT1.L1.upper-start",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L1.upper-start",
+      "to": "stair.CT1.L2.finish",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L1.south-w",
+      "to": "stair.CT1.L1.start",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT1.L2.finish",
+      "to": "stair.CT1.L2.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT1.L2.start",
+      "to": "stair.CT1.L2.lower-end",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L2.lower-end",
+      "to": "stair.CT1.L2.mid-w",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L2.mid-w",
+      "to": "stair.CT1.L2.mid-e",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L2.mid-e",
+      "to": "stair.CT1.L2.upper-start",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L2.upper-start",
+      "to": "stair.CT1.L3.finish",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT1",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT1.L2.south-w",
+      "to": "stair.CT1.L2.start",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT1.L3.finish",
+      "to": "stair.CT1.L3.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT2.L1.start",
+      "to": "stair.CT2.L1.lower-end",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L1.lower-end",
+      "to": "stair.CT2.L1.mid-w",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L1.mid-w",
+      "to": "stair.CT2.L1.mid-e",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L1.mid-e",
+      "to": "stair.CT2.L1.upper-start",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L1.upper-start",
+      "to": "stair.CT2.L2.finish",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L1.south-w",
+      "to": "stair.CT2.L1.start",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT2.L2.finish",
+      "to": "stair.CT2.L2.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT2.L2.start",
+      "to": "stair.CT2.L2.lower-end",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L2.lower-end",
+      "to": "stair.CT2.L2.mid-w",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L2.mid-w",
+      "to": "stair.CT2.L2.mid-e",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L2.mid-e",
+      "to": "stair.CT2.L2.upper-start",
+      "kind": "landing",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L2.upper-start",
+      "to": "stair.CT2.L3.finish",
+      "kind": "ramp",
+      "bidirectional": true,
+      "stairId": "stair.CT2",
+      "minWidth": 2.01
+    },
+    {
+      "from": "stair.CT2.L2.south-w",
+      "to": "stair.CT2.L2.start",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "stair.CT2.L3.finish",
+      "to": "stair.CT2.L3.south-e",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A203.threshold",
+      "to": "room.A203.aisle.entry",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A203.aisle.entry",
+      "to": "room.A203.aisle.front",
+      "kind": "walk",
+      "bidirectional": true
+    },
+    {
+      "from": "room.A203.aisle.front",
+      "to": "room.A203.teaching",
+      "kind": "walk",
+      "bidirectional": true
+    }
+  ],
+  "stairConnections": [
+    {
+      "chunk": "building.C.L1",
+      "id": "building.C.L1.flight",
+      "stairId": "building.C.stair",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "building.C.L1.flightStart",
+        "building.C.L1.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "building.C.L2.flight",
+      "stairId": "building.C.stair",
+      "fromLevel": 2,
+      "toLevel": 3,
+      "nodes": [
+        "building.C.L2.flightStart",
+        "building.C.L2.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.admin.L1",
+      "id": "building.admin.L1.flight",
+      "stairId": "building.admin.stair",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "building.admin.L1.flightStart",
+        "building.admin.L1.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.admin3.L1",
+      "id": "building.admin3.L1.flight",
+      "stairId": "building.admin3.stair",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "building.admin3.L1.flightStart",
+        "building.admin3.L1.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.admin3.L2",
+      "id": "building.admin3.L2.flight",
+      "stairId": "building.admin3.stair",
+      "fromLevel": 2,
+      "toLevel": 3,
+      "nodes": [
+        "building.admin3.L2.flightStart",
+        "building.admin3.L2.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.lab.L1",
+      "id": "building.lab.L1.flight",
+      "stairId": "building.lab.stair",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "building.lab.L1.flightStart",
+        "building.lab.L1.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "building.lab.L2",
+      "id": "building.lab.L2.flight",
+      "stairId": "building.lab.stair",
+      "fromLevel": 2,
+      "toLevel": 3,
+      "nodes": [
+        "building.lab.L2.flightStart",
+        "building.lab.L2.flightEnd"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.1
+    },
+    {
+      "chunk": "A.CT1.1",
+      "id": "A.CT1.1.connection",
+      "stairId": "stair.CT1",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "stair.CT1.L1.start",
+        "stair.CT1.L1.lower-end",
+        "stair.CT1.L1.mid-w",
+        "stair.CT1.L1.mid-e",
+        "stair.CT1.L1.upper-start",
+        "stair.CT1.L2.finish"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.01
+    },
+    {
+      "chunk": "A.CT1.2",
+      "id": "A.CT1.2.connection",
+      "stairId": "stair.CT1",
+      "fromLevel": 2,
+      "toLevel": 3,
+      "nodes": [
+        "stair.CT1.L2.start",
+        "stair.CT1.L2.lower-end",
+        "stair.CT1.L2.mid-w",
+        "stair.CT1.L2.mid-e",
+        "stair.CT1.L2.upper-start",
+        "stair.CT1.L3.finish"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.01
+    },
+    {
+      "chunk": "A.CT2.1",
+      "id": "A.CT2.1.connection",
+      "stairId": "stair.CT2",
+      "fromLevel": 1,
+      "toLevel": 2,
+      "nodes": [
+        "stair.CT2.L1.start",
+        "stair.CT2.L1.lower-end",
+        "stair.CT2.L1.mid-w",
+        "stair.CT2.L1.mid-e",
+        "stair.CT2.L1.upper-start",
+        "stair.CT2.L2.finish"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.01
+    },
+    {
+      "chunk": "A.CT2.2",
+      "id": "A.CT2.2.connection",
+      "stairId": "stair.CT2",
+      "fromLevel": 2,
+      "toLevel": 3,
+      "nodes": [
+        "stair.CT2.L2.start",
+        "stair.CT2.L2.lower-end",
+        "stair.CT2.L2.mid-w",
+        "stair.CT2.L2.mid-e",
+        "stair.CT2.L2.upper-start",
+        "stair.CT2.L3.finish"
+      ],
+      "bidirectional": true,
+      "clearWidth": 2.01
+    }
+  ],
+  "portals": [
+    {
+      "chunk": "site.gate",
+      "id": "portal.gate.main",
+      "node": "gate.threshold",
+      "width": 8.7,
+      "height": 3.62,
+      "kind": "exit"
+    },
+    {
+      "chunk": "building.B",
+      "id": "portal.door.building.B.room.1",
+      "node": "building.B.room.1.inside",
+      "doorId": "door.building.B.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.B",
+      "id": "portal.door.building.B.room.2",
+      "node": "building.B.room.2.inside",
+      "doorId": "door.building.B.room.2",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.library",
+      "id": "portal.door.building.library.room.1",
+      "node": "building.library.room.1.inside",
+      "doorId": "door.building.library.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.library",
+      "id": "portal.door.building.library.room.2",
+      "node": "building.library.room.2.inside",
+      "doorId": "door.building.library.room.2",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.gym",
+      "id": "portal.door.building.gym.room.1",
+      "node": "building.gym.room.1.inside",
+      "doorId": "door.building.gym.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.medical",
+      "id": "portal.door.building.medical.room.1",
+      "node": "building.medical.room.1.inside",
+      "doorId": "door.building.medical.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.guard",
+      "id": "portal.door.building.guard.room.1",
+      "node": "building.guard.room.1.inside",
+      "doorId": "door.building.guard.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.storage",
+      "id": "portal.door.building.storage.room.1",
+      "node": "building.storage.room.1.inside",
+      "doorId": "door.building.storage.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.storage",
+      "id": "portal.door.building.storage.room.2",
+      "node": "building.storage.room.2.inside",
+      "doorId": "door.building.storage.room.2",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.technical",
+      "id": "portal.door.building.technical.room.1",
+      "node": "building.technical.room.1.inside",
+      "doorId": "door.building.technical.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.hall",
+      "id": "portal.door.building.hall.room.1.rear",
+      "node": "building.hall.room.1.rear.outside",
+      "doorId": "door.building.hall.room.1.rear",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "exit"
+    },
+    {
+      "chunk": "building.hall",
+      "id": "portal.door.building.hall.room.1",
+      "node": "building.hall.room.1.inside",
+      "doorId": "door.building.hall.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.hall",
+      "id": "portal.door.building.hall.room.2",
+      "node": "building.hall.room.2.inside",
+      "doorId": "door.building.hall.room.2",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.canteen",
+      "id": "portal.door.building.canteen.room.1.rear",
+      "node": "building.canteen.room.1.rear.outside",
+      "doorId": "door.building.canteen.room.1.rear",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "exit"
+    },
+    {
+      "chunk": "building.canteen",
+      "id": "portal.door.building.canteen.room.1",
+      "node": "building.canteen.room.1.inside",
+      "doorId": "door.building.canteen.room.1",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.canteen",
+      "id": "portal.door.building.canteen.room.2",
+      "node": "building.canteen.room.2.inside",
+      "doorId": "door.building.canteen.room.2",
+      "width": 1.3,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L1",
+      "id": "portal.door.building.C.L1.r0",
+      "node": "building.C.L1.inside0",
+      "doorId": "door.building.C.L1.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L1",
+      "id": "portal.door.building.C.L1.r1",
+      "node": "building.C.L1.inside1",
+      "doorId": "door.building.C.L1.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L1",
+      "id": "portal.door.building.C.L1.r2",
+      "node": "building.C.L1.inside2",
+      "doorId": "door.building.C.L1.r2",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L1",
+      "id": "portal.door.building.C.L1.r3",
+      "node": "building.C.L1.inside3",
+      "doorId": "door.building.C.L1.r3",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L1",
+      "id": "portal.door.building.C.L1.r4",
+      "node": "building.C.L1.inside4",
+      "doorId": "door.building.C.L1.r4",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "portal.door.building.C.L2.r0",
+      "node": "building.C.L2.inside0",
+      "doorId": "door.building.C.L2.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "portal.door.building.C.L2.r1",
+      "node": "building.C.L2.inside1",
+      "doorId": "door.building.C.L2.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "portal.door.building.C.L2.r2",
+      "node": "building.C.L2.inside2",
+      "doorId": "door.building.C.L2.r2",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "portal.door.building.C.L2.r3",
+      "node": "building.C.L2.inside3",
+      "doorId": "door.building.C.L2.r3",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L2",
+      "id": "portal.door.building.C.L2.r4",
+      "node": "building.C.L2.inside4",
+      "doorId": "door.building.C.L2.r4",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L3",
+      "id": "portal.door.building.C.L3.r0",
+      "node": "building.C.L3.inside0",
+      "doorId": "door.building.C.L3.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L3",
+      "id": "portal.door.building.C.L3.r1",
+      "node": "building.C.L3.inside1",
+      "doorId": "door.building.C.L3.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L3",
+      "id": "portal.door.building.C.L3.r2",
+      "node": "building.C.L3.inside2",
+      "doorId": "door.building.C.L3.r2",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L3",
+      "id": "portal.door.building.C.L3.r3",
+      "node": "building.C.L3.inside3",
+      "doorId": "door.building.C.L3.r3",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.C.L3",
+      "id": "portal.door.building.C.L3.r4",
+      "node": "building.C.L3.inside4",
+      "doorId": "door.building.C.L3.r4",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin.L1",
+      "id": "portal.door.building.admin.L1.r0",
+      "node": "building.admin.L1.inside0",
+      "doorId": "door.building.admin.L1.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin.L1",
+      "id": "portal.door.building.admin.L1.r1",
+      "node": "building.admin.L1.inside1",
+      "doorId": "door.building.admin.L1.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin.L2",
+      "id": "portal.door.building.admin.L2.r0",
+      "node": "building.admin.L2.inside0",
+      "doorId": "door.building.admin.L2.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin.L2",
+      "id": "portal.door.building.admin.L2.r1",
+      "node": "building.admin.L2.inside1",
+      "doorId": "door.building.admin.L2.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L1",
+      "id": "portal.door.building.admin3.L1.r0",
+      "node": "building.admin3.L1.inside0",
+      "doorId": "door.building.admin3.L1.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L1",
+      "id": "portal.door.building.admin3.L1.r1",
+      "node": "building.admin3.L1.inside1",
+      "doorId": "door.building.admin3.L1.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L2",
+      "id": "portal.door.building.admin3.L2.r0",
+      "node": "building.admin3.L2.inside0",
+      "doorId": "door.building.admin3.L2.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L2",
+      "id": "portal.door.building.admin3.L2.r1",
+      "node": "building.admin3.L2.inside1",
+      "doorId": "door.building.admin3.L2.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L3",
+      "id": "portal.door.building.admin3.L3.r0",
+      "node": "building.admin3.L3.inside0",
+      "doorId": "door.building.admin3.L3.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.admin3.L3",
+      "id": "portal.door.building.admin3.L3.r1",
+      "node": "building.admin3.L3.inside1",
+      "doorId": "door.building.admin3.L3.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L1",
+      "id": "portal.door.building.lab.L1.r0",
+      "node": "building.lab.L1.inside0",
+      "doorId": "door.building.lab.L1.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L1",
+      "id": "portal.door.building.lab.L1.r1",
+      "node": "building.lab.L1.inside1",
+      "doorId": "door.building.lab.L1.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L2",
+      "id": "portal.door.building.lab.L2.r0",
+      "node": "building.lab.L2.inside0",
+      "doorId": "door.building.lab.L2.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L2",
+      "id": "portal.door.building.lab.L2.r1",
+      "node": "building.lab.L2.inside1",
+      "doorId": "door.building.lab.L2.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L3",
+      "id": "portal.door.building.lab.L3.r0",
+      "node": "building.lab.L3.inside0",
+      "doorId": "door.building.lab.L3.r0",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "building.lab.L3",
+      "id": "portal.door.building.lab.L3.r1",
+      "node": "building.lab.L3.inside1",
+      "doorId": "door.building.lab.L3.r1",
+      "width": 1.52,
+      "height": 2.25,
+      "kind": "door"
+    },
+    {
+      "chunk": "gate.side",
+      "id": "portal.gate.side",
+      "node": "gate.side.portal",
+      "width": 5.22,
+      "height": 2.71,
+      "kind": "exit"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay1",
+      "node": "room.A1.bay1.threshold",
+      "doorId": "door.A1.bay1",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay2",
+      "node": "room.A1.bay2.threshold",
+      "doorId": "door.A1.bay2",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay3",
+      "node": "room.A1.bay3.threshold",
+      "doorId": "door.A1.bay3",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay4",
+      "node": "room.A1.bay4.threshold",
+      "doorId": "door.A1.bay4",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay5",
+      "node": "room.A1.bay5.threshold",
+      "doorId": "door.A1.bay5",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.door.A1.bay6",
+      "node": "room.A1.bay6.threshold",
+      "doorId": "door.A1.bay6",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L1",
+      "id": "portal.A.entrance",
+      "node": "A.entrance",
+      "width": 6.38,
+      "height": 3.28,
+      "kind": "entrance"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A2.bay1",
+      "node": "room.A2.bay1.threshold",
+      "doorId": "door.A2.bay1",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A2.bay2",
+      "node": "room.A2.bay2.threshold",
+      "doorId": "door.A2.bay2",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A2.bay3",
+      "node": "room.A2.bay3.threshold",
+      "doorId": "door.A2.bay3",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A203",
+      "node": "room.A203.threshold",
+      "doorId": "door.A203",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A2.bay5",
+      "node": "room.A2.bay5.threshold",
+      "doorId": "door.A2.bay5",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L2",
+      "id": "portal.door.A2.bay6",
+      "node": "room.A2.bay6.threshold",
+      "doorId": "door.A2.bay6",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay1",
+      "node": "room.A3.bay1.threshold",
+      "doorId": "door.A3.bay1",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay2",
+      "node": "room.A3.bay2.threshold",
+      "doorId": "door.A3.bay2",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay3",
+      "node": "room.A3.bay3.threshold",
+      "doorId": "door.A3.bay3",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay4",
+      "node": "room.A3.bay4.threshold",
+      "doorId": "door.A3.bay4",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay5",
+      "node": "room.A3.bay5.threshold",
+      "doorId": "door.A3.bay5",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    },
+    {
+      "chunk": "A.L3",
+      "id": "portal.door.A3.bay6",
+      "node": "room.A3.bay6.threshold",
+      "doorId": "door.A3.bay6",
+      "width": 1.33,
+      "height": 2.22,
+      "kind": "door"
+    }
+  ]
+}

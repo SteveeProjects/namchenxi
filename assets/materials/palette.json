@@ -1,0 +1,580 @@
+{
+  "stucco": {
+    "map": "stucco",
+    "normal": 0.66,
+    "tile": 2.5,
+    "roughness": 0.94
+  },
+  "lower-stucco": {
+    "map": "lower-stucco",
+    "normal": 0.8,
+    "tile": 2.0
+  },
+  "trim": {
+    "map": "trim",
+    "normal": 0.51,
+    "tile": 1.65
+  },
+  "cement": {
+    "map": "cement",
+    "normal": 0.52,
+    "tile": 2.3
+  },
+  "painted-wall": {
+    "map": "painted-wall",
+    "normal": 0.55,
+    "tile": 2.8
+  },
+  "interior-dado": {
+    "map": "interior-dado",
+    "normal": 0.51,
+    "tile": 1.8
+  },
+  "pavers": {
+    "map": "courtyard-04",
+    "normal": 0.64,
+    "tile": 4.64,
+    "highResolution": true,
+    "macro": 0.073
+  },
+  "path": {
+    "map": "walkway-04",
+    "normal": 0.54,
+    "tile": 3.84,
+    "highResolution": true,
+    "macro": 0.047
+  },
+  "terrazzo": {
+    "map": "terrazzo",
+    "normal": 0.45,
+    "tile": 2.42,
+    "roughness": 0.72
+  },
+  "basalt": {
+    "map": "basalt",
+    "normal": 0.55,
+    "tile": 2.04
+  },
+  "lawn": {
+    "map": "lawn-04",
+    "normal": 0.54,
+    "tile": 5.28,
+    "highResolution": true,
+    "macro": 0.128
+  },
+  "soil": {
+    "map": "soil",
+    "normal": 0.6,
+    "tile": 2.4
+  },
+  "wood": {
+    "map": "wood",
+    "normal": 0.66,
+    "tile": 1.05
+  },
+  "wood-dark": {
+    "map": "wood",
+    "normal": 0.42,
+    "tile": 1.0,
+    "color": "#776d5c",
+    "roughness": 0.72
+  },
+  "lacquer": {
+    "map": "lacquer",
+    "normal": 0.4,
+    "tile": 2.2,
+    "roughness": 0.72
+  },
+  "roof": {
+    "map": "clay-roof-04",
+    "normal": 0.71,
+    "tile": [
+      2.16,
+      2.88
+    ],
+    "roughness": 0.96,
+    "highResolution": true
+  },
+  "roof-edge": {
+    "map": "roof",
+    "normal": 0.65,
+    "tile": 2.0,
+    "color": "#70372b"
+  },
+  "iron": {
+    "color": "#394442",
+    "roughness": 0.66,
+    "metalness": 0.36
+  },
+  "pole": {
+    "color": "#a5ac9e",
+    "roughness": 0.34,
+    "metalness": 0.59
+  },
+  "brass": {
+    "color": "#ac8944",
+    "roughness": 0.39,
+    "metalness": 0.38
+  },
+  "rope": {
+    "color": "#a6a59a",
+    "roughness": 0.9
+  },
+  "glass": {
+    "color": "#91a3a1",
+    "roughness": 0.22,
+    "transparent": true,
+    "opacity": 0.2,
+    "depthWrite": false,
+    "metalness": 0.09
+  },
+  "door-glass": {
+    "color": "#80a19f",
+    "roughness": 0.28,
+    "transparent": true,
+    "opacity": 0.28,
+    "depthWrite": false
+  },
+  "lamp": {
+    "color": "#ece0bc",
+    "roughness": 0.61,
+    "emissive": "#ffe5a9",
+    "emissiveIntensity": 0.1
+  },
+  "leaf": {
+    "map": "leaves",
+    "alphaTest": 0.28,
+    "side": "double",
+    "vertexColors": true,
+    "roughness": 0.93
+  },
+  "plant": {
+    "vertexColors": true,
+    "side": "double",
+    "roughness": 0.95
+  },
+  "bark": {
+    "map": "bark-04",
+    "normal": 0.57,
+    "tile": 1.28,
+    "color": "#d9c8ac",
+    "roughness": 0.97,
+    "highResolution": true
+  },
+  "flag": {
+    "map": "flag-vn",
+    "side": "double",
+    "roughness": 0.91
+  },
+  "school-logo": {
+    "map": "school-logo",
+    "extension": "png",
+    "alphaTest": 0.5,
+    "side": "double",
+    "roughness": 0.87
+  },
+  "school-sign": {
+    "map": "school-sign"
+  },
+  "gate-sign": {
+    "map": "gate-sign"
+  },
+  "flag-plaque": {
+    "map": "flag-plaque"
+  },
+  "room-11a2": {
+    "map": "room-11a2"
+  },
+  "stair-ct1": {
+    "map": "stair-ct1"
+  },
+  "floor-1": {
+    "map": "floor-1"
+  },
+  "floor-2": {
+    "map": "floor-2"
+  },
+  "floor-3": {
+    "map": "floor-3"
+  },
+  "notice": {
+    "map": "notice"
+  },
+  "direction": {
+    "map": "direction"
+  },
+  "class-banner": {
+    "map": "class-banner"
+  },
+  "contact": {
+    "map": "contact",
+    "transparent": true,
+    "depthWrite": false,
+    "roughness": 1
+  },
+  "asphalt": {
+    "map": "asphalt",
+    "normal": 0.56,
+    "tile": 4
+  },
+  "road-paint": {
+    "map": "trim",
+    "normal": 0.4,
+    "tile": 1.2,
+    "color": "#e2dcbd"
+  },
+  "stair-ct2": {
+    "map": "stair-ct2"
+  },
+  "room-a1.bay1": {
+    "map": "room-a1.bay1"
+  },
+  "room-a1.bay2": {
+    "map": "room-a1.bay2"
+  },
+  "room-a1.bay3": {
+    "map": "room-a1.bay3"
+  },
+  "room-a1.bay4": {
+    "map": "room-a1.bay4"
+  },
+  "room-a1.bay5": {
+    "map": "room-a1.bay5"
+  },
+  "room-a1.bay6": {
+    "map": "room-a1.bay6"
+  },
+  "room-a2.bay1": {
+    "map": "room-a2.bay1"
+  },
+  "room-a2.bay2": {
+    "map": "room-a2.bay2"
+  },
+  "room-a2.bay3": {
+    "map": "room-a2.bay3"
+  },
+  "room-a2.bay5": {
+    "map": "room-a2.bay5"
+  },
+  "room-a2.bay6": {
+    "map": "room-a2.bay6"
+  },
+  "room-a3.bay1": {
+    "map": "room-a3.bay1"
+  },
+  "room-a3.bay2": {
+    "map": "room-a3.bay2"
+  },
+  "room-a3.bay3": {
+    "map": "room-a3.bay3"
+  },
+  "room-a3.bay4": {
+    "map": "room-a3.bay4"
+  },
+  "room-a3.bay5": {
+    "map": "room-a3.bay5"
+  },
+  "room-a3.bay6": {
+    "map": "room-a3.bay6"
+  },
+  "campus-gate-side": {
+    "map": "campus-gate-side"
+  },
+  "campus-title-b": {
+    "map": "campus-title-b"
+  },
+  "campus-sign-b-1": {
+    "map": "campus-sign-b-1"
+  },
+  "campus-sign-b-2": {
+    "map": "campus-sign-b-2"
+  },
+  "campus-title-c": {
+    "map": "campus-title-c"
+  },
+  "campus-sign-c-1": {
+    "map": "campus-sign-c-1"
+  },
+  "campus-sign-c-2": {
+    "map": "campus-sign-c-2"
+  },
+  "campus-title-library": {
+    "map": "campus-title-library"
+  },
+  "campus-sign-library-1": {
+    "map": "campus-sign-library-1"
+  },
+  "campus-sign-library-2": {
+    "map": "campus-sign-library-2"
+  },
+  "campus-title-lab": {
+    "map": "campus-title-lab"
+  },
+  "campus-sign-lab-1": {
+    "map": "campus-sign-lab-1"
+  },
+  "campus-sign-lab-2": {
+    "map": "campus-sign-lab-2"
+  },
+  "campus-title-gym": {
+    "map": "campus-title-gym"
+  },
+  "campus-sign-gym-1": {
+    "map": "campus-sign-gym-1"
+  },
+  "campus-title-medical": {
+    "map": "campus-title-medical"
+  },
+  "campus-sign-medical-1": {
+    "map": "campus-sign-medical-1"
+  },
+  "campus-title-admin": {
+    "map": "campus-title-admin"
+  },
+  "campus-sign-admin-1": {
+    "map": "campus-sign-admin-1"
+  },
+  "campus-sign-admin-2": {
+    "map": "campus-sign-admin-2"
+  },
+  "campus-title-guard": {
+    "map": "campus-title-guard"
+  },
+  "campus-sign-guard-1": {
+    "map": "campus-sign-guard-1"
+  },
+  "campus-title-storage": {
+    "map": "campus-title-storage"
+  },
+  "campus-sign-storage-1": {
+    "map": "campus-sign-storage-1"
+  },
+  "campus-title-technical": {
+    "map": "campus-title-technical"
+  },
+  "campus-sign-technical-1": {
+    "map": "campus-sign-technical-1"
+  },
+  "sport-green": {
+    "map": "cement",
+    "normal": 0.38,
+    "tile": 2.6,
+    "color": "#4b8276",
+    "roughness": 0.83
+  },
+  "sport-line": {
+    "color": "#e3d8af",
+    "roughness": 0.87
+  },
+  "refresh-garden": {
+    "map": "refresh-garden"
+  },
+  "refresh-sports": {
+    "map": "refresh-sports"
+  },
+  "refresh-west": {
+    "map": "refresh-west"
+  },
+  "refresh-east": {
+    "map": "refresh-east"
+  },
+  "refresh-court": {
+    "map": "refresh-court"
+  },
+  "refresh-garden-route": {
+    "map": "refresh-garden-route"
+  },
+  "roof-cap": {
+    "color": "#a3563d",
+    "vertexColors": true,
+    "roughness": 0.87
+  },
+  "bronze-trim": {
+    "color": "#95734b",
+    "roughness": 0.61,
+    "metalness": 0.29
+  },
+  "mulch-detail": {
+    "vertexColors": true,
+    "roughness": 0.96,
+    "side": "double"
+  },
+  "planter-stone": {
+    "map": "trim",
+    "tile": 1.65,
+    "normal": 0.42,
+    "color": "#e8e6dc",
+    "roughness": 0.86
+  },
+  "pond-water": {
+    "color": "#277f74",
+    "roughness": 0.29,
+    "metalness": 0.23,
+    "water": true
+  },
+  "lotus-leaf": {
+    "color": "#638c38",
+    "roughness": 0.76
+  },
+  "lotus-petal": {
+    "color": "#df8299",
+    "roughness": 0.61
+  },
+  "stage-curtain": {
+    "color": "#973b40",
+    "roughness": 0.93
+  },
+  "generator-case": {
+    "color": "#d3a648",
+    "metalness": 0.2,
+    "roughness": 0.61
+  },
+  "campus-title-hall": {
+    "map": "campus-title-hall"
+  },
+  "campus-sign-hall-1": {
+    "map": "campus-sign-hall-1"
+  },
+  "campus-sign-hall-2": {
+    "map": "campus-sign-hall-2"
+  },
+  "campus-title-canteen": {
+    "map": "campus-title-canteen"
+  },
+  "campus-sign-canteen-1": {
+    "map": "campus-sign-canteen-1"
+  },
+  "campus-sign-canteen-2": {
+    "map": "campus-sign-canteen-2"
+  },
+  "track": {
+    "color": "#ae6558",
+    "roughness": 0.95
+  },
+  "pitch": {
+    "map": "lawn-04",
+    "tile": 10,
+    "color": "#9bad75",
+    "roughness": 0.92
+  },
+  "campus-sign-storage-2": {
+    "map": "campus-sign-storage-2"
+  },
+  "room-C-1-0": {
+    "map": "room-C-1-0"
+  },
+  "room-C-1-1": {
+    "map": "room-C-1-1"
+  },
+  "room-C-1-2": {
+    "map": "room-C-1-2"
+  },
+  "room-C-1-3": {
+    "map": "room-C-1-3"
+  },
+  "room-C-1-4": {
+    "map": "room-C-1-4"
+  },
+  "room-C-2-0": {
+    "map": "room-C-2-0"
+  },
+  "room-C-2-1": {
+    "map": "room-C-2-1"
+  },
+  "room-C-2-2": {
+    "map": "room-C-2-2"
+  },
+  "room-C-2-3": {
+    "map": "room-C-2-3"
+  },
+  "room-C-2-4": {
+    "map": "room-C-2-4"
+  },
+  "room-C-3-0": {
+    "map": "room-C-3-0"
+  },
+  "room-C-3-1": {
+    "map": "room-C-3-1"
+  },
+  "room-C-3-2": {
+    "map": "room-C-3-2"
+  },
+  "room-C-3-3": {
+    "map": "room-C-3-3"
+  },
+  "room-C-3-4": {
+    "map": "room-C-3-4"
+  },
+  "room-admin-1-0": {
+    "map": "room-admin-1-0"
+  },
+  "room-admin-1-1": {
+    "map": "room-admin-1-1"
+  },
+  "room-admin-2-0": {
+    "map": "room-admin-2-0"
+  },
+  "room-admin-2-1": {
+    "map": "room-admin-2-1"
+  },
+  "room-admin3-1-0": {
+    "map": "room-admin3-1-0"
+  },
+  "room-admin3-1-1": {
+    "map": "room-admin3-1-1"
+  },
+  "room-admin3-2-0": {
+    "map": "room-admin3-2-0"
+  },
+  "room-admin3-2-1": {
+    "map": "room-admin3-2-1"
+  },
+  "room-admin3-3-0": {
+    "map": "room-admin3-3-0"
+  },
+  "room-admin3-3-1": {
+    "map": "room-admin3-3-1"
+  },
+  "room-lab-1-0": {
+    "map": "room-lab-1-0"
+  },
+  "room-lab-1-1": {
+    "map": "room-lab-1-1"
+  },
+  "room-lab-2-0": {
+    "map": "room-lab-2-0"
+  },
+  "room-lab-2-1": {
+    "map": "room-lab-2-1"
+  },
+  "room-lab-3-0": {
+    "map": "room-lab-3-0"
+  },
+  "room-lab-3-1": {
+    "map": "room-lab-3-1"
+  },
+  "town-cream": {
+    "color": "#c9bbab",
+    "roughness": 0.91
+  },
+  "town-sage": {
+    "color": "#8d9a8e",
+    "roughness": 0.91
+  },
+  "town-clay": {
+    "color": "#bc9d8e",
+    "roughness": 0.91
+  },
+  "town-gray": {
+    "color": "#8e9aab",
+    "roughness": 0.91
+  },
+  "town-window": {
+    "color": "#506473",
+    "roughness": 0.62
+  },
+  "town-roof": {
+    "color": "#8e655e",
+    "roughness": 0.91
+  }
+}

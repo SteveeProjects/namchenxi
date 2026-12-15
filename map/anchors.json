@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "flag.review",
+    "type": "cutscene",
+    "chunk": "site.court",
+    "position": [
+      0,
+      0,
+      10
+    ],
+    "target": [
+      0,
+      5,
+      -2.47
+    ]
+  },
+  {
+    "id": "yard.checkpoint",
+    "type": "checkpoint",
+    "chunk": "site.court",
+    "position": [
+      0,
+      0,
+      -15
+    ],
+    "rotationY": 3.141592653589793
+  },
+  {
+    "id": "yard.patrol.w",
+    "type": "patrol",
+    "chunk": "site.court",
+    "position": [
+      -7,
+      0,
+      9
+    ]
+  },
+  {
+    "id": "yard.patrol.e",
+    "type": "patrol",
+    "chunk": "site.court",
+    "position": [
+      8,
+      0,
+      -10
+    ]
+  },
+  {
+    "id": "gate.main.leaf.-1.anchor",
+    "type": "door",
+    "chunk": "site.gate",
+    "position": [
+      -2.18,
+      0,
+      117.8
+    ],
+    "doorId": "gate.main.leaf.-1",
+    "roomId": null
+  },
+  {
+    "id": "gate.main.leaf.1.anchor",
+    "type": "door",
+    "chunk": "site.gate",
+    "position": [
+      2.18,
+      0,
+      117.8
+    ],
+    "doorId": "gate.main.leaf.1",
+    "roomId": null
+  },
+  {
+    "id": "gate.main.exit",
+    "type": "exit",
+    "chunk": "site.gate",
+    "position": [
+      0,
+      0,
+      119.5
+    ],
+    "rotationY": 0
+  },
+  {
+    "id": "gate.main.spawn",
+    "type": "player_spawn",
+    "chunk": "site.gate",
+    "position": [
+      0,
+      0,
+      115
+    ],
+    "rotationY": 3.141592653589793
+  },
+  {
+    "id": "door.building.B.room.1.anchor",
+    "type": "door",
+    "chunk": "building.B",
+    "position": [
+      -103.38,
+      0,
+      67.14
+    ],
+    "doorId": "door.building.B.room.1",
+    "roomId": "building.B.room.1"
+  },
+  {
+    "id": "building.B.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.B",
+    "position": [
+      -103.38,
+      0,
+      53.53
+    ],
+    "roomId": "building.B.room.1"
+  },
+  {
+    "id": "door.building.B.room.2.anchor",
+    "type": "door",
+    "chunk": "building.B",
+    "position": [
+      -87.08,
+      0,
+      67.14
+    ],
+    "doorId": "door.building.B.room.2",
+    "roomId": "building.B.room.2"
+  },
+  {
+    "id": "building.B.room.2.inspect",
+    "type": "interaction",
+    "chunk": "building.B",
+    "position": [
+      -87.08,
+      0,
+      53.53
+    ],
+    "roomId": "building.B.room.2"
+  },
+  {
+    "id": "door.building.library.room.1.anchor",
+    "type": "door",
+    "chunk": "building.library",
+    "position": [
+      -98.38,
+      0,
+      34.14
+    ],
+    "doorId": "door.building.library.room.1",
+    "roomId": "building.library.room.1"
+  },
+  {
+    "id": "building.library.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.library",
+    "position": [
+      -98.38,
+      0,
+      13.53
+    ],
+    "roomId": "building.library.room.1"
+  },
+  {
+    "id": "door.building.library.room.2.anchor",
+    "type": "door",
+    "chunk": "building.library",
+    "position": [
+      -79.888,
+      0,
+      34.14
+    ],
+    "doorId": "door.building.library.room.2",
+    "roomId": "building.library.room.2"
+  },
+  {
+    "id": "building.library.room.2.inspect",
+    "type": "interaction",
+    "chunk": "building.library",
+    "position": [
+      -79.888,
+      0,
+      13.53
+    ],
+    "roomId": "building.library.room.2"
+  },
+  {
+    "id": "door.building.gym.room.1.anchor",
+    "type": "door",
+    "chunk": "building.gym",
+    "position": [
+      63.62,
+      0,
+      -85.86
+    ],
+    "doorId": "door.building.gym.room.1",
+    "roomId": "building.gym.room.1"
+  },
+  {
+    "id": "building.gym.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.gym",
+    "position": [
+      63.62,
+      0,
+      -112.47
+    ],
+    "roomId": "building.gym.room.1"
+  },
+  {
+    "id": "door.building.medical.room.1.anchor",
+    "type": "door",
+    "chunk": "building.medical",
+    "position": [
+      -68.38,
+      0,
+      67.14
+    ],
+    "doorId": "door.building.medical.room.1",
+    "roomId": "building.medical.room.1"
+  },
+  {
+    "id": "building.medical.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.medical",
+    "position": [
+      -68.38,
+      0,
+      53.53
+    ],
+    "roomId": "building.medical.room.1"
+  },
+  {
+    "id": "door.building.guard.room.1.anchor",
+    "type": "door",
+    "chunk": "building.guard",
+    "position": [
+      13.62,
+      0,
+      114.14
+    ],
+    "doorId": "door.building.guard.room.1",
+    "roomId": "building.guard.room.1"
+  },
+  {
+    "id": "building.guard.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.guard",
+    "position": [
+      13.62,
+      0,
+      109.53
+    ],
+    "roomId": "building.guard.room.1"
+  },
+  {
+    "id": "door.building.storage.room.1.anchor",
+    "type": "door",
+    "chunk": "building.storage",
+    "position": [
+      -106.38,
+      0,
+      -69.86
+    ],
+    "doorId": "door.building.storage.room.1",
+    "roomId": "building.storage.room.1"
+  },
+  {
+    "id": "building.storage.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.storage",
+    "position": [
+      -106.38,
+      0,
+      -78.47
+    ],
+    "roomId": "building.storage.room.1"
+  },
+  {
+    "id": "Dang_RescueSpawn",
+    "type": "spawn",
+    "chunk": "building.storage.room.1.interior",
+    "position": [
+      -106.38,
+      0,
+      -78.35
+    ],
+    "roomId": "building.storage.room.1"
+  },
+  {
+    "id": "Dang_RescueInteraction",
+    "type": "interaction",
+    "chunk": "building.storage.room.1.interior",
+    "position": [
+      -102.2,
+      0,
+      -76
+    ],
+    "roomId": "building.storage.room.1"
+  },
+  {
+    "id": "Dang_RescueDoor",
+    "type": "lock",
+    "chunk": "building.storage.room.1.interior",
+    "position": [
+      -106.38,
+      1,
+      -69.74
+    ],
+    "roomId": "building.storage.room.1"
+  },
+  {
+    "id": "Rescue_KeySpawnCandidates",
+    "type": "candidate",
+    "chunk": "building.storage.room.1.interior",
+    "position": [
+      -106.38,
+      0,
+      -77.65
+    ],
+    "roomId": "building.storage.room.1",
+    "candidates": [
+      [
+        -106.38,
+        0,
+        -77.64999999999999
+      ],
+      [
+        -102.2,
+        0,
+        -76
+      ]
+    ]
+  },
+  {
+    "id": "door.building.storage.room.2.anchor",
+    "type": "door",
+    "chunk": "building.storage",
+    "position": [
+      -93.58,
+      0,
+      -69.86
+    ],
+    "doorId": "door.building.storage.room.2",
+    "roomId": "building.storage.room.2"
+  },
+  {
+    "id": "building.storage.room.2.inspect",
+    "type": "interaction",
+    "chunk": "building.storage",
+    "position": [
+      -93.58,
+      0,
+      -78.47
+    ],
+    "roomId": "building.storage.room.2"
+  },
+  {
+    "id": "door.building.technical.room.1.anchor",
+    "type": "door",
+    "chunk": "building.technical",
+    "position": [
+      -106.38,
+      0,
+      -88.86
+    ],
+    "doorId": "door.building.technical.room.1",
+    "roomId": "building.technical.room.1"
+  },
+  {
+    "id": "building.technical.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.technical",
+    "position": [
+      -106.38,
+      0,
+      -108.47
+    ],
+    "roomId": "building.technical.room.1"
+  },
+  {
+    "id": "building.technical.room.1.generator.control",
+    "type": "interaction",
+    "chunk": "building.technical.room.1.interior",
+    "position": [
+      -91.05,
+      0,
+      -105.18
+    ],
+    "roomId": "building.technical.room.1"
+  },
+  {
+    "id": "building.technical.room.1.switch",
+    "type": "puzzle",
+    "chunk": "building.technical.room.1.interior",
+    "position": [
+      -80.31,
+      0,
+      -106.85
+    ],
+    "roomId": "building.technical.room.1"
+  },
+  {
+    "id": "Campus_MainBreaker",
+    "type": "breaker",
+    "chunk": "building.technical.room.1.interior",
+    "position": [
+      -80.62,
+      0,
+      -106.85
+    ],
+    "roomId": "building.technical.room.1"
+  },
+  {
+    "id": "door.building.hall.room.1.rear.anchor",
+    "type": "door",
+    "chunk": "building.hall",
+    "position": [
+      65.62,
+      0,
+      -71.8
+    ],
+    "doorId": "door.building.hall.room.1.rear",
+    "roomId": "building.hall.room.1"
+  },
+  {
+    "id": "door.building.hall.room.1.anchor",
+    "type": "door",
+    "chunk": "building.hall",
+    "position": [
+      65.62,
+      0,
+      -42.86
+    ],
+    "doorId": "door.building.hall.room.1",
+    "roomId": "building.hall.room.1"
+  },
+  {
+    "id": "building.hall.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.hall",
+    "position": [
+      65.62,
+      0,
+      -70.47
+    ],
+    "roomId": "building.hall.room.1"
+  },
+  {
+    "id": "door.building.hall.room.2.anchor",
+    "type": "door",
+    "chunk": "building.hall",
+    "position": [
+      95.716,
+      0,
+      -42.86
+    ],
+    "doorId": "door.building.hall.room.2",
+    "roomId": "building.hall.room.2"
+  },
+  {
+    "id": "building.hall.room.2.inspect",
+    "type": "interaction",
+    "chunk": "building.hall",
+    "position": [
+      95.716,
+      0,
+      -70.47
+    ],
+    "roomId": "building.hall.room.2"
+  },
+  {
+    "id": "door.building.canteen.room.1.rear.anchor",
+    "type": "door",
+    "chunk": "building.canteen",
+    "position": [
+      62.62,
+      0,
+      14.2
+    ],
+    "doorId": "door.building.canteen.room.1.rear",
+    "roomId": "building.canteen.room.1"
+  },
+  {
+    "id": "door.building.canteen.room.1.anchor",
+    "type": "door",
+    "chunk": "building.canteen",
+    "position": [
+      62.62,
+      0,
+      34.14
+    ],
+    "doorId": "door.building.canteen.room.1",
+    "roomId": "building.canteen.room.1"
+  },
+  {
+    "id": "building.canteen.room.1.inspect",
+    "type": "interaction",
+    "chunk": "building.canteen",
+    "position": [
+      62.62,
+      0,
+      15.53
+    ],
+    "roomId": "building.canteen.room.1"
+  },
+  {
+    "id": "door.building.canteen.room.2.anchor",
+    "type": "door",
+    "chunk": "building.canteen",
+    "position": [
+      86.684,
+      0,
+      34.14
+    ],
+    "doorId": "door.building.canteen.room.2",
+    "roomId": "building.canteen.room.2"
+  },
+  {
+    "id": "building.canteen.room.2.inspect",
+    "type": "interaction",
+    "chunk": "building.canteen",
+    "position": [
+      86.684,
+      0,
+      15.53
+    ],
+    "roomId": "building.canteen.room.2"
+  },
+  {
+    "id": "door.building.C.L1.r0.anchor",
+    "type": "door",
+    "chunk": "building.C.L1",
+    "position": [
+      -40,
+      0.16,
+      -17.55
+    ],
+    "doorId": "door.building.C.L1.r0",
+    "roomId": "building.C.L1.r0"
+  },
+  {
+    "id": "door.building.C.L1.r1.anchor",
+    "type": "door",
+    "chunk": "building.C.L1",
+    "position": [
+      -40,
+      0.16,
+      -5.75
+    ],
+    "doorId": "door.building.C.L1.r1",
+    "roomId": "building.C.L1.r1"
+  },
+  {
+    "id": "door.building.C.L1.r2.anchor",
+    "type": "door",
+    "chunk": "building.C.L1",
+    "position": [
+      -40,
+      0.16,
+      6.05
+    ],
+    "doorId": "door.building.C.L1.r2",
+    "roomId": "building.C.L1.r2"
+  },
+  {
+    "id": "door.building.C.L1.r3.anchor",
+    "type": "door",
+    "chunk": "building.C.L1",
+    "position": [
+      -40,
+      0.16,
+      17.85
+    ],
+    "doorId": "door.building.C.L1.r3",
+    "roomId": "building.C.L1.r3"
+  },
+  {
+    "id": "door.building.C.L1.r4.anchor",
+    "type": "door",
+    "chunk": "building.C.L1",
+    "position": [
+      -40,
+      0.16,
+      29.65
+    ],
+    "doorId": "door.building.C.L1.r4",
+    "roomId": "building.C.L1.r4"
+  },
+  {
+    "id": "door.building.C.L2.r0.anchor",
+    "type": "door",
+    "chunk": "building.C.L2",
+    "position": [
+      -40,
+      3.76,
+      -17.55
+    ],
+    "doorId": "door.building.C.L2.r0",
+    "roomId": "building.C.L2.r0"
+  },
+  {
+    "id": "door.building.C.L2.r1.anchor",
+    "type": "door",
+    "chunk": "building.C.L2",
+    "position": [
+      -40,
+      3.76,
+      -5.75
+    ],
+    "doorId": "door.building.C.L2.r1",
+    "roomId": "building.C.L2.r1"
+  },
+  {
+    "id": "door.building.C.L2.r2.anchor",
+    "type": "door",
+    "chunk": "building.C.L2",
+    "position": [
+      -40,
+      3.76,
+      6.05
+    ],
+    "doorId": "door.building.C.L2.r2",
+    "roomId": "building.C.L2.r2"
+  },
+  {
+    "id": "door.building.C.L2.r3.anchor",
+    "type": "door",
+    "chunk": "building.C.L2",
+    "position": [
+      -40,
+      3.76,
+      17.85
+    ],
+    "doorId": "door.building.C.L2.r3",
+    "roomId": "building.C.L2.r3"
+  },
+  {
+    "id": "door.building.C.L2.r4.anchor",
+    "type": "door",
+    "chunk": "building.C.L2",
+    "position": [
+      -40,
+      3.76,
+      29.65
+    ],
+    "doorId": "door.building.C.L2.r4",
+    "roomId": "building.C.L2.r4"
+  },
+  {
+    "id": "door.building.C.L3.r0.anchor",
+    "type": "door",
+    "chunk": "building.C.L3",
+    "position": [
+      -40,
+      7.36,
+      -17.55
+    ],
+    "doorId": "door.building.C.L3.r0",
+    "roomId": "building.C.L3.r0"
+  },
+  {
+    "id": "door.building.C.L3.r1.anchor",
+    "type": "door",
+    "chunk": "building.C.L3",
+    "position": [
+      -40,
+      7.36,
+      -5.75
+    ],
+    "doorId": "door.building.C.L3.r1",
+    "roomId": "building.C.L3.r1"
+  },
+  {
+    "id": "door.building.C.L3.r2.anchor",
+    "type": "door",
+    "chunk": "building.C.L3",
+    "position": [
+      -40,
+      7.36,
+      6.05
+    ],
+    "doorId": "door.building.C.L3.r2",
+    "roomId": "building.C.L3.r2"
+  },
+  {
+    "id": "door.building.C.L3.r3.anchor",
+    "type": "door",
+    "chunk": "building.C.L3",
+    "position": [
+      -40,
+      7.36,
+      17.85
+    ],
+    "doorId": "door.building.C.L3.r3",
+    "roomId": "building.C.L3.r3"
+  },
+  {
+    "id": "door.building.C.L3.r4.anchor",
+    "type": "door",
+    "chunk": "building.C.L3",
+    "position": [
+      -40,
+      7.36,
+      29.65
+    ],
+    "doorId": "door.building.C.L3.r4",
+    "roomId": "building.C.L3.r4"
+  },
+  {
+    "id": "door.building.admin.L1.r0.anchor",
+    "type": "door",
+    "chunk": "building.admin.L1",
+    "position": [
+      62,
+      0.16,
+      61.45
+    ],
+    "doorId": "door.building.admin.L1.r0",
+    "roomId": "building.admin.L1.r0"
+  },
+  {
+    "id": "door.building.admin.L1.r1.anchor",
+    "type": "door",
+    "chunk": "building.admin.L1",
+    "position": [
+      62,
+      0.16,
+      71.45
+    ],
+    "doorId": "door.building.admin.L1.r1",
+    "roomId": "building.admin.L1.r1"
+  },
+  {
+    "id": "door.building.admin.L2.r0.anchor",
+    "type": "door",
+    "chunk": "building.admin.L2",
+    "position": [
+      62,
+      3.76,
+      61.45
+    ],
+    "doorId": "door.building.admin.L2.r0",
+    "roomId": "building.admin.L2.r0"
+  },
+  {
+    "id": "door.building.admin.L2.r1.anchor",
+    "type": "door",
+    "chunk": "building.admin.L2",
+    "position": [
+      62,
+      3.76,
+      71.45
+    ],
+    "doorId": "door.building.admin.L2.r1",
+    "roomId": "building.admin.L2.r1"
+  },
+  {
+    "id": "door.building.admin3.L1.r0.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L1",
+    "position": [
+      94,
+      0.16,
+      56.45
+    ],
+    "doorId": "door.building.admin3.L1.r0",
+    "roomId": "building.admin3.L1.r0"
+  },
+  {
+    "id": "door.building.admin3.L1.r1.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L1",
+    "position": [
+      94,
+      0.16,
+      68.95
+    ],
+    "doorId": "door.building.admin3.L1.r1",
+    "roomId": "building.admin3.L1.r1"
+  },
+  {
+    "id": "door.building.admin3.L2.r0.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L2",
+    "position": [
+      94,
+      3.76,
+      56.45
+    ],
+    "doorId": "door.building.admin3.L2.r0",
+    "roomId": "building.admin3.L2.r0"
+  },
+  {
+    "id": "door.building.admin3.L2.r1.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L2",
+    "position": [
+      94,
+      3.76,
+      68.95
+    ],
+    "doorId": "door.building.admin3.L2.r1",
+    "roomId": "building.admin3.L2.r1"
+  },
+  {
+    "id": "door.building.admin3.L3.r0.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L3",
+    "position": [
+      94,
+      7.36,
+      56.45
+    ],
+    "doorId": "door.building.admin3.L3.r0",
+    "roomId": "building.admin3.L3.r0"
+  },
+  {
+    "id": "door.building.admin3.L3.r1.anchor",
+    "type": "door",
+    "chunk": "building.admin3.L3",
+    "position": [
+      94,
+      7.36,
+      68.95
+    ],
+    "doorId": "door.building.admin3.L3.r1",
+    "roomId": "building.admin3.L3.r1"
+  },
+  {
+    "id": "door.building.lab.L1.r0.anchor",
+    "type": "door",
+    "chunk": "building.lab.L1",
+    "position": [
+      96,
+      0.16,
+      -12.55
+    ],
+    "doorId": "door.building.lab.L1.r0",
+    "roomId": "building.lab.L1.r0"
+  },
+  {
+    "id": "door.building.lab.L1.r1.anchor",
+    "type": "door",
+    "chunk": "building.lab.L1",
+    "position": [
+      96,
+      0.16,
+      -4.55
+    ],
+    "doorId": "door.building.lab.L1.r1",
+    "roomId": "building.lab.L1.r1"
+  },
+  {
+    "id": "door.building.lab.L2.r0.anchor",
+    "type": "door",
+    "chunk": "building.lab.L2",
+    "position": [
+      96,
+      3.76,
+      -12.55
+    ],
+    "doorId": "door.building.lab.L2.r0",
+    "roomId": "building.lab.L2.r0"
+  },
+  {
+    "id": "door.building.lab.L2.r1.anchor",
+    "type": "door",
+    "chunk": "building.lab.L2",
+    "position": [
+      96,
+      3.76,
+      -4.55
+    ],
+    "doorId": "door.building.lab.L2.r1",
+    "roomId": "building.lab.L2.r1"
+  },
+  {
+    "id": "door.building.lab.L3.r0.anchor",
+    "type": "door",
+    "chunk": "building.lab.L3",
+    "position": [
+      96,
+      7.36,
+      -12.55
+    ],
+    "doorId": "door.building.lab.L3.r0",
+    "roomId": "building.lab.L3.r0"
+  },
+  {
+    "id": "door.building.lab.L3.r1.anchor",
+    "type": "door",
+    "chunk": "building.lab.L3",
+    "position": [
+      96,
+      7.36,
+      -4.55
+    ],
+    "doorId": "door.building.lab.L3.r1",
+    "roomId": "building.lab.L3.r1"
+  },
+  {
+    "id": "garden.sw.shelter.rest",
+    "type": "interaction",
+    "chunk": "garden.sw",
+    "position": [
+      -77.87,
+      0,
+      -31.35
+    ],
+    "targetId": "garden.sw.shelter.bench"
+  },
+  {
+    "id": "garden.hiding",
+    "type": "hiding_spot",
+    "chunk": "garden.sw",
+    "position": [
+      -72.45,
+      0,
+      -29.5
+    ]
+  },
+  {
+    "id": "garden.checkpoint",
+    "type": "checkpoint",
+    "chunk": "garden.sw",
+    "position": [
+      -74.8,
+      0,
+      -34.2
+    ]
+  },
+  {
+    "id": "gate.side.leaf.-1.anchor",
+    "type": "door",
+    "chunk": "gate.side",
+    "position": [
+      124.7,
+      0,
+      -24.27
+    ],
+    "doorId": "gate.side.leaf.-1",
+    "roomId": null
+  },
+  {
+    "id": "gate.side.leaf.1.anchor",
+    "type": "door",
+    "chunk": "gate.side",
+    "position": [
+      124.7,
+      0,
+      -21.73
+    ],
+    "doorId": "gate.side.leaf.1",
+    "roomId": null
+  },
+  {
+    "id": "gate.side.exit.anchor",
+    "type": "exit",
+    "chunk": "gate.side",
+    "position": [
+      124.99,
+      0,
+      -23
+    ],
+    "rotationY": 1.5707963267948966
+  },
+  {
+    "id": "parking.inspect",
+    "type": "interaction",
+    "chunk": "building.parking",
+    "position": [
+      82.5,
+      0,
+      105.28
+    ]
+  },
+  {
+    "id": "building.student-parking.inspect",
+    "type": "interaction",
+    "chunk": "building.student-parking",
+    "position": [
+      -84.5,
+      0,
+      105.28
+    ]
+  },
+  {
+    "id": "pond.shelter.inspect",
+    "type": "interaction",
+    "chunk": "site.pond",
+    "position": [
+      10.65,
+      0.01,
+      -46.29
+    ]
+  },
+  {
+    "id": "door.A1.bay1.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      -25.515,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay1",
+    "roomId": "A1.bay1"
+  },
+  {
+    "id": "door.A1.bay2.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      -16.515,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay2",
+    "roomId": "A1.bay2"
+  },
+  {
+    "id": "door.A1.bay3.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      -7.515,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay3",
+    "roomId": "A1.bay3"
+  },
+  {
+    "id": "door.A1.bay4.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      1.485,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay4",
+    "roomId": "A1.bay4"
+  },
+  {
+    "id": "door.A1.bay5.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      10.485,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay5",
+    "roomId": "A1.bay5"
+  },
+  {
+    "id": "door.A1.bay6.anchor",
+    "type": "door",
+    "chunk": "A.L1",
+    "position": [
+      19.485,
+      0.16,
+      -26.05
+    ],
+    "doorId": "door.A1.bay6",
+    "roomId": "A1.bay6"
+  },
+  {
+    "id": "A1.bay1.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay1.interior",
+    "position": [
+      -25.53,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay1"
+  },
+  {
+    "id": "A1.bay2.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay2.interior",
+    "position": [
+      -16.53,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay2"
+  },
+  {
+    "id": "A1.bay3.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay3.interior",
+    "position": [
+      -7.53,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay3"
+  },
+  {
+    "id": "A1.bay4.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay4.interior",
+    "position": [
+      1.47,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay4"
+  },
+  {
+    "id": "A1.bay5.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay5.interior",
+    "position": [
+      10.47,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay5"
+  },
+  {
+    "id": "A1.bay6.inspect",
+    "type": "interaction",
+    "chunk": "A1.bay6.interior",
+    "position": [
+      19.47,
+      0.16,
+      -33.75
+    ],
+    "roomId": "A1.bay6"
+  },
+  {
+    "id": "A.L1.patrol",
+    "type": "patrol",
+    "chunk": "A.L1",
+    "position": [
+      14,
+      0.16,
+      -24.8
+    ]
+  },
+  {
+    "id": "A.lobby.spawn",
+    "type": "player_spawn",
+    "chunk": "A.L1",
+    "position": [
+      0,
+      0.16,
+      -24.35
+    ],
+    "rotationY": 0
+  },
+  {
+    "id": "A.lobby.checkpoint",
+    "type": "checkpoint",
+    "chunk": "A.L1",
+    "position": [
+      0.5,
+      0.16,
+      -24.2
+    ]
+  },
+  {
+    "id": "door.A2.bay1.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      -25.515,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A2.bay1",
+    "roomId": "A2.bay1"
+  },
+  {
+    "id": "door.A2.bay2.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      -16.515,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A2.bay2",
+    "roomId": "A2.bay2"
+  },
+  {
+    "id": "door.A2.bay3.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      -7.515,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A2.bay3",
+    "roomId": "A2.bay3"
+  },
+  {
+    "id": "door.A203.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      1.485,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A203",
+    "roomId": "A203"
+  },
+  {
+    "id": "door.A2.bay5.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      10.485,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A2.bay5",
+    "roomId": "A2.bay5"
+  },
+  {
+    "id": "door.A2.bay6.anchor",
+    "type": "door",
+    "chunk": "A.L2",
+    "position": [
+      19.485,
+      3.76,
+      -26.05
+    ],
+    "doorId": "door.A2.bay6",
+    "roomId": "A2.bay6"
+  },
+  {
+    "id": "A2.bay1.inspect",
+    "type": "interaction",
+    "chunk": "A2.bay1.interior",
+    "position": [
+      -25.53,
+      3.76,
+      -33.75
+    ],
+    "roomId": "A2.bay1"
+  },
+  {
+    "id": "A2.bay2.inspect",
+    "type": "interaction",
+    "chunk": "A2.bay2.interior",
+    "position": [
+      -16.53,
+      3.76,
+      -33.75
+    ],
+    "roomId": "A2.bay2"
+  },
+  {
+    "id": "A2.bay3.inspect",
+    "type": "interaction",
+    "chunk": "A2.bay3.interior",
+    "position": [
+      -7.53,
+      3.76,
+      -33.75
+    ],
+    "roomId": "A2.bay3"
+  },
+  {
+    "id": "A2.bay5.inspect",
+    "type": "interaction",
+    "chunk": "A2.bay5.interior",
+    "position": [
+      10.47,
+      3.76,
+      -33.75
+    ],
+    "roomId": "A2.bay5"
+  },
+  {
+    "id": "A2.bay6.inspect",
+    "type": "interaction",
+    "chunk": "A2.bay6.interior",
+    "position": [
+      19.47,
+      3.76,
+      -33.75
+    ],
+    "roomId": "A2.bay6"
+  },
+  {
+    "id": "A.L2.patrol",
+    "type": "patrol",
+    "chunk": "A.L2",
+    "position": [
+      14,
+      3.76,
+      -24.8
+    ]
+  },
+  {
+    "id": "A.L2.npc",
+    "type": "npc_spawn",
+    "chunk": "A.L2",
+    "position": [
+      10.5,
+      3.76,
+      -24.65
+    ],
+    "rotationY": -1.5707963267948966
+  },
+  {
+    "id": "door.A3.bay1.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      -25.515,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay1",
+    "roomId": "A3.bay1"
+  },
+  {
+    "id": "door.A3.bay2.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      -16.515,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay2",
+    "roomId": "A3.bay2"
+  },
+  {
+    "id": "door.A3.bay3.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      -7.515,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay3",
+    "roomId": "A3.bay3"
+  },
+  {
+    "id": "door.A3.bay4.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      1.485,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay4",
+    "roomId": "A3.bay4"
+  },
+  {
+    "id": "door.A3.bay5.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      10.485,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay5",
+    "roomId": "A3.bay5"
+  },
+  {
+    "id": "door.A3.bay6.anchor",
+    "type": "door",
+    "chunk": "A.L3",
+    "position": [
+      19.485,
+      7.36,
+      -26.05
+    ],
+    "doorId": "door.A3.bay6",
+    "roomId": "A3.bay6"
+  },
+  {
+    "id": "A3.bay1.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay1.interior",
+    "position": [
+      -25.53,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay1"
+  },
+  {
+    "id": "A3.bay2.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay2.interior",
+    "position": [
+      -16.53,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay2"
+  },
+  {
+    "id": "A3.bay3.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay3.interior",
+    "position": [
+      -7.53,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay3"
+  },
+  {
+    "id": "A3.bay4.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay4.interior",
+    "position": [
+      1.47,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay4"
+  },
+  {
+    "id": "A3.bay4.network",
+    "type": "puzzle",
+    "chunk": "A3.bay4.interior",
+    "position": [
+      8,
+      8.12,
+      -29.3
+    ],
+    "roomId": "A3.bay4",
+    "objectId": "A3.bay4.network-rack"
+  },
+  {
+    "id": "A3.bay5.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay5.interior",
+    "position": [
+      10.47,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay5"
+  },
+  {
+    "id": "A3.bay6.inspect",
+    "type": "interaction",
+    "chunk": "A3.bay6.interior",
+    "position": [
+      19.47,
+      7.36,
+      -33.75
+    ],
+    "roomId": "A3.bay6"
+  },
+  {
+    "id": "A.L3.patrol",
+    "type": "patrol",
+    "chunk": "A.L3",
+    "position": [
+      14,
+      7.36,
+      -24.8
+    ]
+  },
+  {
+    "id": "Literature_PlayerSpawn",
+    "type": "player_spawn",
+    "chunk": "A.11A2",
+    "position": [
+      1.15,
+      3.76,
+      -30
+    ],
+    "roomId": "A203"
+  },
+  {
+    "id": "Literature_TeacherSpawn",
+    "type": "spawn",
+    "chunk": "A.11A2",
+    "position": [
+      3.46,
+      3.76,
+      -33.9
+    ],
+    "roomId": "A203"
+  },
+  {
+    "id": "Literature_QuestionAnchor",
+    "type": "interaction",
+    "chunk": "A.11A2",
+    "position": [
+      4.81,
+      5.31,
+      -35.88
+    ],
+    "roomId": "A203"
+  },
+  {
+    "id": "Literature_DoorAnchor",
+    "type": "lock",
+    "chunk": "A.11A2",
+    "position": [
+      1.47,
+      4.8,
+      -26.05
+    ],
+    "doorId": "door.A203"
+  },
+  {
+    "id": "Literature_ExitAnchor",
+    "type": "exit",
+    "chunk": "A.11A2",
+    "position": [
+      1.3,
+      3.76,
+      -24.65
+    ],
+    "roomId": "A203"
+  },
+  {
+    "id": "A203.item.books",
+    "type": "item_spawn",
+    "chunk": "A.11A2",
+    "position": [
+      7.41,
+      4.518,
+      -34.02
+    ],
+    "roomId": "A203",
+    "supportId": "A203.teacher-desk"
+  },
+  {
+    "id": "A203.board",
+    "type": "puzzle",
+    "chunk": "A.11A2",
+    "position": [
+      4.81,
+      5.45,
+      -35.9
+    ],
+    "roomId": "A203",
+    "targetId": "A203.blackboard"
+  },
+  {
+    "id": "A203.hide",
+    "type": "hiding_spot",
+    "chunk": "A.11A2",
+    "position": [
+      8.6,
+      3.86,
+      -27.05
+    ],
+    "roomId": "A203",
+    "targetId": "A203.locker",
+    "rotationY": 1.5707963267948966,
+    "entryPosition": [
+      7.77,
+      3.76,
+      -27.05
+    ],
+    "interactionPosition": [
+      8.19,
+      3.76,
+      -27.05
+    ]
+  },
+  {
+    "id": "A203.inspect.notice",
+    "type": "interaction",
+    "chunk": "A.11A2",
+    "position": [
+      8.16,
+      5.36,
+      -30.52
+    ],
+    "roomId": "A203"
+  }
+]

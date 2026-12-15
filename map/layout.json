@@ -1,0 +1,2223 @@
+{
+  "schema": 1,
+  "id": "nguyen-trai",
+  "name": "THPT NGUYỄN TRÃI",
+  "milestone": "M8",
+  "coordinateSystem": {
+    "units": "m",
+    "up": "+Y",
+    "north": "-Z",
+    "east": "+X",
+    "groundY": 0,
+    "worldOrigin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "campusBounds": [
+    [
+      -125,
+      0,
+      -125
+    ],
+    [
+      125,
+      20,
+      125
+    ]
+  ],
+  "buildingA": {
+    "id": "building.A",
+    "center": [
+      0,
+      0,
+      -29.6
+    ],
+    "boundsX": [
+      -33,
+      33
+    ],
+    "frontZ": -23,
+    "roomFrontZ": -26.05,
+    "rearZ": -36.2,
+    "levelYs": [
+      0.16,
+      3.76,
+      7.36
+    ],
+    "floorToFloor": 3.6,
+    "eaveY": 10.96,
+    "ridgeY": 13.85,
+    "roomBoundaries": [
+      -26.8,
+      -17.8,
+      -8.8,
+      0.2,
+      9.2,
+      18.2,
+      26.8
+    ],
+    "roomLabels": [
+      [
+        "10A1",
+        "10A2",
+        "10A3",
+        "10A4",
+        "Phòng Đoàn",
+        "Nhà vệ sinh"
+      ],
+      [
+        "11A1",
+        "11A3",
+        "Giáo viên",
+        "11A2",
+        "11A4",
+        "Phòng họp"
+      ],
+      [
+        "12A1",
+        "12A2",
+        "12A3",
+        "Tin học",
+        "12A4",
+        "Lưu trữ"
+      ]
+    ],
+    "stairWest": {
+      "id": "stair.CT1",
+      "boundsX": [
+        -32.76,
+        -27.03
+      ],
+      "flightX": [
+        -31.42,
+        -28.48
+      ],
+      "width": 2.15,
+      "startZ": -27.8,
+      "run": 3.74,
+      "landingRearZ": -34.04,
+      "stepsPerFlight": 11
+    },
+    "stairEast": {
+      "id": "stair.CT2",
+      "boundsX": [
+        27.03,
+        32.76
+      ],
+      "flightX": [
+        31.42,
+        28.48
+      ],
+      "width": 2.15,
+      "startZ": -27.8,
+      "run": 3.74,
+      "landingRearZ": -34.04,
+      "stepsPerFlight": 11
+    }
+  },
+  "zones": [
+    {
+      "id": "building.A",
+      "label": "Nhà A",
+      "footprint": [
+        -33,
+        -36.2,
+        33,
+        -23
+      ],
+      "status": "built"
+    },
+    {
+      "id": "yard.central",
+      "label": "Sân trường",
+      "footprint": [
+        -30,
+        -21,
+        30,
+        88
+      ],
+      "status": "built"
+    },
+    {
+      "id": "flag.plaza",
+      "label": "Bục chào cờ",
+      "footprint": [
+        -3.8,
+        -5.2,
+        3.8,
+        0.8
+      ],
+      "status": "built"
+    },
+    {
+      "id": "gate.main",
+      "label": "Cổng chính",
+      "footprint": [
+        -8,
+        116,
+        8,
+        119
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.B",
+      "label": "Dãy phòng phụ",
+      "footprint": [
+        -105,
+        52,
+        -72,
+        68
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.library",
+      "label": "Thư viện",
+      "footprint": [
+        -100,
+        12,
+        -72,
+        35
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.lab",
+      "label": "Phòng thực hành",
+      "footprint": [
+        60,
+        -26,
+        99,
+        2
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.gym",
+      "label": "Nhà thể chất",
+      "footprint": [
+        62,
+        -114,
+        106,
+        -85
+      ],
+      "status": "built"
+    },
+    {
+      "id": "court.sports",
+      "label": "Sân vận động",
+      "footprint": [
+        -54,
+        -117,
+        42,
+        -72
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.parking",
+      "label": "Nhà xe giáo viên",
+      "footprint": [
+        55,
+        94,
+        110,
+        108
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.medical",
+      "label": "Phòng y tế",
+      "footprint": [
+        -70,
+        52,
+        -58,
+        68
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.guard",
+      "label": "Phòng bảo vệ",
+      "footprint": [
+        12,
+        108,
+        20,
+        115
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.storage",
+      "label": "Kho bảo trì",
+      "footprint": [
+        -108,
+        -80,
+        -82,
+        -69
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.technical",
+      "label": "Trạm phát điện & khu kỹ thuật",
+      "footprint": [
+        -108,
+        -110,
+        -79,
+        -88
+      ],
+      "status": "built"
+    },
+    {
+      "id": "gate.side",
+      "label": "Cổng phụ",
+      "footprint": [
+        122,
+        -29,
+        125,
+        -23
+      ],
+      "status": "built"
+    },
+    {
+      "id": "campus.perimeter",
+      "label": "Tường bao",
+      "footprint": [
+        -125,
+        -125,
+        125,
+        125
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.hall",
+      "label": "Nhà đa năng",
+      "footprint": [
+        64,
+        -72,
+        104,
+        -42
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.canteen",
+      "label": "Căn tin",
+      "footprint": [
+        61,
+        14,
+        99,
+        35
+      ],
+      "status": "built"
+    },
+    {
+      "id": "site.pond",
+      "label": "Hồ sen mini",
+      "footprint": [
+        -1.8,
+        -56,
+        13,
+        -43
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.student-parking",
+      "label": "Nhà xe học sinh",
+      "footprint": [
+        -109,
+        94,
+        -60,
+        108
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.C",
+      "label": "Dãy lớp học phía tây",
+      "footprint": [
+        -55,
+        -31,
+        -37,
+        40
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.admin",
+      "label": "Quản trị hai tầng",
+      "footprint": [
+        48,
+        48,
+        65,
+        80
+      ],
+      "status": "built"
+    },
+    {
+      "id": "building.admin3",
+      "label": "Quản trị ba tầng",
+      "footprint": [
+        76,
+        43,
+        97,
+        80
+      ],
+      "status": "built"
+    },
+    {
+      "id": "garden.sw",
+      "label": "Vườn bóng mát",
+      "footprint": [
+        -85,
+        -44,
+        -65,
+        -16
+      ],
+      "status": "built"
+    },
+    {
+      "id": "walkway.west",
+      "label": "Lối có mái phía tây",
+      "footprint": [
+        -64,
+        -10,
+        -60,
+        36
+      ],
+      "status": "built"
+    },
+    {
+      "id": "walkway.east",
+      "label": "Lối có mái phía đông",
+      "footprint": [
+        36,
+        -14,
+        40,
+        27
+      ],
+      "status": "built"
+    }
+  ],
+  "routeIntent": [
+    [
+      "gate.main",
+      "yard.central",
+      "building.A",
+      "building.C"
+    ],
+    [
+      "building.A",
+      "site.pond",
+      "court.sports"
+    ],
+    [
+      "building.admin",
+      "building.canteen",
+      "building.lab",
+      "building.hall",
+      "building.gym"
+    ]
+  ],
+  "campusBuildings": [
+    {
+      "id": "building.B",
+      "height": 3.65,
+      "rooms": [
+        "Câu lạc bộ",
+        "Phòng chức năng"
+      ],
+      "style": "teaching"
+    },
+    {
+      "id": "building.library",
+      "height": 4.65,
+      "rooms": [
+        "Phòng đọc",
+        "Kho sách"
+      ],
+      "style": "library",
+      "split": 0.67
+    },
+    {
+      "id": "building.gym",
+      "height": 7.15,
+      "rooms": [
+        "Sân thể chất trong nhà"
+      ],
+      "style": "gym"
+    },
+    {
+      "id": "building.medical",
+      "height": 3.38,
+      "rooms": [
+        "Phòng y tế"
+      ],
+      "style": "medical"
+    },
+    {
+      "id": "building.guard",
+      "height": 3.1,
+      "rooms": [
+        "Phòng bảo vệ"
+      ],
+      "style": "guard"
+    },
+    {
+      "id": "building.storage",
+      "height": 3.75,
+      "rooms": [
+        "Kho giải cứu Đăng",
+        "Kho bảo trì"
+      ],
+      "style": "storage"
+    },
+    {
+      "id": "building.technical",
+      "height": 4.15,
+      "rooms": [
+        "Phòng máy phát và tủ điện"
+      ],
+      "style": "technical"
+    },
+    {
+      "id": "building.hall",
+      "height": 5.4,
+      "rooms": [
+        "Hội trường",
+        "Kho hậu đài"
+      ],
+      "style": "hall",
+      "split": 0.76
+    },
+    {
+      "id": "building.canteen",
+      "height": 3.75,
+      "rooms": [
+        "Khu ăn uống",
+        "Bếp và quầy nước"
+      ],
+      "style": "canteen",
+      "split": 0.64
+    }
+  ],
+  "siteGroundBounds": [
+    [
+      -125,
+      0,
+      -125
+    ],
+    [
+      125,
+      0,
+      125
+    ]
+  ],
+  "revision": "U05-structural",
+  "grid": {
+    "size": 10,
+    "columns": 25,
+    "rows": 25,
+    "count": 625
+  },
+  "blocks": [
+    {
+      "id": "building.C",
+      "floors": 3,
+      "rooms": [
+        [
+          "10B1",
+          "10B2",
+          "10B3",
+          "10B4",
+          "10B5"
+        ],
+        [
+          "11B1",
+          "11B2",
+          "11B3",
+          "11B4",
+          "11B5"
+        ],
+        [
+          "12B1",
+          "12B2",
+          "12B3",
+          "12B4",
+          "12B5"
+        ]
+      ]
+    },
+    {
+      "id": "building.admin",
+      "floors": 2,
+      "rooms": [
+        [
+          "Tiếp dân",
+          "Hành chính"
+        ],
+        [
+          "Hiệu trưởng",
+          "Phòng họp"
+        ]
+      ]
+    },
+    {
+      "id": "building.admin3",
+      "floors": 3,
+      "rooms": [
+        [
+          "Sảnh tiếp khách",
+          "Văn thư"
+        ],
+        [
+          "Hiệu phó",
+          "Giáo viên"
+        ],
+        [
+          "Lưu trữ",
+          "Nhà vệ sinh"
+        ]
+      ]
+    },
+    {
+      "id": "building.lab",
+      "floors": 3,
+      "rooms": [
+        [
+          "Phòng máy tính",
+          "Thiết bị mạng"
+        ],
+        [
+          "Hóa học",
+          "Chuẩn bị"
+        ],
+        [
+          "Vật lý",
+          "Sinh học"
+        ]
+      ]
+    }
+  ],
+  "paths": [
+    [
+      [
+        -38.4,
+        41.5
+      ],
+      [
+        -38.4,
+        42
+      ],
+      [
+        -36,
+        42
+      ],
+      [
+        -36,
+        40
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    [
+      [
+        62.62,
+        35.72
+      ],
+      [
+        62,
+        35.72
+      ],
+      [
+        62,
+        40
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    [
+      [
+        62.62,
+        13.22
+      ],
+      [
+        62,
+        13.22
+      ],
+      [
+        62,
+        12
+      ],
+      [
+        60,
+        12
+      ],
+      [
+        60,
+        40
+      ],
+      [
+        62,
+        40
+      ]
+    ],
+    [
+      [
+        -68.38,
+        68.72
+      ],
+      [
+        -68.38,
+        70
+      ],
+      [
+        -56,
+        70
+      ],
+      [
+        -56,
+        42
+      ],
+      [
+        -36,
+        42
+      ]
+    ],
+    [
+      [
+        63.6,
+        81.5
+      ],
+      [
+        63.6,
+        82
+      ],
+      [
+        66,
+        82
+      ],
+      [
+        66,
+        40
+      ],
+      [
+        62,
+        40
+      ]
+    ],
+    [
+      [
+        13.62,
+        115.72
+      ],
+      [
+        13.62,
+        116
+      ],
+      [
+        22,
+        116
+      ],
+      [
+        22,
+        84
+      ],
+      [
+        26,
+        84
+      ],
+      [
+        26,
+        82
+      ],
+      [
+        66,
+        82
+      ]
+    ],
+    [
+      [
+        -79.888,
+        35.72
+      ],
+      [
+        -80,
+        35.72
+      ],
+      [
+        -80,
+        42
+      ],
+      [
+        -56,
+        42
+      ]
+    ],
+    [
+      [
+        5.6,
+        -42.55
+      ],
+      [
+        5.6,
+        -42
+      ],
+      [
+        6,
+        -42
+      ],
+      [
+        6,
+        -38
+      ],
+      [
+        34,
+        -38
+      ],
+      [
+        34,
+        12
+      ],
+      [
+        60,
+        12
+      ]
+    ],
+    [
+      [
+        35.28,
+        -38.14
+      ],
+      [
+        35.28,
+        -38
+      ],
+      [
+        34,
+        -38
+      ]
+    ],
+    [
+      [
+        86.684,
+        35.72
+      ],
+      [
+        86,
+        35.72
+      ],
+      [
+        86,
+        40
+      ],
+      [
+        66,
+        40
+      ]
+    ],
+    [
+      [
+        -87.08,
+        68.72
+      ],
+      [
+        -88,
+        68.72
+      ],
+      [
+        -88,
+        70
+      ],
+      [
+        -56,
+        70
+      ]
+    ],
+    [
+      [
+        5.6,
+        -56.45
+      ],
+      [
+        5.6,
+        -58
+      ],
+      [
+        14,
+        -58
+      ],
+      [
+        14,
+        -38
+      ],
+      [
+        6,
+        -38
+      ]
+    ],
+    [
+      [
+        -98.38,
+        35.72
+      ],
+      [
+        -98.38,
+        36
+      ],
+      [
+        -98,
+        36
+      ],
+      [
+        -98,
+        42
+      ],
+      [
+        -80,
+        42
+      ]
+    ],
+    [
+      [
+        97.6,
+        3.5
+      ],
+      [
+        97.6,
+        4
+      ],
+      [
+        98,
+        4
+      ],
+      [
+        98,
+        12
+      ],
+      [
+        62,
+        12
+      ]
+    ],
+    [
+      [
+        95.6,
+        81.5
+      ],
+      [
+        95.6,
+        82
+      ],
+      [
+        66,
+        82
+      ]
+    ],
+    [
+      [
+        65.62,
+        -41.28
+      ],
+      [
+        65.62,
+        -40
+      ],
+      [
+        66,
+        -40
+      ],
+      [
+        66,
+        -38
+      ],
+      [
+        34,
+        -38
+      ]
+    ],
+    [
+      [
+        -84.6,
+        -25.299999999999997
+      ],
+      [
+        -84.6,
+        -26
+      ],
+      [
+        -84,
+        -26
+      ],
+      [
+        -84,
+        10
+      ],
+      [
+        -102,
+        10
+      ],
+      [
+        -102,
+        36
+      ],
+      [
+        -98,
+        36
+      ]
+    ],
+    [
+      [
+        -103.38,
+        68.72
+      ],
+      [
+        -104,
+        68.72
+      ],
+      [
+        -104,
+        70
+      ],
+      [
+        -88,
+        70
+      ]
+    ],
+    [
+      [
+        82.5,
+        108.8
+      ],
+      [
+        82,
+        108.8
+      ],
+      [
+        82,
+        116
+      ],
+      [
+        22,
+        116
+      ]
+    ],
+    [
+      [
+        -84.5,
+        108.8
+      ],
+      [
+        -84.5,
+        110
+      ],
+      [
+        -58,
+        110
+      ],
+      [
+        -58,
+        84
+      ],
+      [
+        -56,
+        84
+      ],
+      [
+        -56,
+        70
+      ]
+    ],
+    [
+      [
+        -6,
+        -71.3
+      ],
+      [
+        -6,
+        -58
+      ],
+      [
+        14,
+        -58
+      ]
+    ],
+    [
+      [
+        95.716,
+        -41.28
+      ],
+      [
+        95.716,
+        -40
+      ],
+      [
+        66,
+        -40
+      ]
+    ],
+    [
+      [
+        65.62,
+        -72.78
+      ],
+      [
+        65.62,
+        -74
+      ],
+      [
+        62,
+        -74
+      ],
+      [
+        62,
+        -40
+      ],
+      [
+        66,
+        -40
+      ]
+    ],
+    [
+      [
+        123.29,
+        -23
+      ],
+      [
+        123.29,
+        -24
+      ],
+      [
+        124,
+        -24
+      ],
+      [
+        124,
+        -22
+      ],
+      [
+        122,
+        -22
+      ],
+      [
+        122,
+        4
+      ],
+      [
+        98,
+        4
+      ]
+    ],
+    [
+      [
+        63.62,
+        -84.28
+      ],
+      [
+        63.62,
+        -84
+      ],
+      [
+        64,
+        -84
+      ],
+      [
+        64,
+        -74
+      ],
+      [
+        62,
+        -74
+      ]
+    ],
+    [
+      [
+        -93.58,
+        -68.28
+      ],
+      [
+        -94,
+        -68.28
+      ],
+      [
+        -94,
+        -26
+      ],
+      [
+        -84,
+        -26
+      ]
+    ],
+    [
+      [
+        -106.38,
+        -68.28
+      ],
+      [
+        -106.38,
+        -68
+      ],
+      [
+        -106,
+        -68
+      ],
+      [
+        -106,
+        -26
+      ],
+      [
+        -94,
+        -26
+      ]
+    ],
+    [
+      [
+        -106.38,
+        -87.28
+      ],
+      [
+        -106.38,
+        -86
+      ],
+      [
+        -106,
+        -86
+      ],
+      [
+        -106,
+        -82
+      ],
+      [
+        -110,
+        -82
+      ],
+      [
+        -110,
+        -68
+      ],
+      [
+        -106,
+        -68
+      ]
+    ]
+  ],
+  "outdoorNavigation": {
+    "nodes": [
+      {
+        "id": "path.0",
+        "point": [
+          -38.4,
+          42
+        ]
+      },
+      {
+        "id": "path.1",
+        "point": [
+          -36,
+          42
+        ]
+      },
+      {
+        "id": "path.2",
+        "point": [
+          -36,
+          40
+        ]
+      },
+      {
+        "id": "path.3",
+        "point": [
+          62,
+          35.72
+        ]
+      },
+      {
+        "id": "path.4",
+        "point": [
+          62,
+          40
+        ]
+      },
+      {
+        "id": "path.5",
+        "point": [
+          62,
+          13.22
+        ]
+      },
+      {
+        "id": "path.6",
+        "point": [
+          62,
+          12
+        ]
+      },
+      {
+        "id": "path.7",
+        "point": [
+          60,
+          12
+        ]
+      },
+      {
+        "id": "path.8",
+        "point": [
+          60,
+          40
+        ]
+      },
+      {
+        "id": "path.9",
+        "point": [
+          -68.38,
+          70
+        ]
+      },
+      {
+        "id": "path.10",
+        "point": [
+          -56,
+          70
+        ]
+      },
+      {
+        "id": "path.11",
+        "point": [
+          -56,
+          42
+        ]
+      },
+      {
+        "id": "path.12",
+        "point": [
+          63.6,
+          82
+        ]
+      },
+      {
+        "id": "path.13",
+        "point": [
+          66,
+          82
+        ]
+      },
+      {
+        "id": "path.14",
+        "point": [
+          66,
+          40
+        ]
+      },
+      {
+        "id": "path.15",
+        "point": [
+          13.62,
+          116
+        ]
+      },
+      {
+        "id": "path.16",
+        "point": [
+          22,
+          116
+        ]
+      },
+      {
+        "id": "path.17",
+        "point": [
+          22,
+          84
+        ]
+      },
+      {
+        "id": "path.18",
+        "point": [
+          26,
+          84
+        ]
+      },
+      {
+        "id": "path.19",
+        "point": [
+          26,
+          82
+        ]
+      },
+      {
+        "id": "path.20",
+        "point": [
+          -80,
+          35.72
+        ]
+      },
+      {
+        "id": "path.21",
+        "point": [
+          -80,
+          42
+        ]
+      },
+      {
+        "id": "path.22",
+        "point": [
+          5.6,
+          -42
+        ]
+      },
+      {
+        "id": "path.23",
+        "point": [
+          6,
+          -42
+        ]
+      },
+      {
+        "id": "path.24",
+        "point": [
+          6,
+          -38
+        ]
+      },
+      {
+        "id": "path.25",
+        "point": [
+          34,
+          -38
+        ]
+      },
+      {
+        "id": "path.26",
+        "point": [
+          34,
+          12
+        ]
+      },
+      {
+        "id": "path.27",
+        "point": [
+          35.28,
+          -38
+        ]
+      },
+      {
+        "id": "path.28",
+        "point": [
+          86,
+          35.72
+        ]
+      },
+      {
+        "id": "path.29",
+        "point": [
+          86,
+          40
+        ]
+      },
+      {
+        "id": "path.30",
+        "point": [
+          -88,
+          68.72
+        ]
+      },
+      {
+        "id": "path.31",
+        "point": [
+          -88,
+          70
+        ]
+      },
+      {
+        "id": "path.32",
+        "point": [
+          5.6,
+          -58
+        ]
+      },
+      {
+        "id": "path.33",
+        "point": [
+          14,
+          -58
+        ]
+      },
+      {
+        "id": "path.34",
+        "point": [
+          14,
+          -38
+        ]
+      },
+      {
+        "id": "path.35",
+        "point": [
+          -98.38,
+          36
+        ]
+      },
+      {
+        "id": "path.36",
+        "point": [
+          -98,
+          36
+        ]
+      },
+      {
+        "id": "path.37",
+        "point": [
+          -98,
+          42
+        ]
+      },
+      {
+        "id": "path.38",
+        "point": [
+          97.6,
+          4
+        ]
+      },
+      {
+        "id": "path.39",
+        "point": [
+          98,
+          4
+        ]
+      },
+      {
+        "id": "path.40",
+        "point": [
+          98,
+          12
+        ]
+      },
+      {
+        "id": "path.41",
+        "point": [
+          95.6,
+          82
+        ]
+      },
+      {
+        "id": "path.42",
+        "point": [
+          65.62,
+          -40
+        ]
+      },
+      {
+        "id": "path.43",
+        "point": [
+          66,
+          -40
+        ]
+      },
+      {
+        "id": "path.44",
+        "point": [
+          66,
+          -38
+        ]
+      },
+      {
+        "id": "path.45",
+        "point": [
+          -84.6,
+          -26
+        ]
+      },
+      {
+        "id": "path.46",
+        "point": [
+          -84,
+          -26
+        ]
+      },
+      {
+        "id": "path.47",
+        "point": [
+          -84,
+          10
+        ]
+      },
+      {
+        "id": "path.48",
+        "point": [
+          -102,
+          10
+        ]
+      },
+      {
+        "id": "path.49",
+        "point": [
+          -102,
+          36
+        ]
+      },
+      {
+        "id": "path.50",
+        "point": [
+          -104,
+          68.72
+        ]
+      },
+      {
+        "id": "path.51",
+        "point": [
+          -104,
+          70
+        ]
+      },
+      {
+        "id": "path.52",
+        "point": [
+          82,
+          108.8
+        ]
+      },
+      {
+        "id": "path.53",
+        "point": [
+          82,
+          116
+        ]
+      },
+      {
+        "id": "path.54",
+        "point": [
+          -84.5,
+          110
+        ]
+      },
+      {
+        "id": "path.55",
+        "point": [
+          -58,
+          110
+        ]
+      },
+      {
+        "id": "path.56",
+        "point": [
+          -58,
+          84
+        ]
+      },
+      {
+        "id": "path.57",
+        "point": [
+          -56,
+          84
+        ]
+      },
+      {
+        "id": "path.58",
+        "point": [
+          -6,
+          -58
+        ]
+      },
+      {
+        "id": "path.59",
+        "point": [
+          95.716,
+          -40
+        ]
+      },
+      {
+        "id": "path.60",
+        "point": [
+          65.62,
+          -74
+        ]
+      },
+      {
+        "id": "path.61",
+        "point": [
+          62,
+          -74
+        ]
+      },
+      {
+        "id": "path.62",
+        "point": [
+          62,
+          -40
+        ]
+      },
+      {
+        "id": "path.63",
+        "point": [
+          123.29,
+          -24
+        ]
+      },
+      {
+        "id": "path.64",
+        "point": [
+          124,
+          -24
+        ]
+      },
+      {
+        "id": "path.65",
+        "point": [
+          124,
+          -22
+        ]
+      },
+      {
+        "id": "path.66",
+        "point": [
+          122,
+          -22
+        ]
+      },
+      {
+        "id": "path.67",
+        "point": [
+          122,
+          4
+        ]
+      },
+      {
+        "id": "path.68",
+        "point": [
+          63.62,
+          -84
+        ]
+      },
+      {
+        "id": "path.69",
+        "point": [
+          64,
+          -84
+        ]
+      },
+      {
+        "id": "path.70",
+        "point": [
+          64,
+          -74
+        ]
+      },
+      {
+        "id": "path.71",
+        "point": [
+          -94,
+          -68.28
+        ]
+      },
+      {
+        "id": "path.72",
+        "point": [
+          -94,
+          -26
+        ]
+      },
+      {
+        "id": "path.73",
+        "point": [
+          -106.38,
+          -68
+        ]
+      },
+      {
+        "id": "path.74",
+        "point": [
+          -106,
+          -68
+        ]
+      },
+      {
+        "id": "path.75",
+        "point": [
+          -106,
+          -26
+        ]
+      },
+      {
+        "id": "path.76",
+        "point": [
+          -106.38,
+          -86
+        ]
+      },
+      {
+        "id": "path.77",
+        "point": [
+          -106,
+          -86
+        ]
+      },
+      {
+        "id": "path.78",
+        "point": [
+          -106,
+          -82
+        ]
+      },
+      {
+        "id": "path.79",
+        "point": [
+          -110,
+          -82
+        ]
+      },
+      {
+        "id": "path.80",
+        "point": [
+          -110,
+          -68
+        ]
+      }
+    ],
+    "links": [
+      [
+        "building.C.L1.approach",
+        "path.0"
+      ],
+      [
+        "path.0",
+        "path.1"
+      ],
+      [
+        "path.1",
+        "path.2"
+      ],
+      [
+        "path.2",
+        "yard.entry"
+      ],
+      [
+        "building.canteen.room.1.outside",
+        "path.3"
+      ],
+      [
+        "path.3",
+        "path.4"
+      ],
+      [
+        "path.4",
+        "yard.entry"
+      ],
+      [
+        "building.canteen.room.1.rear.outside",
+        "path.5"
+      ],
+      [
+        "path.5",
+        "path.6"
+      ],
+      [
+        "path.6",
+        "path.7"
+      ],
+      [
+        "path.7",
+        "path.8"
+      ],
+      [
+        "path.8",
+        "path.4"
+      ],
+      [
+        "building.medical.room.1.outside",
+        "path.9"
+      ],
+      [
+        "path.9",
+        "path.10"
+      ],
+      [
+        "path.10",
+        "path.11"
+      ],
+      [
+        "path.11",
+        "path.1"
+      ],
+      [
+        "building.admin.L1.approach",
+        "path.12"
+      ],
+      [
+        "path.12",
+        "path.13"
+      ],
+      [
+        "path.13",
+        "path.14"
+      ],
+      [
+        "path.14",
+        "path.4"
+      ],
+      [
+        "building.guard.room.1.outside",
+        "path.15"
+      ],
+      [
+        "path.15",
+        "path.16"
+      ],
+      [
+        "path.16",
+        "path.17"
+      ],
+      [
+        "path.17",
+        "path.18"
+      ],
+      [
+        "path.18",
+        "path.19"
+      ],
+      [
+        "path.19",
+        "path.13"
+      ],
+      [
+        "building.library.room.2.outside",
+        "path.20"
+      ],
+      [
+        "path.20",
+        "path.21"
+      ],
+      [
+        "path.21",
+        "path.11"
+      ],
+      [
+        "pond.south",
+        "path.22"
+      ],
+      [
+        "path.22",
+        "path.23"
+      ],
+      [
+        "path.23",
+        "path.24"
+      ],
+      [
+        "path.24",
+        "path.25"
+      ],
+      [
+        "path.25",
+        "path.26"
+      ],
+      [
+        "path.26",
+        "path.7"
+      ],
+      [
+        "A.rear.approach",
+        "path.27"
+      ],
+      [
+        "path.27",
+        "path.25"
+      ],
+      [
+        "building.canteen.room.2.outside",
+        "path.28"
+      ],
+      [
+        "path.28",
+        "path.29"
+      ],
+      [
+        "path.29",
+        "path.14"
+      ],
+      [
+        "building.B.room.2.outside",
+        "path.30"
+      ],
+      [
+        "path.30",
+        "path.31"
+      ],
+      [
+        "path.31",
+        "path.10"
+      ],
+      [
+        "pond.north",
+        "path.32"
+      ],
+      [
+        "path.32",
+        "path.33"
+      ],
+      [
+        "path.33",
+        "path.34"
+      ],
+      [
+        "path.34",
+        "path.24"
+      ],
+      [
+        "building.library.room.1.outside",
+        "path.35"
+      ],
+      [
+        "path.35",
+        "path.36"
+      ],
+      [
+        "path.36",
+        "path.37"
+      ],
+      [
+        "path.37",
+        "path.21"
+      ],
+      [
+        "building.lab.L1.approach",
+        "path.38"
+      ],
+      [
+        "path.38",
+        "path.39"
+      ],
+      [
+        "path.39",
+        "path.40"
+      ],
+      [
+        "path.40",
+        "path.6"
+      ],
+      [
+        "building.admin3.L1.approach",
+        "path.41"
+      ],
+      [
+        "path.41",
+        "path.13"
+      ],
+      [
+        "building.hall.room.1.outside",
+        "path.42"
+      ],
+      [
+        "path.42",
+        "path.43"
+      ],
+      [
+        "path.43",
+        "path.44"
+      ],
+      [
+        "path.44",
+        "path.25"
+      ],
+      [
+        "garden.node.0",
+        "path.45"
+      ],
+      [
+        "path.45",
+        "path.46"
+      ],
+      [
+        "path.46",
+        "path.47"
+      ],
+      [
+        "path.47",
+        "path.48"
+      ],
+      [
+        "path.48",
+        "path.49"
+      ],
+      [
+        "path.49",
+        "path.36"
+      ],
+      [
+        "building.B.room.1.outside",
+        "path.50"
+      ],
+      [
+        "path.50",
+        "path.51"
+      ],
+      [
+        "path.51",
+        "path.31"
+      ],
+      [
+        "parking.door",
+        "path.52"
+      ],
+      [
+        "path.52",
+        "path.53"
+      ],
+      [
+        "path.53",
+        "path.16"
+      ],
+      [
+        "building.student-parking.door",
+        "path.54"
+      ],
+      [
+        "path.54",
+        "path.55"
+      ],
+      [
+        "path.55",
+        "path.56"
+      ],
+      [
+        "path.56",
+        "path.57"
+      ],
+      [
+        "path.57",
+        "path.10"
+      ],
+      [
+        "sports.entry",
+        "path.58"
+      ],
+      [
+        "path.58",
+        "path.33"
+      ],
+      [
+        "building.hall.room.2.outside",
+        "path.59"
+      ],
+      [
+        "path.59",
+        "path.43"
+      ],
+      [
+        "building.hall.room.1.rear.outside",
+        "path.60"
+      ],
+      [
+        "path.60",
+        "path.61"
+      ],
+      [
+        "path.61",
+        "path.62"
+      ],
+      [
+        "path.62",
+        "path.43"
+      ],
+      [
+        "gate.side.portal",
+        "path.63"
+      ],
+      [
+        "path.63",
+        "path.64"
+      ],
+      [
+        "path.64",
+        "path.65"
+      ],
+      [
+        "path.65",
+        "path.66"
+      ],
+      [
+        "path.66",
+        "path.67"
+      ],
+      [
+        "path.67",
+        "path.39"
+      ],
+      [
+        "building.gym.room.1.outside",
+        "path.68"
+      ],
+      [
+        "path.68",
+        "path.69"
+      ],
+      [
+        "path.69",
+        "path.70"
+      ],
+      [
+        "path.70",
+        "path.61"
+      ],
+      [
+        "building.storage.room.2.outside",
+        "path.71"
+      ],
+      [
+        "path.71",
+        "path.72"
+      ],
+      [
+        "path.72",
+        "path.46"
+      ],
+      [
+        "building.storage.room.1.outside",
+        "path.73"
+      ],
+      [
+        "path.73",
+        "path.74"
+      ],
+      [
+        "path.74",
+        "path.75"
+      ],
+      [
+        "path.75",
+        "path.72"
+      ],
+      [
+        "building.technical.room.1.outside",
+        "path.76"
+      ],
+      [
+        "path.76",
+        "path.77"
+      ],
+      [
+        "path.77",
+        "path.78"
+      ],
+      [
+        "path.78",
+        "path.79"
+      ],
+      [
+        "path.79",
+        "path.80"
+      ],
+      [
+        "path.80",
+        "path.74"
+      ]
+    ]
+  }
+}

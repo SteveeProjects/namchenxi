@@ -194,17 +194,18 @@ export async function loadMap(scene,{
     }
     return prototypes.get(id);
   }
+  const neutralIndoor=new T.Color(0xe9edf4);
   function applySkyLighting(){
     if(!weather)return;
     const {hemi,sun}=weather;
     const night=T.MathUtils.smoothstep(clock.night,.36,.98);
     const blackout=power?0:night;
     const insideDark=shelter*blackout;
-    hemi.color.copy(clock.ambient);
-    hemi.groundColor.copy(clock.ground);
+    hemi.color.copy(clock.ambient).lerp(neutralIndoor,shelter*.69);
+    hemi.groundColor.copy(clock.ground).lerp(neutralIndoor,shelter*.38);
     hemi.intensity=clock.fill*T.MathUtils.lerp(1,.74,blackout)*T.MathUtils.lerp(1,.095,insideDark);
-    sun.color.copy(clock.key);
-    sun.intensity=clock.strength*T.MathUtils.lerp(1,.88,blackout)*T.MathUtils.lerp(1,.05,insideDark);
+    sun.color.copy(clock.key).lerp(neutralIndoor,shelter*.67);
+    sun.intensity=clock.strength*T.MathUtils.lerp(1,.55,shelter)*T.MathUtils.lerp(1,.88,blackout)*T.MathUtils.lerp(1,.05,insideDark);
     const next=sun.target.position.clone().addScaledVector(clock.direction,83);
     if(sun.position.distanceToSquared(next)>.001){sun.position.copy(next);sun.shadow.needsUpdate=true;}
   }

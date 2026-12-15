@@ -56,7 +56,7 @@ root.innerHTML=`<div class="ncx-menu-backdrop"></div><div class="ncx-menu-conten
     ${button('Thông tin','about','info')}${button('Credits','credits','evidence')}
     ${button('Bật nhạc sảnh','music','audio')}<output data-music-status role="status"></output>
   </nav>
-  <footer><b>V58.6 · Album sân trường</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
+  <footer><b>V58.7 · Album sân trường</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
 renderQuick();
 const modal=bodyDialog(root);
 const back=()=>modal.close();
@@ -185,7 +185,7 @@ root.addEventListener('click',e=>{
     case 'settings':settingsView(modal,config,s=>{config=s;useStyle(s);configureAudio(s);renderQuick();},back);break;
     case 'help':show('Hướng dẫn',sectionList(help));break;
     case 'credits':
-      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V58.6</span></div>');break;
+      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V58.7</span></div>');break;
     case 'about':
       show('Thông tin game','<img class="ncx-game-cover" src="../ui/art/ncx-cover.webp" alt="Trốn Thoát Khỏi Nam Chen-Xi" width="1280" height="720">'+sectionList([
         ['Trốn Thoát Khỏi Nam Chen-Xi','Game phiêu lưu, hài hước và giải đố. An tìm manh mối và tìm đường rời trường THPT Nguyễn Trãi.'],

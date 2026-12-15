@@ -465,7 +465,7 @@
 .ncx-preload .ncx-chunk-hint{margin:5px 0 0;font-size:.82em;color:var(--ncx-muted)}
 .ncx-preload footer{justify-content:flex-end;border-top:1px solid var(--ncx-line);padding-top:8px}
 .ncx-preload [data-preload-status]{margin:0;min-height:1.2em;color:#ffb08d}
-.ncx-caught{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#2a060399 0%,#07090dee 78%);animation:ncx-caught-in 320ms ease-out both}
+.ncx-caught{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#10171999 0%,#07090dee 78%);animation:ncx-caught-in 320ms ease-out both}
 .ncx-caught>div{width:min(560px,calc(100% - 40px));text-align:center;border-top:2px solid #e45c45;border-bottom:1px solid #e45c454f;padding:26px 18px;background:#0a0d12c9}
 .ncx-caught small{display:block;color:#e9a18d;letter-spacing:.2em;text-transform:uppercase;font-size:.72em}
 .ncx-caught strong{display:block;margin:7px 0 6px;font:600 clamp(2rem,7vw,4.6rem)/1 var(--ncx-display);color:#f0d2b7;text-transform:uppercase}

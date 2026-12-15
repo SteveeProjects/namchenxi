@@ -163,7 +163,7 @@ export function attachWalker(map,camera,orbit,canvas,onExit){
       size:[w,h,door.thickness],rotationEuler:[0,angle,0]};
   }
   function openDoor(){
-    if(!active||(!pause()&&extraInteraction?.())||interaction?.()||pause())return;
+    if(!active||interaction?.()||pause()||extraInteraction?.())return;
     const door=doorTarget();
     if(!door||doorSweeps.has(door.id))return;
     if(map.isDoorLocked(door.id)){onDoorFeedback?.('Cửa đang khóa.');return;}
@@ -201,7 +201,7 @@ export function attachWalker(map,camera,orbit,canvas,onExit){
   addEventListener('orientationchange',clearInput);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();});
   function rotate(dx,dy,touch=false){
-    const gain=touch ? .0051 : .00445;
+    const gain=touch ? .0058 : .005;
     const factor=gain*controls.sensitivity/100;
     const vertical=gain*(controls.sensitivityY??controls.sensitivity)/100;
     yaw-=dx*factor;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*vertical*(controls.invert?-1:1)));

@@ -1,4 +1,4 @@
-import {configureAudio,stopVoice,tone as sound,voice} from './audio.js';
+import {alertTone,configureAudio,stopVoice,tone as sound,voice} from './audio.js';
 import {difficultyProfiles,trackSight} from './perception.js';
 import {paintPuzzle} from '../ui/puzzle-display.js';
 import {placeEvidence} from './game-stations.js';
@@ -228,13 +228,15 @@ export async function attachGame({map,scene,camera,walker,setPower,setLighting,s
   }
   function speak(character,trigger,{local=false,valid}={}){
     const getPosition=()=>character==='nam'?nam.position:thao.position;
+    const warning=trigger==='detect';
+    if(warning)alertTone();
     const spatial=local?undefined:()=>{
       const actorPosition=getPosition(),p=walker.position;
       const dx=actorPosition.x-p.x,dz=actorPosition.z-p.z;
       const gap=Math.hypot(dx,(actorPosition.y-p.y)*2.2,dz);
-      if(gap>27)return {gain:0,pan:0};
-      const audible=routes.canSee(actorPosition,p)?1:.28;
-      return {gain:audible/(1+(gap/7)**2),pan:T.MathUtils.clamp((dx*Math.cos(walker.yaw)-dz*Math.sin(walker.yaw))/9,-1,1)};
+      if(!warning&&gap>35)return {gain:0,pan:0};
+      const audible=warning?1:routes.canSee(actorPosition,p)?1:.45;
+      return {gain:Math.max(warning?.48:0,audible/(1+(gap/17)**2)),pan:T.MathUtils.clamp((dx*Math.cos(walker.yaw)-dz*Math.sin(walker.yaw))/15,-.7,.7)};
     };
     void voice(character,trigger,{spatial,valid:()=>active&&!state.ending&&!overlay&&(!valid||valid())});
   }
@@ -273,7 +275,7 @@ export async function attachGame({map,scene,camera,walker,setPower,setLighting,s
   }
   function close(){
     if(caughtQuiz)return;
-    clearTimeout(creditsTimer);modal=false;dialog.hidden=true;walker.clearInput();
+    clearTimeout(creditsTimer);modal=false;dialog.hidden=true;delete dialog.dataset.feedback;walker.clearInput();
     if(phaseUI)document.querySelector('#viewport canvas')?.focus({preventScroll:true});
   }
   function grant(key,n=1){state.bag[key]=(state.bag[key]||0)+n;sound(480);save();}
@@ -416,7 +418,7 @@ export async function attachGame({map,scene,camera,walker,setPower,setLighting,s
       }
       if(d>2.45||Math.abs(p.y-anchor.y)>.47)continue;
       const forward=(q.x-p.x)*cameraDir.x+(q.z-p.z)*cameraDir.z;
-      if(d>1.62&&forward<d*.16)continue;
+      if(d>.72&&forward<d*.18)continue;
       const score=d+Math.max(0,d-forward)*.6;
       if(score>=gap)continue;
       const visible=placed
@@ -1204,6 +1206,7 @@ export async function attachGame({map,scene,camera,walker,setPower,setLighting,s
       get forms(){return namForms;},get form(){return formId;},
       get goal(){return stations.get(tasks[state.phase]?.[0]);},
       get sideGoal(){return phaseUI?stations.get(nightStations[nightProgress(state)]?.[0]):null;},
+      get stationPrompt(){return near?.label??'';},
       get prompt(){
         if(hidden)return 'Ra khỏi tủ';
         if(modal||overlay||state.ending)return '';

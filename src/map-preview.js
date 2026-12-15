@@ -159,7 +159,8 @@ async function preview(){
   function applyPixelRatio(){
     if(!graphics)return;
     const caps={low:.70,medium:.85,high:mobile?1:1.2,ultra:mobile?1.1:1.4,custom:mobile?1.1:1.4,auto:mobile?.85:1.2};
-    const ratio=Math.min(devicePixelRatio,(caps[graphics.quality]??caps.auto)*graphics.resolution/100)*renderScale;
+    const cap=(caps[graphics.quality]??caps.auto)*(graphics.distanceDetail?1.16:1);
+    const ratio=Math.min(devicePixelRatio,cap*graphics.resolution/100)*renderScale;
     renderer.setPixelRatio(Math.max(emergencyDeep?.48:.55,ratio));
   }
   let foliageThrottled=false;
@@ -297,7 +298,7 @@ async function preview(){
       // Keep large landmarks visible past the detail window. Three.js still culls offscreen meshes.
       const low=graphics?.quality==='low'||emergency;
       if(!low&&radius>=3)addWindow(cellOf(p.x+streamForward.x*32,p.z+streamForward.z*32),1);
-      const horizon=low?(mobile?41:52):(mobile?60:graphics?.quality==='ultra'?97:84);
+      const horizon=graphics?.distanceDetail&&!emergency?(mobile?100:145):low?(mobile?41:52):(mobile?60:graphics?.quality==='ultra'?97:84);
       for(const {id,detail,bounds:[a,b]} of chunkInfo.values()){
         if(interiors.has(id))continue;
         const dx=Math.max(a[0]-p.x,0,p.x-b[0]),dz=Math.max(a[2]-p.z,0,p.z-b[2]);
@@ -513,21 +514,19 @@ async function preview(){
   let mapLightRevision=0,flashEnabled=false;
   const flash=new T.SpotLight(0xfff1d5,0,beamRange,beamHalfAngle,.52,1.35);
   flash.name='preview.flashlight';
-  flash.shadow.mapSize.set(512,512);
-  flash.shadow.camera.near=.14;flash.shadow.camera.far=24;
-  flash.shadow.bias=-.0011;flash.shadow.normalBias=.028;
-  flash.visible=false;
+  // Keep one non-shadowed spotlight in the light list when off to avoid shader recompile.
+  flash.castShadow=false;
   scene.add(flash,flash.target);
-  const ahead=new T.Vector3(),lastFlash=new T.Vector3(Infinity,Infinity,Infinity),lastDirection=new T.Vector3();
+  const ahead=new T.Vector3();
   const blackoutColor=new T.Color(0x030710);
   let outage=map.hasPower()?0:1;
   const breaker=map.getAnchor('Campus_MainBreaker')?.position;
   function setFlash(value){
     if(value&&game&&!game.canFlash())return false;
-    flashEnabled=Boolean(value);flash.visible=flashEnabled;
+    flashEnabled=Boolean(value);
+    if(!flashEnabled)flash.intensity=0;
     flashButton.setAttribute('aria-pressed',String(flashEnabled));
     document.querySelector('#walk-flash').setAttribute('aria-pressed',String(flashEnabled));
-    lastFlash.set(Infinity,Infinity,Infinity);
     return flashEnabled;
   }
   function toggleFlash(){setFlash(!flashEnabled);}
@@ -537,11 +536,6 @@ async function preview(){
     flash.position.copy(camera.position).addScaledVector(ahead,.18);
     flash.target.position.copy(camera.position).addScaledVector(ahead,9);
     flash.intensity=map.hasPower()?72:120;
-    flash.castShadow=!mobile&&renderer.shadowMap.enabled;
-    if(flash.castShadow&&(lastFlash.distanceToSquared(flash.position)>.035||lastDirection.distanceToSquared(ahead)>.002)){
-      lastFlash.copy(flash.position);lastDirection.copy(ahead);
-      flash.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true;
-    }
   }
   function setAuto(value){
     auto=value;previousTime=null;
@@ -632,7 +626,7 @@ async function preview(){
   function updateDepthRange(){
     const near=walker.active?.075:Math.max(.055,camera.position.distanceTo(orbit.target)*.0055);
     const quality=emergency?'low':graphics?.quality==='auto'?'medium':graphics?.quality==='custom'?'high':graphics?.quality;
-    const far=walker.active?(cameraFarLimits[quality]??620):620;
+    const far=walker.active?(graphics?.distanceDetail&&!emergency?(mobile?250:380):cameraFarLimits[quality]??620):620;
     if(Math.abs(near-camera.near)<.008&&camera.far===far) return;
     camera.near=near;camera.far=far;
     camera.updateProjectionMatrix();
@@ -645,20 +639,21 @@ async function preview(){
     camera.updateProjectionMatrix();
   }
   let lightCell=-1,lightMode=-1,lightChunks=-1,lightBand=-1;
-  const lampPosition=new T.Vector3();
+  const lampPosition=new T.Vector3(),lastLampView=new T.Vector3(Infinity,Infinity,Infinity);
   function budgetLights(){
     const p=camera.position,cell=cellOf(p.x,p.z),band=Math.floor(p.y/2);
     const budget=emergency||graphics?.quality==='low'?1:mobile?3:6;
     const revision=map.getChunkRevision();
-    if(cell===lightCell&&lightMode===mapLightRevision&&revision===lightChunks&&band===lightBand&&budget===budgetLights.previous)return;
+    if(cell===lightCell&&lightMode===mapLightRevision&&revision===lightChunks&&band===lightBand&&budget===budgetLights.previous&&lastLampView.distanceToSquared(p)<4)return;
     lightCell=cell;lightMode=mapLightRevision;lightChunks=revision;lightBand=band;budgetLights.previous=budget;
+    lastLampView.copy(p);
     const lamps=[];
     for(const lamp of map.getLocalLights()){
       lamp.visible=false;
       if(lamp.intensity<=.03)continue;
       lamp.getWorldPosition(lampPosition);
       const gap=lampPosition.distanceToSquared(p);
-      if(gap<2500)lamps.push({lamp,gap});
+      if(gap<2500&&Math.abs(lampPosition.y-p.y)<3.3)lamps.push({lamp,gap});
     }
     lamps.sort((a,b)=>a.gap-b.gap);
     for(let i=0;i<Math.min(budget,lamps.length);i++)lamps[i].lamp.visible=true;
@@ -701,6 +696,10 @@ async function preview(){
     if(camera.far<200){
       scene.fog.near=Math.min(scene.fog.near,camera.far*.40);
       scene.fog.far=Math.min(scene.fog.far,camera.far-5);
+    }
+    if(graphics?.distanceDetail&&!emergency){
+      scene.fog.near=Math.max(scene.fog.near,Math.min(camera.far*.62,155));
+      scene.fog.far=Math.max(scene.fog.far,camera.far-5);
     }
     const p=camera.position;
     if(shelterSample.distanceToSquared(p)>.015){

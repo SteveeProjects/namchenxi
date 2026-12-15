@@ -317,7 +317,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     stamina.dataset.state=walker.exhausted?'exhausted':walker.stamina<25?'low':walker.sprinting?'running':walker.stamina<100?'recovering':'ready';
     query('[data-round="run"]').classList.toggle('exhausted',walker.exhausted);
     root.classList.toggle('ncx-hiding',game.hiding);
-    showInteraction(game.hiding?game.prompt:albums?.nearby()?.title??game.prompt);
+    showInteraction(game.hiding||walker.blocked?game.prompt:game.stationPrompt||albums?.nearby()?.title||game.prompt);
     paintRound(query('[data-round="flashlight"]'),isFlashOn()?'active':game.canFlash()?'normal':'disabled');
     const status=document.querySelector('#game-status').textContent;
     if(status!==toastText){

@@ -4,7 +4,7 @@ const base=new URL('../assets/audio/',import.meta.url);
 let context,suspended=false,channels,config=loadSettings(),music=null,wantsMusic=false,resumeLobby=false;
 let currentVoice=null,pendingVoice=null,voiceEpoch=0,manifestPromise;
 const cooldowns=new Map(),voiceVariants=new Map(),buffers=new Map();
-let effects=0;
+let effects=0,lastAlert=-Infinity;
 const subtitle=globalThis.document?.createElement('div');
 if(subtitle){
   subtitle.className='ncx-subtitle';
@@ -14,13 +14,13 @@ if(subtitle){
 
 function mix(){
   if(music){
-    music.volume=config.master*config.music*.62/10000;
+    music.volume=config.master*config.music*.88/10000;
     music.muted=config.mute||!config.master||!config.music;
   }
   if(!channels)return;
   const t=context.currentTime, gain=(name,value)=>channels[name].gain.setTargetAtTime(value,t,.09);
   gain('master',config.mute?0:config.master/100);
-  gain('voice',config.voice/100);
+  gain('voice',config.voice/100*1.3);
   gain('sfx',config.sfx/100);
 }
 export function configureAudio(value){config=value;mix();if(wantsMusic)void startMusic();}
@@ -30,7 +30,10 @@ function driver(){
   if(!Driver)return null;
   context=new Driver();
   channels=Object.fromEntries(['master','voice','sfx'].map(name=>[name,context.createGain()]));
-  channels.master.connect(context.destination);
+  const limiter=context.createDynamicsCompressor();
+  limiter.threshold.value=-8;
+  limiter.ratio.value=8;
+  channels.master.connect(limiter).connect(context.destination);
   for(const name of ['voice','sfx'])channels[name].connect(channels.master);
   mix();
   return context;
@@ -51,6 +54,12 @@ async function unlock(){
     const audio=driver();
     if(!audio)return;
     if(audio.state!=='running')await audio.resume();
+    if(!prewarming) {
+      prewarming=true;
+      void voicesManifest().then(manifest=>Promise.all(manifest.voices
+        .filter(entry=>entry.trigger==='detect'&&entry.filePath).map(entry=>decode(entry.filePath))))
+        .catch(()=>{prewarming=false;});
+    }
   }catch{}
 }
 for(const type of ['touchend','click','keydown'])globalThis.addEventListener?.(type,event=>{
@@ -111,16 +120,26 @@ export function stopVoice(character){
   if(!character){cooldowns.clear();voiceVariants.clear();}
 }
 
+let prewarming=false;
+function voicesManifest(){
+  manifestPromise??=fetch(new URL('voice-manifest.json',base)).then(response=>{
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return response.json();
+  }).catch(error=>{manifestPromise=null;throw error;});
+  return manifestPromise;
+}
+export function alertTone(){
+  if(!context||context.state!=='running'||context.currentTime-lastAlert<.9)return;
+  lastAlert=context.currentTime;
+  tone(645,.15,.10);
+}
+
 export async function voice(character,trigger,{spatial,valid=()=>true}={}){
   if(config.mute||config.voice<=0||!context||context.state!=='running'||suspended||document.hidden)return;
   // An inaudible actor never owns the channel and its clip is never requested.
   if(spatial&&spatial().gain<.045)return;
   try{
-    manifestPromise??=fetch(new URL('voice-manifest.json',base)).then(response=>{
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      return response.json();
-    }).catch(error=>{manifestPromise=null;throw error;});
-    const manifest=await manifestPromise;
+    const manifest=await voicesManifest();
     if(!valid())return;
     const choices=manifest.voices.filter(v=>v.characterId===character&&v.trigger===trigger&&v.filePath);
     if(!choices.length)return;
@@ -129,7 +148,6 @@ export async function voice(character,trigger,{spatial,valid=()=>true}={}){
     const spec=choices[index%choices.length];
     const now=context.currentTime;
     if((cooldowns.get(key)??0)>now||Math.max(currentVoice?.priority??0,pendingVoice?.priority??0)>spec.priority)return;
-    cooldowns.set(key,now+spec.cooldown);
     voiceVariants.set(key,index+1);
     const epoch=++voiceEpoch;
     pendingVoice={character,priority:spec.priority};
@@ -138,6 +156,7 @@ export async function voice(character,trigger,{spatial,valid=()=>true}={}){
       if(epoch!==voiceEpoch||!valid()||config.mute||context.state!=='running')return;
       const placement=spatial?.();
       if(placement&&placement.gain<.045)return;
+      cooldowns.set(key,context.currentTime+spec.cooldown);
       if(currentVoice){const previous=currentVoice;previous.source.stop();finishVoice(previous);}
       const source=context.createBufferSource(),gain=context.createGain();
       source.buffer=buffer;
@@ -162,11 +181,11 @@ export async function voice(character,trigger,{spatial,valid=()=>true}={}){
   }catch(error){console.warn('Không nghe được lời thoại.',error);}
 }
 
-export function tone(hz,duration=.11){
+export function tone(hz,duration=.11,volume=.033){
   if(!context||context.state!=='running'||config.mute||!config.sfx||effects>=8)return;
   const t=context.currentTime,note=context.createOscillator(),amp=context.createGain();
   note.type='triangle';note.frequency.value=hz;
-  amp.gain.setValueAtTime(.033,t);
+  amp.gain.setValueAtTime(volume,t);
   amp.gain.exponentialRampToValueAtTime(.0001,t+duration);
   note.connect(amp).connect(channels.sfx);
   effects++;

@@ -6,7 +6,7 @@
       "filePath": "nam-patrol.mp3",
       "trigger": "patrol",
       "subtitle": "[Nam gọi tìm người trong lúc đi tuần.]",
-      "duration": 11.259,
+      "duration": 11.232,
       "priority": 1,
       "cooldown": 27,
       "playbackMode": "positional"
@@ -17,7 +17,7 @@
       "filePath": "nam-detect.mp3",
       "trigger": "detect",
       "subtitle": "[Nam vừa phát hiện An.]",
-      "duration": 6.818,
+      "duration": 6.888,
       "priority": 4,
       "cooldown": 9,
       "playbackMode": "positional"
@@ -28,7 +28,7 @@
       "filePath": "nam-chase.mp3",
       "trigger": "chase",
       "subtitle": "[Nam gọi An quay lại trong lúc đuổi theo.]",
-      "duration": 9.169,
+      "duration": 9.24,
       "priority": 3,
       "cooldown": 14,
       "playbackMode": "positional"
@@ -39,7 +39,7 @@
       "filePath": "nam-catch.mp3",
       "trigger": "catch",
       "subtitle": "[Nam vừa bắt được An.]",
-      "duration": 10.057,
+      "duration": 10.056,
       "priority": 8,
       "cooldown": 5,
       "playbackMode": "local"
@@ -50,7 +50,7 @@
       "filePath": "thao-detect.mp3",
       "trigger": "detect",
       "subtitle": "Cô Thảo: Quay lại đây!",
-      "duration": 5.721,
+      "duration": 5.688,
       "priority": 4,
       "cooldown": 14,
       "playbackMode": "positional"
@@ -61,7 +61,7 @@
       "filePath": "thao-catch.mp3",
       "trigger": "catch",
       "subtitle": "Cô Thảo: Chạy có thoát được đâu mà cứ chạy.",
-      "duration": 1.855,
+      "duration": 1.8,
       "priority": 8,
       "cooldown": 6,
       "playbackMode": "local"
@@ -72,7 +72,7 @@
       "filePath": "thao-answerCorrect.mp3",
       "trigger": "answerCorrect",
       "subtitle": "Cô Thảo: Chuẩn rồi đấy. Nhớ bài là tốt.",
-      "duration": 2.612,
+      "duration": 2.592,
       "priority": 9,
       "cooldown": 0,
       "playbackMode": "local"
@@ -83,7 +83,7 @@
       "filePath": "thao-answerWrong.mp3",
       "trigger": "answerWrong",
       "subtitle": "[Cô Thảo nhắc An vì trả lời sai.]",
-      "duration": 5.146,
+      "duration": 5.16,
       "priority": 9,
       "cooldown": 0,
       "playbackMode": "local"
@@ -255,6 +255,126 @@
       "cooldown": null,
       "playbackMode": null,
       "status": "missing"
+    },
+    {
+      "voiceId": "huong-detect-1",
+      "characterId": "huong",
+      "trigger": "detect",
+      "filePath": "huong-detect-1.mp3",
+      "subtitle": "An, dừng lại một chút. Cô có câu hỏi tiếng Anh.",
+      "duration": 3.12,
+      "priority": 5,
+      "cooldown": 20,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "huong-detect-2",
+      "characterId": "huong",
+      "trigger": "detect",
+      "filePath": "huong-detect-2.mp3",
+      "subtitle": "An, em lại đây làm bài tiếng Anh nhé.",
+      "duration": 2.328,
+      "priority": 5,
+      "cooldown": 20,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "huong-catch-3",
+      "characterId": "huong",
+      "trigger": "catch",
+      "filePath": "huong-catch-3.mp3",
+      "subtitle": "Bài này có năm câu. Em cứ bình tĩnh.",
+      "duration": 2.328,
+      "priority": 8,
+      "cooldown": 9,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "dang-warn-4",
+      "characterId": "dang",
+      "trigger": "warn",
+      "filePath": "dang-warn-4.mp3",
+      "subtitle": "An, Nam đang ở gần. Đi lối khác!",
+      "duration": 2.256,
+      "priority": 7,
+      "cooldown": 13,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "dang-warn-5",
+      "characterId": "dang",
+      "trigger": "warn",
+      "filePath": "dang-warn-5.mp3",
+      "subtitle": "Có người đang tới. An vòng qua hành lang đi!",
+      "duration": 2.688,
+      "priority": 7,
+      "cooldown": 13,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "guard-warn-6",
+      "characterId": "guard",
+      "trigger": "warn",
+      "filePath": "guard-warn-6.mp3",
+      "subtitle": "Khu kỹ thuật cần thẻ. Cháu quay lại sau nhé.",
+      "duration": 3.288,
+      "priority": 5,
+      "cooldown": 12,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "guard-guide-7",
+      "characterId": "guard",
+      "trigger": "guide",
+      "filePath": "guard-guide-7.mp3",
+      "subtitle": "Cháu xem bản đồ rồi lên lớp mười một A hai nhé.",
+      "duration": 2.952,
+      "priority": 3,
+      "cooldown": 18,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "thinh-guide-8",
+      "characterId": "thinh",
+      "trigger": "guide",
+      "filePath": "thinh-guide-8.mp3",
+      "subtitle": "Nếu tìm được cái USB ở cạnh hồ, mang qua đây nhé.",
+      "duration": 3.312,
+      "priority": 3,
+      "cooldown": 17,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "police-statement-9",
+      "characterId": "police",
+      "trigger": "statement",
+      "filePath": "police-statement-9.mp3",
+      "subtitle": "Chúng tôi tiếp nhận hồ sơ và sẽ kiểm tra bản sao.",
+      "duration": 2.832,
+      "priority": 8,
+      "cooldown": 3,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
+    },
+    {
+      "voiceId": "judge-statement-10",
+      "characterId": "judge",
+      "trigger": "statement",
+      "filePath": "judge-statement-10.mp3",
+      "subtitle": "Hồ sơ đã xác minh được đưa vào phần đối chiếu.",
+      "duration": 2.496,
+      "priority": 8,
+      "cooldown": 3,
+      "playbackMode": "positional",
+      "origin": "eSpeak NG · original"
     }
   ],
   "music": {
@@ -262,5 +382,19 @@
     "trigger": "menu",
     "duration": 79.491,
     "playbackMode": "loop"
-  }
+  },
+  "score": [
+    {
+      "filePath": "campus-score.mp3"
+    },
+    {
+      "filePath": "pursuit-score.mp3"
+    },
+    {
+      "filePath": "closing-score.mp3"
+    },
+    {
+      "filePath": "blackout-bed.mp3"
+    }
+  ]
 }

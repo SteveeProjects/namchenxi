@@ -1,3 +1,6 @@
+import {PowerManager} from './power-manager.js';
+import {createPowerLighting} from './power-lighting.js';
+import {addSurfaceDetail} from './surface-shading.js';
 import {shelterAt} from './indoor-light.js';
 import {hours,sampleLighting} from './lighting-cycle.js';
 import * as T from '../preview/vendor/three.module.js';
@@ -60,19 +63,7 @@ function prepareMaterial(desc,id='') {
   const material=new T.MeshStandardMaterial(properties);
   material.name=id;
   if(side==='double') material.side=T.DoubleSide;
-  if(macro) {
-    material.onBeforeCompile=shader=>{
-      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vPatchWorld;')
-        .replace('#include <project_vertex>', '#include <project_vertex>\nvPatchWorld=(modelMatrix*vec4(transformed,1.)).xz;');
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vPatchWorld;')
-        .replace('#include <map_fragment>',`#include <map_fragment>
-          float shift=sin(dot(vPatchWorld,vec2(.27,.39)))+.47*sin(dot(vPatchWorld,vec2(-.83,.64)))+.27*sin(dot(vPatchWorld,vec2(.67,-1.28)));
-          diffuseColor.rgb *= 1.0+shift*${macro.toFixed(3)};
-        `);
-    };
-    material.customProgramCacheKey=()=>`terrain-patch-${macro}`;
-  }
-  return {material,highResolution,tile:Array.isArray(tile)?tile:[tile??1,tile??1], map, extension:extension??'webp', normal};
+  return {material,highResolution,tile:Array.isArray(tile)?tile:[tile??1,tile??1], map, extension:extension??'webp', normal,macro,water};
 }
 
 /**
@@ -80,7 +71,7 @@ function prepareMaterial(desc,id='') {
  * Pass `chunks: []` to control every initial load manually.
  */
 export async function loadMap(scene,{
-  baseURL=mapBase,chunks:initialChunks,lighting=true,shadowSize=2048,shadowExtent=72,textureResolution=1024,anisotropy=8,simple=false
+  reflection,atmosphere=true,baseURL=mapBase,chunks:initialChunks,lighting=true,shadowSize=2048,shadowExtent=72,textureResolution=1024,anisotropy=8,simple=false
 }={}){
   if(!scene?.isScene) throw new TypeError('loadMap requires a THREE.Scene');
   const url=isURL(baseURL)?baseURL:new URL(baseURL,mapBase);
@@ -93,6 +84,7 @@ export async function loadMap(scene,{
   const index=new Map(data.chunks.map(chunk=>[chunk.id,chunk]));
   const root=new T.Group();
   root.name='THPT NGUYỄN TRÃI · '+data.layout.milestone;
+  const powerLighting=createPowerLighting(data.layout,data.rooms,data.objects);
   const definitions=new Map(Object.entries(palette).map(([id,spec])=>[id,prepareMaterial(spec,id)]));
   const textures=new Map(), prototypes=new Map(), live=new Map(), pending=new Map(), wanted=new Set(), ownedPrototypeResources=[];
   const manager=new T.LoadingManager();
@@ -101,28 +93,49 @@ export async function loadMap(scene,{
   const weather=lighting?createLighting(root,shadowSize,shadowExtent):null;
   const wave={value:0};
   let simpleMaterials=simple;
-  const water=definitions.get('pond-water')?.material;
-  if(water){
-    water.customProgramCacheKey=()=>simpleMaterials?'pond-simple':'pond-surface';
-    water.onBeforeCompile=shader=>{
-      if(simpleMaterials)return;
-      shader.uniforms.uPondTime=wave;
-      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vPondXZ;')
-        .replace('#include <project_vertex>','#include <project_vertex>\nvPondXZ=(modelMatrix*vec4(transformed,1.)).xz;');
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vPondXZ;\nuniform float uPondTime;')
-        .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-          float rippleA=sin(dot(vPondXZ,vec2(1.29,2.42))-uPondTime*1.48);
-          float rippleB=sin(dot(vPondXZ,vec2(-4.10,1.23))+uPondTime*1.12);
-          normal=normalize(normal+mat3(viewMatrix)*vec3(.05*rippleA,0.,.035*rippleB));
-          float angle=1.0-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-          diffuseColor.rgb=mix(diffuseColor.rgb*(.84+.13*rippleA+.08*rippleB),vec3(.25,.38,.41),.56*angle*angle);
-        `);
-    };
+  const surfaceProfile={level:simple?0:1};
+  const rain={value:0},sky={value:new T.Color()},horizon={value:new T.Color()};
+  const wetSurfaces=new Set(['pavers','path','roof']);
+  const surfaceFinishes={stucco:.09,'lower-stucco':.08,cement:.10,'painted-wall':.05,
+    wood:.09,'wood-dark':.07,terrazzo:.11,pavers:.12,path:.09,roof:.08};
+  const skyReflections={glass:.68,'door-glass':.48,iron:.22,pole:.41,brass:.35,
+    terrazzo:.21,pavers:.08,path:.08,'pond-water':.85};
+  const detailedMaterials=[];
+  for(const [id,{material,macro,water}] of definitions){
+    if(addSurfaceDetail(material,{reflection,atmosphere,macro,roughnessJitter:surfaceFinishes[id]??0,reflectance:skyReflections[id]??0,water,
+      wet:wetSurfaces.has(id),profile:surfaceProfile,rain,time:wave,sky,horizon}))
+      detailedMaterials.push(material);
   }
+  const leaves=definitions.get('leaf').material;
+  const pond=definitions.get('pond-water').material;
+  let windLevel=0;
+  const pondCompile=pond.onBeforeCompile,pondKey=pond.customProgramCacheKey;
+  pond.customProgramCacheKey=()=>pondKey()+(windLevel===1?'-wave':'');
+  pond.onBeforeCompile=shader=>{
+    pondCompile(shader);
+    if(windLevel!==1)return;
+    shader.uniforms.uRippleTime=wave;
+    shader.vertexShader='varying vec2 rippleXZ; uniform float uRippleTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n rippleXZ=position.xz; transformed.y+=.016*sin(position.x*2.1+position.z+uRippleTime);');
+    shader.fragmentShader='varying vec2 rippleXZ; uniform float uRippleTime;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',
+      '#include <normal_fragment_maps>\n normal=normalize(normal+mat3(viewMatrix)*vec3(.06*sin(rippleXZ.x*3.+uRippleTime),0.,.045*cos(rippleXZ.y*3.-uRippleTime)));');
+  };
+  leaves.customProgramCacheKey=()=>'leaf-wind-'+windLevel;
+  leaves.onBeforeCompile=shader=>{
+    if(!windLevel)return;
+    shader.uniforms.uBreeze=wave;
+    shader.vertexShader='uniform float uBreeze;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      float sway=sin(uBreeze*1.35+position.x*.57+position.z*.42);
+      ${windLevel>=2?'sway+=.44*sin(position.y*1.8+uBreeze*2.4);':''}
+      ${windLevel===3?'sway+=.18*sin(position.z*4.+uBreeze*4.);':''}
+      transformed.x+=.043*sway*smoothstep(.2,2.,position.y);
+    `);
+  };
   const lamp=definitions.get('lamp').material;
   const flag=definitions.get('flag').material;
   let chunkRevision=0;
-  let disposed=false,roofVisible=true,foliageVisible=true,hour=hours.day,power=true;
+  let disposed=false,roofVisible=true,foliageVisible=true,hour=hours.day;
+  const grid=new PowerManager(powerLighting.zones,()=>{powerLighting.refresh(grid);applyLighting();});
   let clock=sampleLighting(hour),shelter=0;
   flag.onBeforeCompile=shader=>{
     shader.uniforms.uMapWindTime=wave;
@@ -137,6 +150,27 @@ export async function loadMap(scene,{
       transformed.x -= loose*0.067*(1.0+sin(t*1.45+uv.x*7.2));
     `);
   };
+
+  for(const [id,spec] of definitions)powerLighting.material(spec.material,{poweredEmission:id==='lamp'});
+
+  // Static palette only. Keep powered, animated and interactive materials intact.
+  const diffuse=new Map(),originals=new Map();
+  let cheap=false;
+  function selectStatic(root){
+    for(const mesh of root.children){
+      if(!mesh.isMesh)continue;
+      const base=originals.get(mesh.material)??mesh.material;
+      if(!cheap){mesh.material=base;continue;}
+      if(!Object.hasOwn(surfaceFinishes,base.name)||definitions.get(base.name)?.material!==base||base.transparent)continue;
+      if(!diffuse.has(base)){
+        const mat=new T.MeshLambertMaterial({color:base.color,map:base.map,side:base.side,vertexColors:base.vertexColors});
+        mat.name=base.name;
+        powerLighting.material(mat);
+        diffuse.set(base,mat);originals.set(mat,base);
+      }
+      mesh.material=diffuse.get(base);
+    }
+  }
 
   function texture(key,ext,color){
     const path=`assets/textures/${key}.${ext}`;
@@ -184,10 +218,11 @@ export async function loadMap(scene,{
       if(!def) throw new Error(`Unknown GLB asset ${id}`);
       const promise=gltfLoader.loadAsync(new URL(def.path,base).href).then(gltf=>{
         try{
-          if(disposed) {release(gltf.scene);return [];}
-          const meshes=gltfPrototype(gltf);
-          ownedPrototypeResources.push({root:gltf.scene,meshes});
-          return meshes;
+          if(disposed) {release(gltf.scene);return {meshes:[]};}
+          powerLighting.decorate(gltf.scene,/(lamp|light|monitor|computer|projector|generator|electrical|cctv)/i.test(id));
+          const prototype=gltfPrototype(gltf,id==='hiding_locker'?'Door_Hinge':undefined);
+          ownedPrototypeResources.push({root:gltf.scene,meshes:prototype.meshes});
+          return prototype;
         }catch(error){release(gltf.scene);throw error;}
       }).catch(error=>{prototypes.delete(id);throw error;});
       prototypes.set(id,promise);
@@ -195,28 +230,46 @@ export async function loadMap(scene,{
     return prototypes.get(id);
   }
   const neutralIndoor=new T.Color(0xe9edf4);
+  const clearSkyFill=new T.Color(0xaec8f1),shadeBounce=new T.Color(0x9e9380);
+  const solarOffset=new T.Vector3(),focus=new T.Vector3();
+  let solarDetail=0,lastSolar=-Infinity;
+  function positionSun(){
+    if(!weather)return;
+    const {sun}=weather;
+    solarOffset.copy(sun.target.position).addScaledVector(clock.direction,83);
+    if(sun.position.distanceToSquared(solarOffset)>.0001){
+      sun.position.copy(solarOffset);sun.shadow.needsUpdate=true;
+    }
+  }
   function applySkyLighting(){
     if(!weather)return;
     const {hemi,sun}=weather;
-    const night=T.MathUtils.smoothstep(clock.night,.36,.98);
-    const blackout=power?0:night;
-    const insideDark=shelter*blackout;
+
     hemi.color.copy(clock.ambient).lerp(neutralIndoor,shelter*.69);
     hemi.groundColor.copy(clock.ground).lerp(neutralIndoor,shelter*.38);
-    hemi.intensity=clock.fill*T.MathUtils.lerp(1,.74,blackout)*T.MathUtils.lerp(1,.095,insideDark);
+    const daylight=(1-clock.night)*(1-shelter*.87);
+    const contrast=(surfaceProfile.level===2?.44:surfaceProfile.level?.33:0)*daylight;
+    hemi.color.lerp(clearSkyFill,contrast*.92);
+    hemi.groundColor.lerp(shadeBounce,contrast*.85);
+    hemi.intensity=clock.fill*(1-contrast);
     sun.color.copy(clock.key).lerp(neutralIndoor,shelter*.67);
-    sun.intensity=clock.strength*T.MathUtils.lerp(1,.55,shelter)*T.MathUtils.lerp(1,.88,blackout)*T.MathUtils.lerp(1,.05,insideDark);
-    const next=sun.target.position.clone().addScaledVector(clock.direction,83);
-    if(sun.position.distanceToSquared(next)>.001){sun.position.copy(next);sun.shadow.needsUpdate=true;}
+    sun.intensity=clock.strength*T.MathUtils.lerp(1,.55,shelter)*(1+contrast*.78);
+    positionSun();
+  }
+  function applyChunkLights(chunk){
+    for(const light of chunk.lights){
+      const {day,night,circuit}=light.userData;
+      light.intensity=grid.hasPower(circuit)&&lighting?T.MathUtils.lerp(day,night,clock.night):0;
+      light.visible=light.intensity>.03;
+    }
   }
   function applyLighting(){
     applySkyLighting();
-    lamp.emissiveIntensity=power?T.MathUtils.lerp(.10,1.3,clock.night):0;
-    for(const chunk of live.values())for(const light of chunk.lights){
-      const {day,night}=light.userData;
-      light.intensity=power&&lighting?T.MathUtils.lerp(day,night,clock.night):0;
-      light.visible=light.intensity>.03;
-    }
+    powerLighting.setNight(clock.night);
+    sky.value.copy(clock.sky);
+    horizon.value.copy(clock.horizon);
+    lamp.emissiveIntensity=T.MathUtils.lerp(.10,1.3,clock.night);
+    for(const chunk of live.values())applyChunkLights(chunk);
   }
 
   function setTime(value){
@@ -234,6 +287,28 @@ export async function loadMap(scene,{
   const knownRoof=new Set(data.chunks.filter(c=>c.roof).map(c=>c.id));
   const noDeps=new Set();
   const dependencies=id=>index.get(id)?.dependencies??noDeps;
+  const dependents=new Map();
+  for(const id of index.keys())for(const prerequisite of dependencies(id)){
+    if(!dependents.has(prerequisite))dependents.set(prerequisite,[]);
+    dependents.get(prerequisite).push(id);
+  }
+  const locker=data.anchors.find(anchor=>anchor.id==='A203.hide');
+  const lockerProp=locker&&data.objects.find(object=>object.id===locker.targetId);
+  let lockerLeaf=null,lockerAngle=0,lockerGoal=0,lockerTime=null,lockerCollider=null;
+  function updateLocker(angle){
+    lockerAngle=angle;lockerCollider=null;
+    if(lockerLeaf)lockerLeaf.rotation.y=angle;
+  }
+  function lockerProxy(x,z){
+    if(!lockerProp||Math.abs(x-locker.position[0])>1.5||Math.abs(z-locker.position[2])>1.5)return null;
+    if(lockerCollider)return lockerCollider;
+    // The normalized GLB hinge is 0.35 m forward of the body and 0.40 m off center.
+    const [px,y,pz]=locker.position,yaw=-Math.PI/2+lockerAngle;
+    lockerCollider={id:locker.targetId+'.leaf',shape:'box',kind:'door',
+      size:[.81,1.86,.056],rotationEuler:[0,yaw,0],
+      center:[px-.35+Math.cos(yaw)*.405,y+.90,pz-.40-Math.sin(yaw)*.405]};
+    return lockerCollider;
+  }
   function assertAlive(){if(disposed) throw new Error('Map has been disposed');}
   function loadChunk(id){
     assertAlive();
@@ -259,13 +334,21 @@ export async function loadMap(scene,{
     ]).then(([, ,assetPairs])=>{
       if(disposed||!wanted.has(id)) return null;
       const chunk=buildChunk(id,plan,definitions,new Map(assetPairs));
+      if(cheap)selectStatic(chunk.root);
       chunk.fineLeaves=chunk.root.children.find(node=>node.name==='leaf');
       chunk.coarseLeaves=chunk.root.children.find(node=>node.name==='leaf.coarse');
       const shift=index.get(id).offset;
       if(shift)chunk.root.position.set(shift[0],0,shift[1]);
+      for(const light of chunk.lights){
+        light.userData.circuit=powerLighting.zoneAt(light.position.x+chunk.root.position.x,light.position.z+chunk.root.position.z);
+      }
       live.set(id,chunk);chunkRevision++;
       for(const [key,node] of chunk.doors){
         if(yawByDoor.has(key)) node.rotation.y=yawByDoor.get(key);
+      }
+      if(locker&&chunk.hinges.has(locker.targetId)){
+        lockerLeaf=chunk.hinges.get(locker.targetId);
+        lockerLeaf.rotation.y=lockerAngle;
       }
       chunk.root.visible=!knownRoof.has(id)||roofVisible;
       chunk.root.traverse(node=>{
@@ -274,7 +357,7 @@ export async function loadMap(scene,{
         node.visible=node.name==='leaf.coarse'?!foliageVisible:foliage?foliageVisible:true;
       });
       root.add(chunk.root);
-      applyLighting();
+      applyChunkLights(chunk);
       return chunk.root;
     }).finally(()=>pending.delete(id));
     pending.set(id,promise);
@@ -283,20 +366,24 @@ export async function loadMap(scene,{
   function unloadChunk(id,{cascade=false}={}){
     assertAlive();
     if(!index.has(id)) return false;
-    const users=[...wanted].filter(other=>[...dependencies(other)].includes(id));
+    const users=(dependents.get(id)??[]).filter(other=>wanted.has(other));
     if(users.length&&!cascade) return false;
     for(const other of users) unloadChunk(other,{cascade:true});
     const present=wanted.delete(id);
+    if(locker&&live.get(id)?.hinges.has(locker.targetId))lockerLeaf=null;
     live.get(id)?.dispose();
     if(live.delete(id))chunkRevision++;
     if(weather) weather.sun.shadow.needsUpdate=true;
     return present;
   }
-  const locks=new Set();
-  function setDoorAngle(id,yaw){
+  let routeRevision=0;
+  const locks=new Set(),detentionLocks=new Set();
+  const isDoorLocked=id=>locks.has(id)||detentionLocks.has(id);
+  function setDoorAngle(id,yaw){return !isDoorLocked(id)&&moveDoor(id,yaw);}
+  function moveDoor(id,yaw){
     assertAlive();
     const d=dynamicIds.get(id);
-    if(!d||locks.has(id)||!Number.isFinite(yaw)) return false;
+    if(!d||!Number.isFinite(yaw)) return false;
     const value=T.MathUtils.clamp(yaw,Math.min(d.closedYaw,d.openYaw),Math.max(d.closedYaw,d.openYaw));
     if(yawByDoor.get(id)===value)return true;
     yawByDoor.set(id,value);
@@ -309,14 +396,13 @@ export async function loadMap(scene,{
     const d=dynamicIds.get(id);
     if(!d) return null;
     const yaw=yawByDoor.get(id)??d.initialYaw;
-    const key=id+'|'+yaw.toFixed(4);
-    if(doorProxyCache.has(key))return doorProxyCache.get(key);
+    const cached=doorProxyCache.get(id);
+    if(cached?.rotationEuler[1]===yaw)return cached;
     const [px,y,pz]=d.pivot,r=d.leafWidth*.5;
     const proxy={id:d.id+'.leaf',doorId:d.id,chunk:d.chunk,kind:'door',shape:'box',
       center:[px+Math.cos(yaw)*r,y+d.leafHeight*.5,pz-Math.sin(yaw)*r],
       size:[d.leafWidth,d.leafHeight,d.thickness],rotationEuler:[0,yaw,0]};
-    if(doorProxyCache.size>6000)doorProxyCache.clear();
-    doorProxyCache.set(key,proxy);
+    doorProxyCache.set(id,proxy);
     return proxy;
   }
   function dispose(){
@@ -327,11 +413,13 @@ export async function loadMap(scene,{
     live.clear();
     root.removeFromParent();
     root.clear();
+    powerLighting.dispose();
     for(const {root:original,meshes} of ownedPrototypeResources) {
       for(const mesh of meshes) mesh.geometry.dispose();
       release(original);
     }
     ownedPrototypeResources.length=0;
+    for(const material of diffuse.values())material.dispose();
     for(const item of definitions.values()) item.material.dispose();
     for(const promise of textures.values()) promise.then(t=>t.dispose(),()=>{});
     textures.clear(); prototypes.clear();
@@ -357,7 +445,8 @@ export async function loadMap(scene,{
     getDoors:chunk=>filter(data.doors,chunk),
     getDoor:id=>dynamicIds.get(id)??null,
     getDoorObject:id=>live.get(dynamicIds.get(id)?.chunk)?.doors.get(id)??null,
-    getDoorProxy:doorProxy,
+    getDoorProxy:doorProxy, getLockerProxy:lockerProxy,
+    setLockerOccupied(occupied){lockerGoal=occupied?-.62:0;},
     getNavigation:()=>data.navigation,
     getAnchors:chunk=>filter(data.anchors,chunk),
     getAnchor:id=>data.anchors.find(a=>a.id===id)??null,
@@ -370,7 +459,7 @@ export async function loadMap(scene,{
     setSimpleMaterials(simple){
       if(simple===simpleMaterials)return;
       simpleMaterials=simple;
-      if(water)water.needsUpdate=true;
+
       for(const spec of definitions.values()){
         if(spec.loadedNormal){
           spec.material.normalMap=simple?null:spec.loadedNormal;
@@ -379,6 +468,75 @@ export async function loadMap(scene,{
           void prepareNormal(spec).catch(error=>console.warn('Không tải được normal map',error));
         }
       }
+    },
+    setEnvironmentQuality(level,filter){
+      if(cheap!==(level===0)){
+        cheap=level===0;
+        for(const chunk of live.values())selectStatic(chunk.root);
+        if(!cheap){
+          for(const material of diffuse.values())material.dispose();
+          diffuse.clear();originals.clear();
+        }
+      }
+      if(windLevel!==level){
+        windLevel=level;leaves.needsUpdate=true;pond.needsUpdate=true;
+      }
+      if(filter===anisotropy)return;
+      anisotropy=filter;
+      for(const promise of textures.values())promise.then(texture=>{
+        if(!disposed&&texture.anisotropy!==anisotropy){
+          texture.anisotropy=anisotropy;texture.needsUpdate=true;
+        }
+      },()=>{});
+    },
+    setSurfaceDetail(level){
+      if(surfaceProfile.level===level)return;
+      surfaceProfile.level=level;
+      for(const material of detailedMaterials)material.needsUpdate=true;
+      applySkyLighting();
+    },
+    setSurfaceRain(amount){rain.value=amount;},
+    setSolarShadows(level,maxSize,mobile){
+      if(!weather||level===solarDetail)return;
+      solarDetail=level;
+      const {sun}=weather,{shadow}=sun;
+      const size=level?Math.min(maxSize,level===3?(mobile?2048:3072):level===2?(mobile?1536:2048):(mobile?512:1024)):shadowSize;
+      const extent=level?(level===3?42:level===2?33:26):shadowExtent;
+      if(shadow.mapSize.x!==size){
+        shadow.dispose();shadow.map=null;shadow.mapPass=null;
+        shadow.mapSize.setScalar(size);
+      }
+      shadow.camera.left=shadow.camera.bottom=-extent;
+      shadow.camera.right=shadow.camera.top=extent;
+      shadow.camera.updateProjectionMatrix();
+      shadow.normalBias=level?.024:.039;
+      shadow.bias=level?-.00009:-.00017;
+      shadow.radius=level===3?3.6:level===2?2.65:1.65;
+      shadow.autoUpdate=!level;
+      shadow.intensity=level?.96:.85;
+      if(!level)sun.target.position.set(0,0,-17);
+      positionSun();
+      shadow.needsUpdate=true;
+    },
+    followSolarShadows(p,look,time){
+      if(!weather||!solarDetail)return;
+      const {sun}=weather;
+      // Move in discrete steps so small camera motions leave the shadow texels in place.
+      const step=2,lead=solarDetail===3?13:9;
+      focus.set(Math.round((p.x+look.x*lead)/step)*step,
+        Math.round((p.y-1.5)/step)*step,Math.round((p.z+look.z*lead)/step)*step);
+      if(sun.target.position.equals(focus)){
+        // Refresh moving silhouettes less frequently when the camera stays in one cell.
+        if(time-lastSolar>=(solarDetail===3?.20:solarDetail===2?.32:.5)){
+          sun.shadow.needsUpdate=true;lastSolar=time;
+          return true;
+        }
+        return;
+      }
+      lastSolar=time;
+      sun.target.position.copy(focus);
+      positionSun();
+      return true;
     },
     setFoliageVisible(visible){
       foliageVisible=Boolean(visible);
@@ -394,6 +552,11 @@ export async function loadMap(scene,{
         const limit=range+(chunk.fineLeaves.visible?5:0);
         const fine=foliageVisible&&dx*dx+dz*dz<=limit*limit;
         chunk.fineLeaves.visible=fine;chunk.coarseLeaves.visible=!fine;
+        // Only nearby crowns need to cast alpha-tested silhouettes.
+        const casterDistance=solarDetail===3?42:29;
+        const casts=solarDetail>=2&&dx*dx+dz*dz<=casterDistance*casterDistance;
+        chunk.fineLeaves.castShadow=casts;
+        chunk.coarseLeaves.castShadow=casts;
       }
     },
     setLighting(preset){
@@ -410,24 +573,45 @@ export async function loadMap(scene,{
       if(Math.abs(next-shelter)<.004)return;
       shelter=next;applySkyLighting();
     },
-    hasPower:()=>power,
+    hasPower:()=>grid.online,
+    hasPowerAt:(x,z)=>grid.hasPower(powerLighting.zoneAt(x,z)),
+    getPowerLighting:(x,y,z)=>powerLighting.sample(x,y,z),
+    decoratePowerMaterials:powerLighting.decorate,
+    power:grid,
     setPower(enabled){
-      assertAlive();power=Boolean(enabled);applyLighting();return power;
+      assertAlive();
+      if(enabled)grid.restore();else grid.blackout();
+      return grid.online;
     },
     setDoorAngle,
-    isDoorLocked:id=>locks.has(id),
+    isDoorLocked,
+    get routeRevision(){return routeRevision;},
     setDoorLocked(id,locked){
+      if(locks.has(id)!==Boolean(locked))routeRevision++;
       if(!dynamicIds.has(id))return false;
-      if(locked){setDoorAngle(id,dynamicIds.get(id).closedYaw);locks.add(id);}else locks.delete(id);
+      if(locked){moveDoor(id,dynamicIds.get(id).closedYaw);locks.add(id);}else locks.delete(id);
       return true;
     },
-    update(elapsedSeconds){if(!disposed&&Number.isFinite(elapsedSeconds)) wave.value=elapsedSeconds;},
+    setDetentionDoorLocked(id,locked){
+      if(detentionLocks.has(id)!==Boolean(locked))routeRevision++;
+      const door=dynamicIds.get(id);
+      if(!door)return;
+      if(locked){moveDoor(id,door.closedYaw);detentionLocks.add(id);}
+      else detentionLocks.delete(id);
+    },
+    update(elapsedSeconds){
+      if(disposed||!Number.isFinite(elapsedSeconds))return;
+      wave.value=elapsedSeconds;
+      const dt=lockerTime===null?0:Math.max(0,Math.min(.1,elapsedSeconds-lockerTime));
+      lockerTime=elapsedSeconds;
+      if(lockerAngle!==lockerGoal&&dt>0)updateLocker(lockerAngle+T.MathUtils.clamp(lockerGoal-lockerAngle,-dt*3.8,dt*3.8));
+    },
   };
   try{
     const startup=initialChunks==='exteriors'?data.chunks.filter(c=>!c.interior&&!c.id.endsWith('.interior')&&c.id!=='A.11A2').map(c=>c.id):initialChunks??data.chunks.map(c=>c.id);
+    applyLighting();
     await Promise.all(startup.map(loadChunk));
     scene.add(root);
-    applyLighting();
     return api;
   }catch(error){
     dispose();

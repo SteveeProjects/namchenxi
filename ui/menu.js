@@ -1,20 +1,19 @@
-import {configureAudio,stopLobby,lobbyMusic} from '../src/audio.js';
+import {configureAudio,lobbyMusic} from '../src/audio.js';
 import {wordmark,createArrival} from './arrival.js';
 import {credits,help,notice} from './legacy.js';
-import {bodyDialog,button,deviceCards,graphicsPresetButtons,icon,sectionList,settingsView,useStyle} from './components.js';
+import {bodyDialog,button,deviceCards,difficultyCards,graphicsPresetButtons,icon,sectionList,settingsView,useStyle} from './components.js';
 import {loadSettings,loadStory,presetSettings,read,saveKey,settingsKey,validateSettings,write} from './settings.js';
 
 const root=document.querySelector('#ncx-menu');
-let config=loadSettings();
+let config=loadSettings(),launching=false;
 useStyle(config);
 void lobbyMusic();
 const save=loadStory();
 const qualityNames={auto:'Tự động',low:'Tiết kiệm',medium:'Trung bình',high:'Cao',ultra:'Ultra',custom:'Tùy chỉnh'};
-const chunkHint=radius=>radius<=1?'Nhẹ nhất · tầm tải ngắn, hợp máy yếu.':radius===2?'Khuyến nghị cho điện thoại · tải nhanh, ít lag.':radius===3?'Cân bằng cho PC · tầm nhìn tốt.':'Đẹp nhưng nặng · chỉ dùng khi máy khỏe.';
 const graphicsSummary=()=>{
   const resolved=config.quality==='auto'?'medium':config.quality;
-  const shadows=resolved!=='low'&&resolved!=='medium'&&config.shadows;
-  return `${qualityNames[config.quality]??config.quality} · ${config.resolution}% · ${config.chunkRadius} vùng · ${shadows?'có bóng':'không bóng'}`;
+  const shadows=config.shadowQuality==='auto'?resolved!=='low'&&config.shadows:config.shadowQuality!=='off';
+  return `${config.graphicsCustom?'Tự phối':qualityNames[config.quality]??config.quality} · ${config.resolution}% · ${shadows?'có bóng':'không bóng'}`;
 };
 function persist(next){
   config=validateSettings(next);
@@ -26,14 +25,8 @@ function renderQuick(){
   if(!save&&root.querySelector('[data-action="continue"]'))root.querySelector('[data-action="continue"]').disabled=true;
   const slot=root.querySelector('[data-preset-slot]');
   if(slot)slot.innerHTML=graphicsPresetButtons(config);
-  const slider=root.querySelector('.ncx-quick-graphics input[name="chunkRadius"]');
-  if(slider)slider.value=String(config.chunkRadius);
-  const output=root.querySelector('[data-chunk-output]');
-  if(output)output.value=config.chunkRadius+' vùng';
   const summary=root.querySelector('[data-graphics-summary]');
   if(summary)summary.textContent=graphicsSummary();
-  const hint=root.querySelector('[data-chunk-hint]');
-  if(hint)hint.textContent=chunkHint(config.chunkRadius);
 }
 root.innerHTML=`<div class="ncx-menu-backdrop"></div><div class="ncx-menu-content">
   <header><strong>NCX</strong><span>THPT Nguyễn Trãi</span></header>
@@ -47,42 +40,39 @@ root.innerHTML=`<div class="ncx-menu-backdrop"></div><div class="ncx-menu-conten
   <section class="ncx-quick-graphics" aria-label="Thiết lập đồ họa trước khi chơi">
     <header><span>${icon('graphics')} Đồ họa trước khi chơi</span><small data-graphics-summary>${graphicsSummary()}</small></header>
     <div data-preset-slot>${graphicsPresetButtons(config)}</div>
-    <label class="ncx-chunk-field"><span>Vùng chunk tải <output data-chunk-output>${config.chunkRadius} vùng</output></span>
-      <input type="range" name="chunkRadius" min="1" max="8" step="1" value="${config.chunkRadius}" aria-label="Số vùng chunk tải trước khi vào game"></label>
-    <p data-chunk-hint>${chunkHint(config.chunkRadius)}</p>
   </section></section>
   <nav class="ncx-menu-secondary" aria-label="Tùy chọn trò chơi">
     ${button('Cài đặt','settings','settings')}${button('Hướng dẫn','help','help')}
-    ${button('Thông tin','about','info')}${button('Credits','credits','evidence')}
+    ${button('Cốt truyện','about','info')}${button('Credits','credits','evidence')}
     ${button('Bật nhạc sảnh','music','audio')}<output data-music-status role="status"></output>
   </nav>
-  <footer><b>V58.7 · Album sân trường</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
+  <footer><b>V59.10</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
 renderQuick();
 const modal=bodyDialog(root);
 const back=()=>modal.close();
 const notices=new Map([['Credits','credits'],['Thông tin game','about'],['Chọn thiết bị','device'],['Chọn chế độ','mode']]);
-function launch(mode){openSetup(mode);}
-function openSetup(mode){
-  let draft={...config};
+function launch(mode){
+  if(mode!=='new'){openSetup(mode);return;}
+  show('Chọn độ khó',difficultyCards(config.difficulty)+`<div class="ncx-buttons">${button('Quay lại','back','back')}</div>`);
+  modal.content.onclick=e=>{
+    const value=e.target.closest('[data-difficulty]')?.dataset.difficulty;
+    if(value){openSetup(mode,value);return;}
+    if(e.target.closest('[data-action="back"]'))back();
+  };
+}
+function openSetup(mode,difficulty=config.difficulty){
+  let draft={...config,difficulty};
   const paint=()=>{
     modal.content.innerHTML=`<div class="ncx-preload">
-      <p class="ncx-preload-lead">Thiết lập nhanh trước khi vào trường. Cấu hình nhẹ giúp tải chunk ít hơn và giữ FPS ổn định trên điện thoại.</p>
+      <p class="ncx-preload-lead">Chọn thiết bị và mức đồ họa để vào trường.</p>
       <section><h3>Thiết bị</h3><div class="ncx-preload-grid">
         <label class="ncx-field"><span>Điều khiển</span><select name="device">
           <option value="auto" ${draft.device==='auto'?'selected':''}>Tự nhận diện</option>
           <option value="mobile" ${draft.device==='mobile'?'selected':''}>Điện thoại</option>
           <option value="pc" ${draft.device==='pc'?'selected':''}>Máy tính</option></select></label>
-        <label class="ncx-field"><span>Chất lượng</span><select name="quality">
-          ${Object.entries(qualityNames).map(([id,label])=>`<option value="${id}" ${draft.quality===id?'selected':''}>${label}</option>`).join('')}</select></label>
       </div></section>
-      <section><h3>Đồ họa nhanh</h3>${graphicsPresetButtons(draft)}</section>
-      <section><h3>Tải map và hiệu năng</h3><div class="ncx-preload-grid">
-        <label class="ncx-field ncx-preload-wide"><span>Vùng chunk tải <output data-chunk-output>${draft.chunkRadius} vùng</output></span>
-          <input type="range" name="chunkRadius" min="1" max="8" step="1" value="${draft.chunkRadius}"></label>
-        <label class="ncx-field"><span>Độ phân giải render</span><span class="ncx-slider"><input type="range" name="resolution" min="60" max="110" value="${draft.resolution}"><output>${draft.resolution}%</output></span></label>
-        <label class="ncx-field"><span>Đổ bóng</span><input type="checkbox" name="shadows" ${draft.shadows?'checked':''}></label>
-        <label class="ncx-field"><span>Cây cỏ và lá</span><input type="checkbox" name="foliage" ${draft.foliage?'checked':''}></label>
-      </div><p class="ncx-chunk-hint" data-chunk-hint>${chunkHint(draft.chunkRadius)}</p></section>
+      <section><h3>Đồ họa</h3>${graphicsPresetButtons(draft)}</section>
+      ${mode==='new'?'<label class="ncx-field"><span>Hiện hướng dẫn khi chơi</span><input type="checkbox" name="tutorials" '+(draft.tutorials?'checked':'')+'></label>':''}
       <p role="status" data-preload-status></p>
       <footer class="ncx-buttons">${button('Quay lại','cancel','back')}${button('Vào game','enter','play','primary')}</footer>
     </div>`;
@@ -100,23 +90,49 @@ function openSetup(mode){
     const {name,type,value,checked}=e.target;
     if(!Object.hasOwn(config,name))return;
     draft[name]=type==='checkbox'?checked:type==='range'?Number(value):value;
-    if(type==='range'){const meter=e.target.nextElementSibling;if(meter?.tagName==='OUTPUT')meter.value=value+(name==='chunkRadius'?' vùng':name==='resolution'?'%':'');}
-    persist(draft);
-    const hint=modal.content.querySelector('[data-chunk-hint]');
-    if(hint)hint.textContent=chunkHint(draft.chunkRadius);
+
   };
 }
-function enterGame(mode,draft){
+async function enterGame(mode,draft){
+  if(launching)return;
   if(mode==='new'&&loadStory()&&!write(saveKey+'.backup.phase01',read(saveKey))){
     modal.content.querySelector('[data-preload-status]').textContent='Không thể sao lưu tiến độ hiện tại. Hãy thử lại.';
     return;
   }
+  launching=true;
   persist(draft);
   modal.close();
+  root.inert=true;
   const loading=document.createElement('section');
-  loading.setAttribute('role','status');root.append(loading);createArrival(loading,{exploration:mode==='exploration'});
-  stopLobby();
-  location.assign(mode==='exploration'?'../preview/?mode=exploration':'../preview/?game=1&phase=1&play='+mode);
+  loading.setAttribute('role','status');
+  document.body.append(loading);
+  const arrival=createArrival(loading,{exploration:mode==='exploration'});
+  const url=new URL(mode==='exploration'?'../preview/?mode=exploration':'../preview/?game=1&phase=1&play='+mode,location.href);
+  try{
+    const response=await fetch(url);
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const preview=new DOMParser().parseFromString(await response.text(),'text/html');
+    if(!preview.querySelector('#viewport'))throw Error('Thiếu màn hình tải khuôn viên');
+    for(const link of preview.head.querySelectorAll('link[rel="stylesheet"]')){
+      const stylesheet=document.createElement('link');
+      stylesheet.rel='stylesheet';
+      stylesheet.href=new URL(link.getAttribute('href'),url).href;
+      document.head.append(stylesheet);
+    }
+    preview.body.querySelectorAll('script').forEach(script=>script.remove());
+    history.pushState(null,'',url);
+    addEventListener('popstate',()=>location.reload(),{once:true});
+    document.body.className=preview.body.className;
+    document.body.replaceChildren(...preview.body.childNodes);
+    document.title=preview.title;
+    await import('../src/map-preview.js');
+  }catch(error){
+    if(loading.isConnected)arrival.fail('Không tải được khuôn viên. '+error.message);
+    else{
+      const status=document.querySelector('#status');
+      if(status){status.hidden=false;createArrival(status).fail('Không tải được game. '+error.message);}
+    }
+  }
 }
 function show(title,html,close=back){
   modal.content.oninput=null;modal.content.onclick=null;
@@ -140,11 +156,6 @@ function privacy(first){
     if(first&&!read('ncx.phase01.device.seen'))device();else back();
   };
 }
-root.addEventListener('input',e=>{
-  if(e.target.name==='chunkRadius'&&e.target.closest('.ncx-quick-graphics')){
-    persist({...config,chunkRadius:Number(e.target.value)});renderQuick();
-  }
-});
 root.addEventListener('click',e=>{
   if(e.target.closest('dialog'))return;
   const preset=e.target.closest('.ncx-quick-graphics [data-preset]');
@@ -185,20 +196,22 @@ root.addEventListener('click',e=>{
     case 'settings':settingsView(modal,config,s=>{config=s;useStyle(s);configureAudio(s);renderQuick();},back);break;
     case 'help':show('Hướng dẫn',sectionList(help));break;
     case 'credits':
-      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V58.7</span></div>');break;
+      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V59.10</span></div>');break;
     case 'about':
-      show('Thông tin game','<img class="ncx-game-cover" src="../ui/art/ncx-cover.webp" alt="Trốn Thoát Khỏi Nam Chen-Xi" width="1280" height="720">'+sectionList([
-        ['Trốn Thoát Khỏi Nam Chen-Xi','Game phiêu lưu, hài hước và giải đố. An tìm manh mối và tìm đường rời trường THPT Nguyễn Trãi.'],
-        ['V58','Lồng tiếng Nam và cô Thảo, nhạc sảnh, độ khó AI và giới hạn FPS 45 tùy chọn.'],
-        ['V57 · Exploration','Thêm chế độ tham quan tự do và điều chỉnh giao diện trên PC, điện thoại.'],
-        ['V57 · R6','Bổ sung va chạm cầu thang, cân bằng rượt đuổi và nhận diện khi đèn pin chiếu trúng.'],
-        ['V57 · R5','Chỉnh thể lực, dấu Nam trên minimap, tay vịn cầu thang và HUD dọc.'],
-        ['V57 · R4','Gói chơi gọn hơn, giảm tính lại bóng khi tạm dừng và lưu công tắc máy chiếu.'],
-        ['V57 · R3','Tối ưu định tuyến NPC, kiểm tra va chạm và khoảng cách vẽ theo chất lượng.'],
-        ['V57 · R2','Theo dõi nhiệm vụ phụ trên bản đồ và ưu tiên tải khu vực phía trước khi quay người.'],
-        ['V57','Thêm tuyến máy chiếu ở nhà đa năng, dự đoán hướng chạy khi truy đuổi và tùy chọn tải chunk rộng hơn.'],
-        ['V56 · R2','Giao diện điện ảnh cho menu, HUD, bản đồ, nhật ký và các câu đố của trường.'],
-      ])+button('Lưu ý khi chia sẻ','notice','info'));
+      show('Cốt truyện và nhân vật',`<article class="ncx-story-intro">
+        <img class="ncx-game-cover" src="../ui/art/ncx-cover.webp" alt="Khuôn viên trường trong Nam Chen-Xi" width="1280" height="720">
+        <p>An trở lại trường THPT Nguyễn Trãi để tìm chiếc điện thoại bỏ quên. Những manh mối quanh buổi triển lãm kéo An vào một cuộc điều tra qua các lớp học, kho và khu kỹ thuật. Hãy quan sát, thu thập chứng cứ và tìm đường về cổng trước khi bị Nam bắt.</p>
+        <dl class="ncx-cast">${[
+          ['An','Nhân vật bạn điều khiển. An tìm vật dụng, giải đố và ghép lại hồ sơ.'],
+          ['Nam','Tuần tra và truy đuổi khi phát hiện An. Nam có thể điều tra tiếng động và đón đầu ở hành lang.'],
+          ['Đăng','Bạn đồng hành có xe điện. Đăng có thể cảnh báo và đánh lạc hướng Nam.'],
+          ['Thịnh','Đi xe đạp quanh sân thể thao và có thể trò chuyện với An.'],
+          ['Cô Thảo','Có thể yêu cầu An làm bài kiểm tra Ngữ văn.'],
+          ['Cô Hương','Có thể yêu cầu An làm bài kiểm tra tiếng Anh.'],
+          ['Thầy Quang','Ra hiệu lệnh ở sân và khu thể thao. An cần canh đúng nhịp để hoàn thành bài.'],
+          ['Bác bảo vệ','Trực ở cổng, hướng dẫn An và hỗ trợ khi đủ điều kiện.'],
+        ].map(([name,role])=>`<div><dt>${name}</dt><dd>${role}</dd></div>`).join('')}</dl>
+        </article>`+button('Lưu ý khi chia sẻ','notice','info'));
       modal.content.onclick=e=>{if(e.target.closest('[data-action="notice"]'))privacy(false);};break;
   }
 });

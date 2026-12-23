@@ -10,7 +10,14 @@ export function createExploration({map,walker,setTime,setAuto,getTime,getAuto,se
   try{saved=JSON.parse(read(key));}catch{}
   let speed=speeds.includes(saved?.speed)?saved.speed:1;
   const hour=Number.isFinite(saved?.hour)?Math.max(0,Math.min(1439/60,saved.hour)):12;
-  const persist=()=>write(key,JSON.stringify({hour:getTime(),cycling:getAuto(),speed}));
+  let power=['normal','partial','blackout'].includes(saved?.power)?saved.power:'normal';
+  const persist=()=>write(key,JSON.stringify({hour:getTime(),cycling:getAuto(),speed,power}));
+  const applyPower=()=>{
+    map.power.reset();
+    if(power==='partial')map.power.setZone('building.A',false);
+    if(power==='blackout')map.power.blackout();
+  };
+  applyPower();
   setTime(hour);setClock(hour);setAuto(saved?.cycling===true);
   for(const door of map.getDoors()){
     map.setDoorLocked(door.id,Boolean(door.gate));
@@ -31,6 +38,8 @@ export function createExploration({map,walker,setTime,setAuto,getTime,getAuto,se
       setTime(next);setClock(next);persist();
     },
     setCycle(value){setClock(getTime());setAuto(value);persist();},
+    get power(){return power;},
+    setPower(value){if(['normal','partial','blackout'].includes(value)){power=value;applyPower();persist();}},
     setSpeed(value){if(speeds.includes(value)){speed=value;persist();}},
   };
 }

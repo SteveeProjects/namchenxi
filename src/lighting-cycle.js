@@ -1,5 +1,5 @@
 import {Color,Vector3,MathUtils} from '../preview/vendor/three.module.js';
-export const beamRange=24,beamHalfAngle=Math.PI/8;
+export const beamRange=17,beamHalfAngle=Math.PI/8;
 
 const frames=[
   {hour:8,sky:0x7296ad,horizon:0xc7d8e0,cloud:0xdde0ce,fog:0xc5d4da,ambient:0xe5eff6,ground:0xaea18c,key:0xffedd8,fill:1.69,strength:2.62,night:0,direction:[-.54,.69,.47]},

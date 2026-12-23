@@ -44,9 +44,9 @@ function random(seed) {
   return ()=>{n=(Math.imul(n,1664525)+1013904223)|0;return (n>>>0)/4294967296;};
 }
 
-function gltfPrototype(gltf) {
+function gltfPrototype(gltf,hingeName) {
   gltf.scene.updateMatrixWorld(true);
-  const meshes=[];
+  const meshes=[],hinge=hingeName&&gltf.scene.getObjectByName(hingeName);
   const bounds=new T.Box3();
   function visit(o, excluded) {
     const hidden=excluded || /^(col_|ucx_|collider|collision|interact_anchor)/i.test(o.name);
@@ -65,6 +65,7 @@ function gltfPrototype(gltf) {
   // The prepared geometry keeps original UVs/materials but leaves source collision nodes out.
   const materials=new Map();
   for(const mesh of meshes){
+    if(hinge&&mesh.parent===hinge)continue;
     const g=mesh.geometry;
     const list=Array.isArray(mesh.material)?mesh.material:[mesh.material];
     const groups=list.length>1?g.groups:[{start:0,count:g.index?.count??g.attributes.position.count,materialIndex:0}];
@@ -86,21 +87,26 @@ function gltfPrototype(gltf) {
       materials.get(mat).push(output);
     }
   }
-  return [...materials].map(([mat,geos])=>{
+  const meshesByMaterial=[...materials].map(([mat,geos])=>{
     const geometry=mergeGeometries(geos);
     geos.forEach(g=>g.dispose());
     if(!geometry) throw new Error('Inconsistent vertex attributes in GLB material group');
     return {geometry,material:mat};
   });
+  const moving=hinge?.clone();
+  if(moving)moving.position.setFromMatrixPosition(hinge.matrixWorld).applyMatrix4(normal);
+  return {meshes:meshesByMaterial,hinge:moving};
 }
 
 export { gltfPrototype };
+
+const smallShadowProps=new Set(['keyboard','textbook','stack_of_books','ceiling_fan','drain_grate']);
 
 export function buildChunk(id,commands,materials,assets) {
   const root=new T.Group();
   root.name=id;
   root.userData.chunk=id;
-  const batches=new Map(), transparent=new Map(), props=new Map(), flags=[], doors=new Map(), lights=[];
+  const batches=new Map(), transparent=new Map(), props=new Map(), flags=[], doors=new Map(), hinges=new Map(), lights=[];
   const owned=new Set(),coarseFoliage=[];
   const mat=id=>materials.get(id).material;
   const tile=id=>materials.get(id).tile;
@@ -451,22 +457,28 @@ export function buildChunk(id,commands,materials,assets) {
     }
   };
   for(const {type,args} of commands) op[type](...args);
+  // These batches bake all local transforms into vertices or instance matrices.
+  // World updates from a moving parent are still supported. Never freeze hinges.
+  function attachStatic(mesh){
+    mesh.matrixAutoUpdate=false;
+    root.add(mesh);
+  }
   for(const [key,geos] of batches){
     const output=mergeGeometries(geos);
     geos.forEach(g=>g.dispose());
     owned.add(output);
     const mesh=new T.Mesh(output,mat(key));
     mesh.name=key;
-    mesh.castShadow=!noShadow.has(key);
+    mesh.castShadow=!noShadow.has(key)&&!mesh.material.transparent;
     mesh.receiveShadow=true;
     mesh.geometry.computeBoundingSphere();
-    root.add(mesh);
+    attachStatic(mesh);
   }
   if(coarseFoliage.length){
     const geometry=mergeGeometries(coarseFoliage);
     coarseFoliage.forEach(g=>g.dispose());owned.add(geometry);
     const mesh=new T.Mesh(geometry,mat('leaf'));
-    mesh.name='leaf.coarse';mesh.visible=false;root.add(mesh);
+    mesh.name='leaf.coarse';mesh.visible=false;attachStatic(mesh);
   }
   for(const [key,{id,geos}] of transparent){
     const g=mergeGeometries(geos);
@@ -475,13 +487,21 @@ export function buildChunk(id,commands,materials,assets) {
     const mesh=new T.Mesh(g,mat(id));
     mesh.name=key;
     mesh.receiveShadow=id==='glass';
-    root.add(mesh);
+    attachStatic(mesh);
   }
   for(const [asset,instances] of props){
-    for(const [i,prototype] of assets.get(asset).entries()){
+    const {meshes,hinge}=assets.get(asset);
+    if(hinge)for(const {id,p,yaw,scale} of instances){
+      const group=new T.Group(),leaf=hinge.clone();
+      group.position.set(...p);group.rotation.y=yaw;group.scale.set(...scale);
+      leaf.name=id+'.hinge';group.add(leaf);root.add(group);hinges.set(id,leaf);
+    }
+    for(const [i,prototype] of meshes.entries()){
       const batch=new T.InstancedMesh(prototype.geometry,prototype.material,instances.length);
       batch.name=asset+'.'+i;
-      batch.castShadow=!prototype.material.transparent;
+      // Small desktop accessories receive the room's shadow. Their silhouettes add
+      // little at the sun map's distance and would redraw every instance.
+      batch.castShadow=!prototype.material.transparent&&!smallShadowProps.has(asset);
       batch.receiveShadow=true;
       instances.forEach(({p,yaw,scale},j)=>{
         const transform=new T.Matrix4().compose(vec(p),new T.Quaternion().setFromAxisAngle(YAW_AXIS,yaw),vec(scale));
@@ -489,10 +509,10 @@ export function buildChunk(id,commands,materials,assets) {
       });
       batch.userData.instanceIds=instances.map(a=>a.id);
       batch.computeBoundingSphere();
-      root.add(batch);
+      attachStatic(batch);
     }
   }
-  return {root,doors,flags,lights,dispose(){
+  return {root,doors,hinges,flags,lights,dispose(){
     root.removeFromParent();
     root.traverse(o=>{ if(o.isInstancedMesh) o.dispose(); });
     for(const g of owned) g.dispose();

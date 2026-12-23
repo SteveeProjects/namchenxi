@@ -19,8 +19,14 @@ export function nightProgress(state){
   const progress=state.nightInvestigation;
   return progress&&Number.isInteger(progress.stage)&&progress.stage>=0&&progress.stage<=5?progress.stage:0;
 }
-export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discovered}){
+export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discovered,hasDevicePower,oldChallenge}){
   const info=(title,text)=>panel(title,text,[],'',{kind:'document'});
+  function accepted(id,correct,render,message){
+    const result=oldChallenge(id,correct);
+    if(result.status==='correct')return true;
+    render(result.status==='locked'?'Đang khóa · '+result.seconds+' giây.':message+(result.seconds?' · '+result.seconds+' giây.':''));
+    return false;
+  }
   function investigation(step){
     const progress=state.nightInvestigation??={stage:0,signal:[],sight:0,filter:0,relays:0};
     if(step!==nightProgress(state))return false;
@@ -34,7 +40,9 @@ export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discover
     function signals(message=''){
       panel('Bảng phát tín hiệu',visitor,signalNames.map((label,index)=>[label,()=>{
         if(progress.stage!==step)return;
-        if(index!==expected[progress.signal.length]){progress.signal=[];save();signals('Sai nhịp. Bảng đã xóa dãy vừa nhập.');return;}
+        const correct=index===expected[progress.signal.length];
+        if(!correct){progress.signal=[];save();}
+        if(!accepted('night-signal',correct,signals,'Sai nhịp. Bảng đã xóa dãy vừa nhập.'))return;
         progress.signal.push(index);
         if(progress.signal.length===expected.length){progress.signal=[];advance('Đã nhận tín hiệu',signal,'Tới đường dạo ven hồ.');}
         else{save();signals();}
@@ -48,8 +56,8 @@ export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discover
         ['Hướng ngắm · '+sites[progress.sight],adjust('sight',sites)],
         ['Bộ lọc · '+filters[progress.filter],adjust('filter',filters)],
         ['Đọc dấu phản quang',()=>{
-          if(progress.sight===2&&progress.filter===1){advance('Đã đọc dấu phản quang',lake,'Tới xưởng bảo trì.');return;}
-          optics('Chưa thấy dấu. Hãy kiểm tra cả hướng ngắm và bộ lọc.');
+          if(accepted('night-optics',progress.sight===2&&progress.filter===1,optics,'Chưa thấy dấu. Hãy kiểm tra cả hướng ngắm và bộ lọc.'))
+            advance('Đã đọc dấu phản quang',lake,'Tới xưởng bảo trì.');
         }],
       ],message,{kind:'observation',instrument:{filter:progress.filter,direction:progress.sight,label:sites[progress.sight]}});
     }
@@ -75,7 +83,7 @@ export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discover
     return true;
   }
   function audio(message=''){
-    if(!state.power)return info('Băng hiệu chuẩn','Đầu đọc ghi âm cần điện.');
+    if(!hasDevicePower('building.lab'))return info('Băng hiệu chuẩn','Đầu đọc ghi âm cần điện.');
     if(state.solved.calibration)return info('Băng hiệu chuẩn','Đã lấy bộ dụng cụ.');
     const input=state.read.calibration??=[];
     const tone=long=>sound(long?240:540,long?.29:.10);
@@ -83,11 +91,11 @@ export function createLegacyPuzzles({panel,state,save,grant,noise,sound,discover
       tone(0);setTimeout(()=>tone(0),220);setTimeout(()=>tone(1),440);
     }
     function press(value){
-      if(!state.power||state.solved.calibration)return audio();
+      if(!hasDevicePower('building.lab')||state.solved.calibration)return audio();
       tone(value);
-      if(value!==beat[input.length]){
-        input.length=0;noise();save();audio('Sai nhịp. Đã xóa dãy.');return;
-      }
+      const correct=value===beat[input.length];
+      if(!correct){input.length=0;save();}
+      if(!accepted('calibration',correct,audio,'Sai nhịp. Đã xóa dãy.'))return;
       input.push(value);
       if(input.length===beat.length){
         delete state.read.calibration;state.solved.calibration=true;grant('toolkit');save();

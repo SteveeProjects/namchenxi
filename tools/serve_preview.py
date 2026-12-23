@@ -21,19 +21,20 @@ class Handler(SimpleHTTPRequestHandler):
         return super().translate_path(path)
 
     def send_head(self):
+        self._audio_range = None
         if self.path in ('','/'):
             self.send_response(302)
             self.send_header('Location','/game/')
             self.end_headers()
             return None
-        self._audio_range = None
         path = Path(self.translate_path(self.path))
-        match = re.fullmatch(r'bytes=(\d+)-(\d*)', self.headers.get('Range', ''))
-        if not (match and path.suffix.lower() == '.mp3' and path.is_file()):
+        match = re.fullmatch(r'bytes=([0-9]{0,10})-([0-9]{0,10})', self.headers.get('Range', ''))
+        if not (match and any(match.groups()) and path.suffix.lower() == '.mp3' and path.is_file()):
             return super().send_head()
         size = path.stat().st_size
-        start = int(match[1])
-        end = min(int(match[2]) if match[2] else size - 1, size - 1)
+        suffix = not match[1]
+        start = max(0, size - int(match[2])) if suffix else int(match[1])
+        end = min(int(match[2]), size - 1) if match[2] and not suffix else size - 1
         if start > end:
             self.send_response(416)
             self.send_header('Content-Range', f'bytes */{size}')

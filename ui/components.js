@@ -8,11 +8,11 @@ export function iconButton(label,id,iconId){
   return `<button type="button" class="ncx-icon-button" data-action="${id}" aria-label="${label}" title="${label}">${icon(iconId)}</button>`;
 }
 export function graphicsPresetButtons(settings){
-  const active=Object.entries(graphicsPresets).find(([,preset])=>
+  const active=settings.graphicsCustom?'':Object.entries(graphicsPresets).find(([,preset])=>
     preset.quality===settings.quality&&preset.chunkRadius===settings.chunkRadius&&
     preset.shadows===settings.shadows&&preset.foliage===settings.foliage)?.[0]??'';
   return `<div class="ncx-preset-row" role="group" aria-label="Thiết lập đồ họa nhanh">${Object.entries(graphicsPresets).map(([id,preset])=>
-    `<button type="button" data-preset="${id}" aria-pressed="${id===active}"><strong>${preset.label}</strong><small>${preset.chunkRadius} vùng · ${preset.shadows?'bóng':'không bóng'}</small></button>`).join('')}</div>`;
+    `<button type="button" data-preset="${id}" aria-pressed="${id===active}"><strong>${preset.label}</strong><small>${preset.resolution}% · ${preset.shadows?'Có bóng':'Tắt bóng'}</small></button>`).join('')}</div>`;
 }
 export const sectionList=entries=>entries.map(([h,p])=>`<section class="ncx-text"><h3>${h}</h3><p>${p}</p></section>`).join('');
 export function bodyDialog(root){
@@ -38,6 +38,17 @@ export function bodyDialog(root){
     close(){dialog.close();}
   };
 }
+export function difficultyCards(selected){
+  const choices=[
+    ['easy','Dễ','AI phản ứng chậm hơn, nhiều tài nguyên hơn.'],
+    ['normal','Bình thường','Cân bằng giữa khám phá và truy đuổi.'],
+    ['hard','Khó','Nam đoán đường xa hơn và tìm kiếm lâu hơn.'],
+    ['expert','Chuyên gia','Tuần tra đổi tuyến nhanh, tài nguyên hạn chế.'],
+  ];
+  return '<div class="ncx-mode-cards">'+choices.map(([id,title,description])=>
+    `<button type="button" data-action="${id}" data-difficulty="${id}" class="ncx-mode-card" aria-pressed="${selected===id}"><strong>${title}</strong><span>${description}</span></button>`).join('')+'</div>';
+}
+
 export function deviceCards(choice){
   const cards=[
     ['mobile','Điện thoại','phone','Joystick di chuyển · Vuốt để nhìn'],
@@ -67,6 +78,15 @@ export function useStyle(settings,root=document.documentElement){
 }
 export function settingsView(modal,settings,apply,back){
   let draft={...settings},tab=0;
+  const fieldsById=new Map(groups.flatMap(([, , fields])=>fields.map(field=>[field[0],field])));
+  const tabsConfig=[
+    ['mission','Game',['difficulty','tutorials','hints','subtitles','textSize','reduced'],['inventorySlots','notices']],
+    ['graphics','Đồ họa',['resolution','textureDetail','shadowQuality','distanceDetail'],['quality','chunkRadius','foliage','brightness']],
+    ['audio','Âm thanh',['master','music','sfx','voice'],['gameplayMusic','chaseMusic','footsteps','environment','uiSound','spatialAudio','audioDucking','mute']],
+    ['controls','Điều khiển',['device','sensitivity','sprint','hudPreset','joystick','buttons'],['invert','sensitivityY','fov','actionSide','opacity','runSize','flashSize','interactSize','actionOrder','hudGap','minimapSize']],
+    ['performance','FPS',['frameLimit','adaptive','fpsDisplay'],[]],
+  ];
+  fieldsById.set('tutorials',['tutorials','Gợi ý làm quen']);
   const tabIcons={display:'graphics',performance:'stamina',hud:'controls',mission:'mission'};
   const hudProfiles={default:{},small:{joystick:82,buttons:88,hudGap:5},large:{joystick:118,buttons:116,hudGap:11},left:{actionSide:'left'}};
   const hudPreview=()=>`<div class="ncx-hud-editor" aria-label="Xem trước bố trí HUD">
@@ -76,16 +96,23 @@ export function settingsView(modal,settings,apply,back){
     }).join('')}</div></div><p class="ncx-graphics-note">Kéo giữa các nút trong khung để đổi chỗ. Cũng có thể chọn thứ tự bằng danh sách.</p>`;
   const units={resolution:'%',chunkRadius:' vùng',brightness:'%',master:'%',sfx:'%',sensitivity:'%',fov:'°',joystick:'%',opacity:'%',buttons:'%',textSize:'%'};
   function render(focusTab=false){
-    const tabs=groups.map(([id,label],i)=>`<button type="button" role="tab" id="ncx-tab-${i}" aria-selected="${tab===i}" aria-controls="ncx-settings-fields" data-tab="${i}">${icon(tabIcons[id]??id)}${label}</button>`).join('');
-    const group=groups[tab][0];
-    const fields=groups[tab][2].map(([id,label,domain])=>{
+    const tabs=tabsConfig.map(([id,label],i)=>`<button type="button" role="tab" id="ncx-tab-${i}" aria-selected="${tab===i}" aria-controls="ncx-settings-fields" data-tab="${i}">${icon(tabIcons[id]??id)}${label}</button>`).join('');
+    const [group,,basic,advanced]=tabsConfig[tab];
+    const renderFields=ids=>ids.map(key=>{
+      const [id,label,domain]=fieldsById.get(key);
       let input;
       if(Array.isArray(domain))input=`<span class="ncx-slider"><input type="range" name="${id}" min="${domain[0]}" max="${domain[1]}" value="${draft[id]}"><output data-unit="${units[id]??''}">${draft[id]}${units[id]??''}</output></span>`;
-      else if(domain)input=`<select name="${id}">${Object.entries(domain).map(([v,label])=>`<option value="${v}" ${draft[id]===v?'selected':''}>${label}</option>`).join('')}</select>`;
+      else if(domain)input=`<select name="${id}">${Object.entries(domain).filter(([value])=>id!=='frameLimit'||['30','45','60','90','120','max',draft.frameLimit].includes(value)).map(([v,label])=>`<option value="${v}" ${draft[id]===v?'selected':''}>${id==='frameLimit'&&v==='max'?'Không giới hạn':label}</option>`).join('')}</select>`;
       else input=`<input type="checkbox" name="${id}" ${draft[id]?'checked':''}>`;
       return `<label class="ncx-field"><span>${label}</span>${input}</label>`;
     }).join('');
-    modal.show('Cài đặt',`<div class="ncx-settings"><nav role="tablist" aria-label="Nhóm cài đặt">${tabs}</nav><div id="ncx-settings-fields" role="tabpanel" aria-labelledby="ncx-tab-${tab}">${group==='graphics'?'<figure class="ncx-settings-preview"><img src="../ui/art/courtyard-dusk.webp" alt="Sân trường lúc hoàng hôn"></figure>'+graphicsPresetButtons(draft):group==='hud'?hudPreview():group==='language'?'<p>Ngôn ngữ hiện tại · Tiếng Việt</p>':''}${fields}${group==='display'&&document.fullscreenEnabled?button('Toàn màn hình','fullscreen','graphics'):''}</div></div>
+    const quality=group==='graphics'?`<section class="ncx-quality-panel"><header><strong>Cấu hình đồ họa</strong>
+      <span data-quality-name>${draft.graphicsCustom?'Tự phối':'Cài sẵn'}</span></header>${graphicsPresetButtons(draft)}</section>`:'';
+    modal.show('Cài đặt',`<div class="ncx-settings"><nav role="tablist" aria-label="Nhóm cài đặt">${tabs}</nav><div id="ncx-settings-fields" role="tabpanel" aria-labelledby="ncx-tab-${tab}">
+      ${quality}${renderFields(basic)}
+      ${group==='mission'?button('Đặt lại hướng dẫn','reset-tutorials','reset'):''}
+      ${advanced.length?`<details class="ncx-settings-advanced"><summary>Nâng cao</summary>${group==='controls'?hudPreview():''}${renderFields(advanced)}${group==='graphics'&&document.fullscreenEnabled?button('Toàn màn hình','fullscreen','graphics'):''}</details>`:''}
+      </div></div>
       <p role="status" data-settings-status></p><footer class="ncx-buttons">${button('Mặc định','reset','reset')}${button('Hủy','cancel','back')}${button('Áp dụng','apply','check','primary')}</footer>`,back,'settings');
     const preview=modal.content.querySelector('.ncx-hud-editor');
     if(preview){
@@ -107,13 +134,21 @@ export function settingsView(modal,settings,apply,back){
       const {name,type,value,checked}=e.target;
       if(!Object.hasOwn(defaults,name))return;
       draft[name]=type==='checkbox'?checked:type==='range'?Number(value):value;
+      if(group==='graphics'){
+        draft.graphicsCustom=true;
+        modal.content.querySelector('[data-quality-name]').textContent='Tự phối';
+        modal.content.querySelectorAll('[data-preset]').forEach(button=>button.setAttribute('aria-pressed','false'));
+      }
+      if(name==='music'){draft.gameplayMusic=Math.round(draft.music*.80);draft.chaseMusic=Math.min(100,Math.round(draft.music*1.1));}
+      if(name==='sfx'){draft.environment=Math.round(draft.sfx*.65);draft.footsteps=Math.round(draft.sfx*.82);}
+
       if(type==='range'){const meter=e.target.nextElementSibling;meter.value=value+meter.dataset.unit;}
       if(name==='hudPreset'&&value!=='custom'){
         const keys=['actionSide','actionOrder','joystick','buttons','runSize','flashSize','interactSize','hudGap','minimapSize','opacity'];
         for(const key of keys)draft[key]=hudProfiles[value]?.[key]??defaults[key];
         render();return;
       }
-      if(group==='hud'&&name!=='hudPreset'){
+      if(group==='controls'&&['actionSide','actionOrder','joystick','buttons','runSize','flashSize','interactSize','hudGap','minimapSize','opacity'].includes(name)){
         draft.hudPreset='custom';modal.content.querySelector('[name="hudPreset"]').value='custom';
         if(name==='actionOrder'){render();return;}
         useStyle(draft,preview);
@@ -131,6 +166,7 @@ export function settingsView(modal,settings,apply,back){
           break;
         }
         case 'cancel':back();break;
+        case 'reset-tutorials':write('ncx.tutorial.seen','[]');modal.content.querySelector('[data-settings-status]').textContent='Đã đặt lại hướng dẫn.';break;
         case 'reset':draft={...defaults};render();break;
         case 'apply':{
           const value=validateSettings(draft);

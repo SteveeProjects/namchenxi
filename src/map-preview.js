@@ -1,3 +1,8 @@
+import {campusEffects} from './campus-effects.js';
+import {FramePacer,profiles} from './render-policy.js';
+import {effect,gameplayReady,tickAudio} from './audio.js';
+import {flashlightProfile,outageView} from './power-lighting.js';
+import {PowerMode} from './power-manager.js';
 import {loadSettings} from '../ui/settings.js';
 import {addAlbums} from './easter-eggs.js';
 import {createArrival} from '../ui/arrival.js';
@@ -79,12 +84,15 @@ shots.entryNight={p:[-3,1.64,112],t:[-.9,1.2,94],fov:65,mode:'night'};
 async function preview(){
   const scene=new T.Scene();
   const mobile=matchMedia('(pointer: coarse), (max-width: 650px)').matches;
-  const startsLow=phaseUI&&loadSettings().quality==='low';
+  const initialQuality=phaseUI?loadSettings().quality:'high';
+  const startsLow=initialQuality==='low';
+  const startsSimple=['low','medium','auto'].includes(initialQuality);
+  const antialias=!startsLow&&(!mobile||initialQuality==='high'||initialQuality==='ultra');
   const canvas=document.createElement('canvas');
-  const context=canvas.getContext('webgl2',{antialias:!mobile&&!startsLow,powerPreference:'high-performance'});
+  const context=canvas.getContext('webgl2',{antialias,powerPreference:'high-performance'});
   if(!context)
     throw new Error('Trình duyệt chưa mở được WebGL 2. Hãy thử mở game trực tiếp bằng Safari hoặc Chrome.');
-  const renderer=new T.WebGLRenderer({canvas,context,antialias:!mobile&&!startsLow,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({canvas,context,antialias,powerPreference:'high-performance'});
   renderer.domElement.setAttribute('aria-label','Khu mẫu 3D trường THPT Nguyễn Trãi');
   renderer.setPixelRatio(capture?1.22:Math.min(devicePixelRatio,mobile?1.35:2));
   renderer.outputColorSpace=T.SRGBColorSpace;
@@ -142,59 +150,79 @@ async function preview(){
   terrain.receiveShadow=true;
   scene.add(terrain);
   arrival?.set(1);
+  const effects=campusEffects(renderer,query);
   const map=await loadMap(scene,{
+    reflection:effects.reflection,atmosphere:!effects.off.has('air'),
     chunks:[],
     shadowSize:mobile&&!capture?1024:2048,
     shadowExtent:mobile&&!capture?48:72,
-    textureResolution:mobile||startsLow?512:1024,
-    simple:startsLow,
+    textureResolution:mobile?512:1024,
+    simple:startsSimple,
     anisotropy:Math.min(renderer.capabilities.getMaxAnisotropy(),mobile?8:16),
   });
   let level='all', view='campus', preset='day', active=true,game=null,gameUI=null,exploration=null;
-  let graphics=null,fps=0,displayFps=0,previousFrame=0,previousRender=0,renderDue=0,renderInterval=0,renderScale=1,lowFpsTime=0,highFpsTime=0;
-  let shadowsWanted=true,foliageWanted=true,emergency=false,criticalTime=0,stableTime=0,emergencyAt=0,emergencyDeep=false,deepTime=0;
+  let graphics=null,fps=0,displayFps=0,previousFrame=0,previousRender=0,renderScale=1,lowFpsTime=0,highFpsTime=0;
+  const pacer=new FramePacer();
+  pacer.reset('max');
+  let profile=profiles.medium;
+  let shadowsWanted=true,foliageWanted=true,shadowLevel=0;
   let chunkStreamDirty=true,shadowDue=0;
   const basePropViewDistance=mobile?23:34;
   let propViewDistance=basePropViewDistance;
   function applyPixelRatio(){
     if(!graphics)return;
-    const caps={low:.70,medium:.85,high:mobile?1:1.2,ultra:mobile?1.1:1.4,custom:mobile?1.1:1.4,auto:mobile?.85:1.2};
-    const cap=(caps[graphics.quality]??caps.auto)*(graphics.distanceDetail?1.16:1);
-    const ratio=Math.min(devicePixelRatio,cap*graphics.resolution/100)*renderScale;
-    renderer.setPixelRatio(Math.max(emergencyDeep?.48:.55,ratio));
+    const caps={low:.70,medium:.85,high:mobile?1.24:1.45,ultra:mobile?1.45:1.72,custom:mobile?1.1:1.4,auto:.85};
+    const cap=caps[graphics.quality]??caps.auto;
+    const supersample=graphics.quality==='ultra'?1.28:graphics.quality==='high'?1.15:1;
+    const ratio=Math.min(devicePixelRatio*supersample,cap)*graphics.resolution/100*renderScale;
+    renderer.setPixelRatio(Math.max(.55,ratio));
   }
   let foliageThrottled=false;
   function syncFoliageBudget(){
     const next=mobile&&(foliageThrottled?renderScale<.94:renderScale<.84);
     if(next===foliageThrottled)return;
     foliageThrottled=next;
-    map.setFoliageVisible(foliageWanted&&!emergency&&!foliageThrottled);
+    map.setFoliageVisible(foliageWanted&&!foliageThrottled);
     nextFoliageLod=0;
   }
   function applyQuality(){
-    const shadows=shadowsWanted&&!emergency;
+    const shadows=shadowsWanted&&!effects.off.has('shadows');
     renderer.shadowMap.enabled=shadows;
     renderer.shadowMap.autoUpdate=false;
-    map.setFoliageVisible(foliageWanted&&!emergency&&!foliageThrottled);
+    map.setFoliageVisible(foliageWanted&&!foliageThrottled);
     const quality=graphics?.quality==='auto'?'medium':graphics?.quality;
-    const simple=quality==='low'||emergency;
+    const simple=profile.detail===0;
+    const surfaceDetail=profile.detail;
+    map.setEnvironmentQuality(profile.wind,Math.min(({low:1,medium:4,high:16})[graphics?.textureDetail]??profile.filter,renderer.capabilities.getMaxAnisotropy()));
+    map.setSurfaceDetail(surfaceDetail);
+    map.setSolarShadows(shadows?shadowLevel:0,renderer.capabilities.maxTextureSize,mobile);
+    nextFoliageLod=0;
+    game?.setVisualQuality(surfaceDetail,renderer.capabilities.getMaxAnisotropy());
     backdrop.material=simple?lightSky:detailedSky;
     map.setSimpleMaterials(simple);
-    game?.setDetail(simple?'low':'full');
-    const qualityCut=quality==='low'?7:quality==='medium'?3:0;
-    propViewDistance=Math.max(mobile?14:20,basePropViewDistance-qualityCut-(emergency?8:0)-(emergencyDeep?6:0));
+    game?.setDetail(quality==='low'?'low':'full');
+    const qualityCut=quality==='low'?12:quality==='medium'?7:0;
+    propViewDistance=Math.max(mobile?14:20,basePropViewDistance-qualityCut);
     if(shadows)renderer.shadowMap.needsUpdate=true;
     shadowDue=0;
   }
   function setGraphics(settings){
+    const previous=graphics;
     graphics=settings;
-    renderInterval=Number(settings.frameLimit)>0?1000/Number(settings.frameLimit):0;
-    renderDue=0;previousRender=0;displayFps=0;
-    renderScale=1;foliageThrottled=false;lowFpsTime=0;highFpsTime=0;criticalTime=0;stableTime=0;emergency=false;emergencyDeep=false;deepTime=0;emergencyAt=0;
-    applyPixelRatio();
+    if(!previous||previous.frameLimit!==settings.frameLimit){
+      pacer.reset(settings.frameLimit);
+      previousRender=0;displayFps=0;fps=0;previousFrame=0;sampleStart=0;
+    }
+    const changed=['quality','resolution','shadowQuality','shadows','textureDetail','chunkRadius','foliage','distanceDetail','adaptive','device']
+      .some(key=>previous?.[key]!==settings[key]);
+    if(previous&&!changed)return;
+    renderScale=1;foliageThrottled=false;lowFpsTime=0;highFpsTime=0;
     const quality=settings.quality==='auto'?'medium':settings.quality;
-    shadowsWanted=quality!=='low'&&quality!=='medium'&&settings.shadows!==false;
-    foliageWanted=quality!=='low'&&settings.foliage!==false;
+    profile=profiles[quality]??profiles.high;
+    shadowLevel=({off:0,low:1,medium:2,high:3})[settings.shadowQuality]??(settings.shadows===false?0:profile.shadow);
+    shadowsWanted=shadowLevel>0;
+    foliageWanted=settings.foliage!==false;
+    applyPixelRatio();
     applyQuality();
     chunkStreamDirty=true;
     resize();
@@ -227,7 +255,7 @@ async function preview(){
   const streamForward=new T.Vector3(),maxLoadJobs=mobile?1:2,loadCooldown=mobile?150:70;
   const runtimeChunkRadius=()=>{
     const requested=Math.min(8,Number(graphics?.chunkRadius??(mobile?2:3)));
-    return Math.max(1,Math.min(requested,emergency?2:renderScale<.75?(mobile?3:5):8));
+    return Math.max(1,Math.min(requested,renderScale<.75?(mobile?3:5):8));
   };
   const chunkRoot=id=>map.getChunkRoot(id);
   function requestChunk(id,priority){
@@ -236,7 +264,7 @@ async function preview(){
   }
   function pumpLoads(now,force=false){
     if(jobs.size>=maxLoadJobs)return false;
-    if(!force&&now-loadStartAt<(emergency?loadCooldown*1.5:loadCooldown))return false;
+    if(!force&&now-loadStartAt<loadCooldown)return false;
     let best=null,bestPriority=Infinity;
     for(const [id,priority] of queued){
       if(chunkRoot(id)||jobs.has(id)){queued.delete(id);continue;}
@@ -272,12 +300,23 @@ async function preview(){
     const speed=interval>.01&&motionDistance<=interval*8+1?motionDistance/interval:0;
     lastStreamPosition.copy(p);streamScannedAt=now;
     const wanted=new Set(requiredExterior);
+    const low=graphics?.quality==='low';
+    const balanced=['medium','auto'].includes(graphics?.quality);
+    const decorationRange=low?(mobile?16:21):balanced?(mobile?26:33):45;
+    const closeEnough=(info,range)=>{
+      const [a,b]=info.bounds;
+      const dx=Math.max(a[0]-p.x,0,p.x-b[0]),dz=Math.max(a[2]-p.z,0,p.z-b[2]);
+      return dx*dx+dz*dz<=range*range;
+    };
     prefetchRooms.clear();
     const addWindow=(center,steps)=>{
       const row=Math.floor(center/25),col=center%25;
       for(let r=Math.max(0,row-steps);r<=Math.min(24,row+steps);r++)
         for(let c=Math.max(0,col-steps);c<=Math.min(24,col+steps);c++)
-          for(const id of grid.cells[r*25+c])if(!interiors.has(id))wanted.add(id);
+          for(const id of grid.cells[r*25+c]){
+            const info=chunkInfo.get(id);
+            if(!interiors.has(id)&&(!info.detail||closeEnough(info,decorationRange)))wanted.add(id);
+          }
     };
     addWindow(cell,radius);
     camera.getWorldDirection(streamForward);
@@ -296,14 +335,10 @@ async function preview(){
         addWindow(cellOf(nextStreamPosition.x,nextStreamPosition.z),1);
       }else nextStreamPosition.copy(p);
       // Keep large landmarks visible past the detail window. Three.js still culls offscreen meshes.
-      const low=graphics?.quality==='low'||emergency;
       if(!low&&radius>=3)addWindow(cellOf(p.x+streamForward.x*32,p.z+streamForward.z*32),1);
-      const horizon=graphics?.distanceDetail&&!emergency?(mobile?100:145):low?(mobile?41:52):(mobile?60:graphics?.quality==='ultra'?97:84);
-      for(const {id,detail,bounds:[a,b]} of chunkInfo.values()){
-        if(interiors.has(id))continue;
-        const dx=Math.max(a[0]-p.x,0,p.x-b[0]),dz=Math.max(a[2]-p.z,0,p.z-b[2]);
-        const range=detail?(low?26:45):horizon;
-        if(dx*dx+dz*dz<=range*range)wanted.add(id);
+      const horizon=graphics?.distanceDetail?(mobile?100:145):low?(mobile?41:52):balanced?(mobile?52:70):(mobile?60:graphics?.quality==='ultra'?97:84);
+      for(const info of chunkInfo.values()){
+        if(!interiors.has(info.id)&&closeEnough(info,info.detail?decorationRange:horizon))wanted.add(info.id);
       }
     }else{
       for(const id of chunkInfo.keys())if(!interiors.has(id))wanted.add(id);
@@ -372,7 +407,7 @@ async function preview(){
       const allowed=visibleChunk(id);
       const visible=allowed&&distance<propViewDistance&&p.y<box.max.y+floorCutoff;
       if(group){
-        const show=visible||(group.visible&&allowed&&distance<propViewDistance+3);
+        const show=visible||(group.visible&&allowed&&distance<propViewDistance+3&&p.y<box.max.y+floorCutoff+1);
         if(show!==group.visible){group.visible=show;shadowDue=0;}
         if(distance>propViewDistance+11&&map.unloadChunk(id))shadowDue=0;
       }else if(visible||(allowed&&prefetchRooms.has(id))){
@@ -518,8 +553,9 @@ async function preview(){
   flash.castShadow=false;
   scene.add(flash,flash.target);
   const ahead=new T.Vector3();
-  const blackoutColor=new T.Color(0x030710);
-  let outage=map.hasPower()?0:1;
+  let outage=0;
+  const flashPose=new T.Vector3(Infinity,Infinity,Infinity),flashAim=new T.Vector3();
+  let flashShadowDue=0;
   const breaker=map.getAnchor('Campus_MainBreaker')?.position;
   function setFlash(value){
     if(value&&game&&!game.canFlash())return false;
@@ -529,13 +565,15 @@ async function preview(){
     document.querySelector('#walk-flash').setAttribute('aria-pressed',String(flashEnabled));
     return flashEnabled;
   }
-  function toggleFlash(){setFlash(!flashEnabled);}
+  function toggleFlash(){setFlash(!flashEnabled);game?.savePowerState();}
   function updateFlash(){
     if(!flashEnabled)return;
     camera.getWorldDirection(ahead);
-    flash.position.copy(camera.position).addScaledVector(ahead,.18);
+    flash.position.copy(camera.position).addScaledVector(ahead,.13);
     flash.target.position.copy(camera.position).addScaledVector(ahead,9);
-    flash.intensity=map.hasPower()?72:120;
+    const profile=flashlightProfile(game?.state.battery??100,game?.reserveLight);
+    flash.intensity=profile.intensity;
+    flash.distance=profile.distance;
   }
   function setAuto(value){
     auto=value;previousTime=null;
@@ -565,9 +603,13 @@ async function preview(){
   }
   function refreshPower(){
     const on=map.hasPower(), near=breaker&&Math.hypot(camera.position.x-breaker[0],camera.position.z-breaker[2])<2.9&&Math.abs(camera.position.y-breaker[1]-playerMovement.eyeHeight)<1.3;
-    const description=on?'Có điện':near?'Mất điện · Có thể gạt cầu dao':'Mất điện · Đến tủ điện trong trạm kỹ thuật';
+    const description=map.power.mode===PowerMode.REPAIRING?'Đang khôi phục nguồn'
+      :map.power.mode===PowerMode.PARTIAL_OUTAGE?'Mất điện cục bộ'
+      :map.power.mode===PowerMode.RESTORED?'Đã khôi phục nguồn'
+      :on?'Có điện':near?'Mất điện · Có thể gạt cầu dao':'Mất điện toàn trường · Đến trạm kỹ thuật';
     if(powerText.textContent!==description)powerText.textContent=description;
-    const short=on?'Có điện':near?'Mất điện · Gạt cầu dao':'Mất điện';
+    const local=map.hasPowerAt(camera.position.x,camera.position.z);
+    const short=map.power.mode===PowerMode.REPAIRING?'Đang khôi phục nguồn':local?'Khu này có điện':'Khu này mất điện';
     if(walkPower.textContent!==short)walkPower.textContent=short;
     tripButton.disabled=!on;
     breakerButton.disabled=on||!near;
@@ -625,8 +667,8 @@ async function preview(){
   const cameraFarLimits=mobile?{low:110,medium:146,high:192,ultra:285}:{low:145,medium:175,high:242,ultra:350};
   function updateDepthRange(){
     const near=walker.active?.075:Math.max(.055,camera.position.distanceTo(orbit.target)*.0055);
-    const quality=emergency?'low':graphics?.quality==='auto'?'medium':graphics?.quality==='custom'?'high':graphics?.quality;
-    const far=walker.active?(graphics?.distanceDetail&&!emergency?(mobile?250:380):cameraFarLimits[quality]??620):620;
+    const quality=graphics?.quality==='auto'?'medium':graphics?.quality==='custom'?'high':graphics?.quality;
+    const far=walker.active?(graphics?.distanceDetail?(mobile?250:380):cameraFarLimits[quality]??620):620;
     if(Math.abs(near-camera.near)<.008&&camera.far===far) return;
     camera.near=near;camera.far=far;
     camera.updateProjectionMatrix();
@@ -638,14 +680,16 @@ async function preview(){
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
   }
-  let lightCell=-1,lightMode=-1,lightChunks=-1,lightBand=-1;
+  let lightCell=-1,lightMode=-1,lightChunks=-1,lightBand=-1,lightPower=-1;
   const lampPosition=new T.Vector3(),lastLampView=new T.Vector3(Infinity,Infinity,Infinity);
   function budgetLights(){
     const p=camera.position,cell=cellOf(p.x,p.z),band=Math.floor(p.y/2);
-    const budget=emergency||graphics?.quality==='low'?1:mobile?3:6;
+    const cheap=graphics?.quality==='low';
+    const balanced=['medium','auto'].includes(graphics?.quality);
+    const budget=cheap?1:balanced?(mobile?2:3):mobile?3:6;
     const revision=map.getChunkRevision();
-    if(cell===lightCell&&lightMode===mapLightRevision&&revision===lightChunks&&band===lightBand&&budget===budgetLights.previous&&lastLampView.distanceToSquared(p)<4)return;
-    lightCell=cell;lightMode=mapLightRevision;lightChunks=revision;lightBand=band;budgetLights.previous=budget;
+    if(cell===lightCell&&lightMode===mapLightRevision&&lightPower===map.power.revision&&revision===lightChunks&&band===lightBand&&budget===budgetLights.previous&&lastLampView.distanceToSquared(p)<4)return;
+    lightCell=cell;lightMode=mapLightRevision;lightPower=map.power.revision;lightChunks=revision;lightBand=band;budgetLights.previous=budget;
     lastLampView.copy(p);
     const lamps=[];
     for(const lamp of map.getLocalLights()){
@@ -658,16 +702,56 @@ async function preview(){
     lamps.sort((a,b)=>a.gap-b.gap);
     for(let i=0;i<Math.min(budget,lamps.length);i++)lamps[i].lamp.visible=true;
   }
-  let visualTime=null,roomDarkness=0,nextPowerUi=0,nextFoliageLod=0,shelterSample=new T.Vector3(Infinity,Infinity,Infinity),covered=0;
-  function simulate(time){
-    if(walker.active)walker.update(time);
-    game?.update(time);
+  const rainPoints=new Float32Array(96*6);
+  const rainGeometry=new T.BufferGeometry();
+  const rainAttribute=new T.BufferAttribute(rainPoints,3).setUsage(T.DynamicDrawUsage);
+  rainGeometry.setAttribute('position',rainAttribute);
+  const rain=new T.LineSegments(rainGeometry,new T.LineBasicMaterial({color:0xb9ccdb,transparent:true,opacity:.32,depthWrite:false}));
+  rain.frustumCulled=false;rain.visible=false;
+  scene.add(rain);
+  let nextRain=0,surfaceWetness=0;
+  function updateRain(time,context){
+    rain.visible=game?.weather==='rain'&&context.interior<.35;
+    if(!rain.visible||time<nextRain)return;
+    const dropCount=graphics?.quality==='low'?36:['medium','auto'].includes(graphics?.quality)?60:96;
+    rainGeometry.setDrawRange(0,dropCount*2);
+    nextRain=time+.05;
+    rain.position.copy(camera.position);
+    for(let i=0;i<dropCount;i++){
+      const x=(i*1.618%1-.5)*27,z=(i*.4142%1-.5)*27,y=((i*.723-time*1.8)%1+1)%1*9-3;
+      const offset=i*6;
+      rainPoints[offset]=x; rainPoints[offset+1]=y; rainPoints[offset+2]=z;
+      rainPoints[offset+3]=x-.10; rainPoints[offset+4]=y+.48; rainPoints[offset+5]=z+.025;
+    }
+    rainAttribute.needsUpdate=true;
   }
+  let visualTime=null,roomDarkness=0,nextPowerUi=0,nextFoliageLod=0;
+  let lastStepPosition=null,stride=0;
+  function simulate(time){
+    if(walker.active){
+      const {x,y,z}=walker.position;
+      walker.update(time);
+      const p=walker.position,moved=Math.hypot(p.x-x,p.z-z);
+      if(!walker.blocked&&moved<1.3&&Math.abs(p.y-y)<.55){
+        if(lastStepPosition&&Math.hypot(x-lastStepPosition.x,z-lastStepPosition.z)>1.3)stride=0;
+        stride+=moved;
+        const interval=walker.sprinting?1.3:1.12;
+        if(stride>=interval){stride%=interval;effect(walker.sprinting?'run':'step');}
+      }else stride=0;
+      lastStepPosition??={};lastStepPosition.x=p.x;lastStepPosition.z=p.z;
+    }
+    tickAudio();
+    const timing=graphics?.profileDisplay&&game;
+    if(timing)game.routes.pathMs=0;
+    const start=timing?performance.now():0;
+    game?.update(time);
+    if(timing)gameMs=performance.now()-start;
+  }
+  const shadowLook=new T.Vector3();
   function draw(time,stepSimulation=true){
     albums?.update(time);
-    const dt=visualTime===null?.08:Math.max(.017,Math.min(.2,time-visualTime));
+    const dt=visualTime===null?.08:Math.max(0,Math.min(.2,time-visualTime));
     visualTime=time;
-    outage=T.MathUtils.damp(outage,map.hasPower()?0:1,18,dt);
     map.update(time);
     if(stepSimulation)simulate(time);
     if(!walker.active)orbit.update();
@@ -677,7 +761,8 @@ async function preview(){
     updateStreaming(time*1000);
     if(time>=nextFoliageLod){
       nextFoliageLod=time+.33;
-      const range=walker.active?(graphics?.quality==='low'||emergency?18:mobile?33:53):Infinity;
+      const balanced=['medium','auto'].includes(graphics?.quality);
+      const range=walker.active?(graphics?.quality==='low'?18:balanced?(mobile?23:32):mobile?33:53):Infinity;
       map.updateFoliageLod(camera.position.x,camera.position.z,range);
     }
     if(auto&&previousTime!==null&&(!exploreMode||!walker.blocked)){
@@ -697,81 +782,140 @@ async function preview(){
       scene.fog.near=Math.min(scene.fog.near,camera.far*.40);
       scene.fog.far=Math.min(scene.fog.far,camera.far-5);
     }
-    if(graphics?.distanceDetail&&!emergency){
+    if(graphics?.distanceDetail){
       scene.fog.near=Math.max(scene.fog.near,Math.min(camera.far*.62,155));
       scene.fog.far=Math.max(scene.fog.far,camera.far-5);
     }
     const p=camera.position;
-    if(shelterSample.distanceToSquared(p)>.015){
-      shelterSample.copy(p);covered=map.getShelterAt(p.x,p.y,p.z);
-    }
-    roomDarkness=T.MathUtils.damp(roomDarkness,covered,15,dt);
-    map.setLightingShelter(roomDarkness);
-    const blackout=outage*T.MathUtils.smoothstep(clock.night,.30,.98);
-    const dark=blackout*roomDarkness;
-    scene.fog.far=T.MathUtils.lerp(scene.fog.far,Math.min(camera.far-3,122+altitude*1.8),blackout);
-    scene.fog.color.copy(clock.fog).lerp(blackoutColor,dark);
-    scene.fog.near=T.MathUtils.lerp(scene.fog.near,flashEnabled?3.0:1.5,dark);
-    scene.fog.far=T.MathUtils.lerp(scene.fog.far,flashEnabled?21:11,dark);
-    renderer.toneMappingExposure=T.MathUtils.lerp(1.05,.78,dark)*(graphics?graphics.brightness/100:1);
-    if(time>=nextPowerUi){nextPowerUi=time+.2;refreshPower();}
+    const context=map.getPowerLighting(p.x,p.y,p.z);
+    game?.updateGroundShading();
+    updateRain(time,context);
+    const raining=game?.weather==='rain';
+    surfaceWetness=T.MathUtils.damp(surfaceWetness,raining?1:0,raining?.35:.16,dt);
+    map.setSurfaceRain(surfaceWetness);
+    outage=T.MathUtils.damp(outage,map.power.hasPower(context.zone)?0:1,18,dt);
+    roomDarkness=T.MathUtils.damp(roomDarkness,context.interior,16,dt);
     updateFlash();
+    const beam=flashEnabled?flash.distance:0;
+    const visibility=outageView({outage,night:clock.night,interior:roomDarkness,window:context.window,beam});
+    scene.fog.color.copy(clock.fog).lerp(visibility.color,visibility.weight);
+    scene.fog.near=T.MathUtils.lerp(scene.fog.near,visibility.near,visibility.weight);
+    scene.fog.far=T.MathUtils.lerp(scene.fog.far,visibility.far,visibility.weight);
+    renderer.toneMappingExposure=1.05*(graphics?graphics.brightness/100:1);
+    const beamShadow=flashEnabled&&!mobile&&graphics?.quality==='ultra'&&renderer.shadowMap.enabled;
+    if(flash.castShadow!==beamShadow){
+      flash.castShadow=beamShadow;flash.shadow.mapSize.setScalar(512);
+      flash.shadow.bias=-.00055;flash.shadow.normalBias=.02;
+      flash.shadow.autoUpdate=false;flashShadowDue=0;
+      renderer.shadowMap.needsUpdate=true;
+    }
+    if(beamShadow&&time>=flashShadowDue&&(!flashShadowDue||flashPose.distanceToSquared(p)>.015||flashAim.dot(ahead)<.998)){
+      flashShadowDue=time+.085;flashPose.copy(p);flashAim.copy(ahead);
+      flash.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true;
+    }
+    if(time>=nextPowerUi){nextPowerUi=time+.2;refreshPower();}
     budgetLights();
     backdrop.position.copy(camera.position);
     backdrop.scale.setScalar(Math.min(1,camera.far/155));
     if(renderer.shadowMap.enabled&&time*1000>=shadowDue&&(shadowDue===0||walker.active&&!walker.blocked)){
-      renderer.shadowMap.needsUpdate=true;
-      const cadence=emergencyDeep?420:emergency?340:graphics?.quality==='ultra'?(mobile?170:110):mobile?230:160;
+      if(walker.active){
+        camera.getWorldDirection(shadowLook);
+        if(map.followSolarShadows(p,shadowLook,time))renderer.shadowMap.needsUpdate=true;
+      }
+      if(shadowDue===0||!walker.active)renderer.shadowMap.needsUpdate=true;
+      const cadence=shadowLevel===3?(mobile?170:110):mobile?230:160;
       shadowDue=time*1000+cadence;
     }
-    renderer.render(scene,camera);
+    effects.render(map,scene,camera,time,graphics?profile.detail:0,context.interior>.45);
     return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
       textures:renderer.info.memory.textures,chunks:map.getLoadedChunkCount(),view,level,preset};
   }
-  let lastStats=-1;
+  let lastStats=-1,gameMs=0,peak=0,totalMs=0,frames=0;
+  const gpuDebug=context.getExtension('WEBGL_debug_renderer_info');
+  const backend=context.getParameter(gpuDebug?gpuDebug.UNMASKED_RENDERER_WEBGL:context.RENDERER);
+  let sampleStart=0,rafCount=0,simCount=0,submits=0;
+  const durations=[];
+  const monitor=document.createElement('output');
+  monitor.style.cssText='position:fixed;left:1vw;top:29%;z-index:90;background:#092027dd;color:#fff;padding:8px;max-width:95vw;overflow:hidden;font:11px monospace;white-space:pre;pointer-events:none';
+  monitor.hidden=true;
+  document.body.append(monitor);
+  const aiMonitor=new URLSearchParams(location.search).has('aiDebug')?monitor.cloneNode():null;
+  if(aiMonitor){aiMonitor.style.left='auto';aiMonitor.style.right='1vw';document.body.append(aiMonitor);}
+
+  document.addEventListener('visibilitychange',()=>{
+    previousRender=previousFrame=fps=displayFps=0;
+    pacer.due=null;
+    peak=totalMs=frames=sampleStart=0;
+  });
   function frame(now,schedule=true){
     if(!active)return;
     if(schedule)requestAnimationFrame(frame);
     const frameMs=previousFrame?Math.min(250,now-previousFrame):0;
-    if(frameMs)fps=fps?T.MathUtils.lerp(fps,1000/frameMs,.12):1000/frameMs;
+    if(frameMs>0)fps=1000/(fps?T.MathUtils.lerp(1000/fps,frameMs,.12):frameMs);
     previousFrame=now;
     if(graphics&&graphics.adaptive!==false){
-      const target=renderInterval?Math.min(55,1000/renderInterval):55;
+      const target=pacer.interval?Math.min(60,1000/pacer.interval):60;
       if(fps&&fps<target*.80){lowFpsTime+=frameMs;highFpsTime=0;}
       else if(fps>target*.94){highFpsTime+=frameMs;lowFpsTime=Math.max(0,lowFpsTime-10);}
       else{lowFpsTime=Math.max(0,lowFpsTime-8);highFpsTime=Math.max(0,highFpsTime-8);}
-      criticalTime=fps&&fps<27?criticalTime+frameMs:Math.max(0,criticalTime-33);
-      stableTime=fps>target*.91?stableTime+frameMs:0;
-      deepTime=emergency&&fps&&fps<27?deepTime+frameMs:Math.max(0,deepTime-24);
-      if(lowFpsTime>1600&&renderScale>.58){
-        renderScale=Math.max(.58,renderScale-.1);lowFpsTime=0;applyPixelRatio();chunkStreamDirty=true;
+      if(lowFpsTime>1600&&renderScale>Math.max(profile.minimum,60/graphics.resolution)){
+        renderScale=Math.max(profile.minimum,60/graphics.resolution,renderScale-.05);lowFpsTime=0;applyPixelRatio();chunkStreamDirty=true;
       }else if(highFpsTime>5200&&renderScale<1){
         renderScale=Math.min(1,renderScale+.05);highFpsTime=0;applyPixelRatio();chunkStreamDirty=true;
       }
       syncFoliageBudget();
-      if(!emergency&&criticalTime>5000&&renderScale<=.61){
-        emergency=true;emergencyAt=now;criticalTime=0;stableTime=0;deepTime=0;
-        renderScale=Math.max(.45,renderScale-.12);applyPixelRatio();applyQuality();chunkStreamDirty=true;
-      }else if(emergency&&!emergencyDeep&&deepTime>6500){
-        emergencyDeep=true;deepTime=0;
-        renderScale=Math.max(.4,renderScale-.1);applyPixelRatio();applyQuality();
-      }else if(emergency&&stableTime>5000&&now-emergencyAt>15000){
-        emergency=false;emergencyDeep=false;criticalTime=0;stableTime=0;deepTime=0;
-        applyQuality();chunkStreamDirty=true;
-      }
     }
     const time=now*.001;
+    const measure=graphics?.profileDisplay;
+    if(measure){
+      if(!sampleStart){sampleStart=lastStats=now;rafCount=simCount=submits=0;durations.length=0;}
+      rafCount++;
+    }else sampleStart=0;
     simulate(time);
-    if(renderInterval&&now<renderDue-.2)return;
-    if(renderInterval)renderDue=(!renderDue||now-renderDue>=renderInterval?now:renderDue)+renderInterval;
+    if(measure&&walker.active&&!walker.blocked)simCount++;
+    if(!pacer.ready(now))return;
+    if(measure){submits++;if(previousRender)durations.push(now-previousRender);}
     if(previousRender&&now>previousRender){
-      const instant=1000/(now-previousRender);
-      displayFps=displayFps?T.MathUtils.lerp(displayFps,instant,.12):instant;
+      const ms=now-previousRender;
+      displayFps=1000/(displayFps?T.MathUtils.lerp(1000/displayFps,ms,.12):ms);
+      peak=Math.max(ms,peak);totalMs+=ms;frames++;
     }
     previousRender=now;
     const stats=draw(time,false);
     if(now-lastStats>420){
       metrics.textContent=`${stats.calls.toLocaleString('vi-VN')} draw calls · ${stats.triangles.toLocaleString('vi-VN')} tam giác`;
+      if(aiMonitor&&game?.active){
+        const debug=game.debug,decision=debug.strategy;
+        const zones=Object.entries(decision.assignments).map(([id,entry])=>id+' '+entry.group).join(', ');
+        const lead=decision.interception;
+        aiMonitor.hidden=false;
+        aiMonitor.textContent=[debug.ai,'Target '+(debug.namLead?[debug.namLead.x,debug.namLead.y,debug.namLead.z].map(v=>v?.toFixed(1)).join(', '):'—'),
+          'Seen '+JSON.stringify(decision.sighting),'Heard '+JSON.stringify(decision.lastHeard),
+          'Patrol '+zones,'Activity '+decision.activity.map(a=>a.source+' '+a.score.toFixed(1)).join(' / '),
+          lead?'Intercept '+lead.id+' '+lead.confidence.toFixed(2)+' '+lead.path.join(' → '):''].join('\n');
+      }
+      monitor.hidden=!graphics?.profileDisplay;
+      if(!monitor.hidden){
+        let lights=0,casters=0;
+        scene.traverseVisible(o=>{if(o.isLight&&o.intensity>0){lights++;if(o.castShadow&&renderer.shadowMap.enabled)casters++;}});
+        const hz=1000/Math.max(1,now-sampleStart);
+        durations.sort((a,b)=>a-b);
+        const pct=f=>(durations[Math.floor(durations.length*f)]??0).toFixed(1);
+        monitor.textContent=[
+          graphics.frameLimit+' / cap '+(pacer.interval?Math.round(1000/pacer.interval):'OFF')+' · '+document.visibilityState,
+          'RAF '+(rafCount*hz).toFixed(1)+' · sim '+(simCount*hz).toFixed(1)+' · submit '+(submits*hz).toFixed(1),
+          'p50 '+pct(.5)+' p95 '+pct(.95)+' ms · '+effects.stats.variant,
+          String(backend).slice(0,52),
+          graphics.quality+' ×'+renderScale.toFixed(2)+' · '+displayFps.toFixed(1)+' FPS',
+          'TB '+(1000*frames/(totalMs||1)).toFixed(1)+' FPS · max '+peak.toFixed(1)+' ms',
+          stats.calls+' calls · '+stats.triangles+' tris',
+          stats.textures+' tex · '+stats.geometries+' geo · '+stats.chunks+' chunks',
+          lights+' đèn · '+casters+' bóng · '+(game?.routes.agents.length??0)+' NPC',
+          'Game '+gameMs.toFixed(2)+' ms · A* '+(game?.routes.pathMs??0).toFixed(2)+' ms'
+        ].join('\n');
+      }
+      peak=totalMs=frames=0;
+      if(measure){sampleStart=now;rafCount=simCount=submits=0;durations.length=0;}
       lastStats=now;
     }
   }
@@ -823,13 +967,13 @@ async function preview(){
     exploration=createExploration({map,walker,setTime,setAuto,getTime:()=>map.getTime(),getAuto:()=>auto,
       setClock:value=>{playHour=value;}});
     arrival.set(3);
-    gameUI=attachGameUI({game:null,exploration,albums,walker,map,layout:map.layout,visualSettings:setGraphics,setFlash,isFlashOn:()=>flashEnabled});
+    gameUI=attachGameUI({game:null,exploration,albums,walker,map,layout:map.layout,visualSettings:setGraphics,setFlash:value=>{setFlash(value);game?.savePowerState();},isFlashOn:()=>flashEnabled});
     walker.start();exploration.reset();
   }else if(gameMode){
     document.body.classList.add('story');
     arrival?.set(2);
     const {attachGame}=await import('./gameplay.js');
-    game=await attachGame({map,scene,camera,walker,setPower,setLighting,setTime,setFlash,isFlashOn:()=>flashEnabled,getNight:()=>clock.night,phaseUI});
+    game=await attachGame({map,scene,camera,walker,setLighting,setTime,setFlash,isFlashOn:()=>flashEnabled,getNight:()=>clock.night,phaseUI});
     if(phaseUI){
       arrival.set(3);
       const [{attachGameUI},layout]=await Promise.all([
@@ -837,7 +981,7 @@ async function preview(){
         fetch('../map/layout.json').then(r=>{if(!r.ok)throw new Error('Không đọc được bản đồ trường');return r.json();}),
         phaseStyle,
       ]);
-      gameUI=attachGameUI({game,albums,walker,map,layout,visualSettings:setGraphics,setFlash,isFlashOn:()=>flashEnabled});
+      gameUI=attachGameUI({game,albums,walker,map,layout,visualSettings:setGraphics,setFlash:value=>{setFlash(value);game?.savePowerState();},isFlashOn:()=>flashEnabled});
       if(query.get('play')==='resume'&&document.querySelector('#game-continue').disabled){
         location.replace('../game/');return;
       }
@@ -868,12 +1012,16 @@ async function preview(){
   arrival?.set(4);
   status.hidden=true;
   if(capture) {
-    window.mapReview={map,renderer,camera,scene,walker,game,exploration,draw,ensureInterior,setLighting,setTime,setPower,toggleFlash,useBreaker,setAuto,setView,setLevel,visibility,shots,setGraphics,
+    window.mapReview={effects:effects.stats,map,renderer,camera,scene,walker,game,exploration,draw,ensureInterior,setLighting,setTime,setPower,toggleFlash,useBreaker,setAuto,setView,setLevel,visibility,shots,setGraphics,
       stepFrame:now=>frame(now,false),
       getStreamInfo:()=>({loaded:map.getLoadedChunks().length,queued:queued.size,jobs:jobs.size,wantedExterior:wantedExteriorCount,radius:runtimeChunkRadius(),renderScale,shadows:renderer.shadowMap.enabled,propViewDistance,streamYaw}),
       stop(){active=false;}};
   } else requestAnimationFrame(frame);
   document.documentElement.dataset.mapReady='true';
+  if(gameMode||exploreMode){
+    document.title='Trốn Thoát Khỏi Nam Chen-Xi · V59.10';
+    gameplayReady(exploreMode);
+  }
 }
 
 preview().catch(error=>{

@@ -1,17 +1,24 @@
+import {configureAudio,pauseMusic} from '../src/audio.js';
+import {chapters} from '../src/story-director.js';
+import {bagSection,VND} from '../src/investigation-state.js';
 import {albumImage} from '../src/easter-eggs.js';
-import {bodyDialog,button,deviceCards,icon,iconButton,sectionList,settingsView,useStyle,svg} from './components.js';
-import {help} from './legacy.js';
+import {bodyDialog,button,deviceCards,difficultyCards,icon,iconButton,sectionList,settingsView,useStyle,svg} from './components.js';
+import {tutorialHelp,tutorialTopics,seenTutorials,markTutorial} from './tutorial.js';
 import {deviceFor,loadSettings,read,saveKey,settingsKey,write} from './settings.js';
 import {createCampusMap,floorFor} from './campus-map.js';
-import {festivalNotes,festivalProgress,items,phases} from '../src/game-puzzles.js';
+import {festivalNotes,festivalProgress,items} from '../src/game-puzzles.js';
 
 const itemInfo={
+  water:['battery','Tiêu hao','Hồi 24 điểm thể lực.','Uống nước'],
+  snack:['battery','Tiêu hao','Hồi 45 điểm thể lực.','Ăn nhẹ'],
+  rescueKey:['key','Chìa khóa','Chìa do bác bảo vệ cấp khi Đăng bị giữ.'],
+
   phone:['phone','Dụng cụ','Điện thoại tìm thấy trong lớp 11A2.'],key:['key','Chìa khóa','Mở phòng lưu trữ ở tòa quản trị.'],
   recorder:['audio','Chứng cứ','Bản ghi đã sắp xếp theo nhật ký ca trực.'],card:['key','Thẻ kỹ thuật','Cho phép vào khu kỹ thuật khi đến nhiệm vụ cấp điện.'],
-  fuse:['repair','Linh kiện','Cầu chì dự phòng cho bảng điện phòng thực hành.'],gateFuse:['repair','Linh kiện','Cầu chì bảo vệ cho mạch cổng.'],
+  fuse:['repair','Linh kiện','Cầu chì dự phòng cho bảng điện phòng thực hành.'],gateFuse:['repair','Linh kiện','Lõi tiếp điện dùng tại bảng mô phỏng.'],
   usb:['evidence','Chứng cứ','Mang USB đến Thịnh ở sân vận động.'],decodedUsb:['evidence','Chứng cứ','Dữ liệu có thể đồng bộ từ phòng máy chủ.'],
-  battery:['battery','Tiêu hao','Sạc thêm 60% pin cho đèn đang cầm.','Lắp pin'],toolkit:['repair','Dụng cụ','Bộ dụng cụ nhận được từ phòng thực hành.'],
-  batteryPack:['battery','Tiêu hao','Sạc đầy đèn pin một lần.','Sạc đèn pin'],
+  battery:['battery','Tiêu hao','Thay pin trong 2 giây, nạp đầy đèn pin.','Lắp pin'],toolkit:['repair','Dụng cụ','Bộ dụng cụ nhận được từ phòng thực hành.'],
+  batteryPack:['battery','Tiêu hao','Hộp dự phòng nạp đầy đèn pin sau 2 giây.','Sạc đèn pin'],
   alarmBeacon:['speaker','Đánh lạc hướng','Đặt xuống sàn. Còi kêu sau 4 giây để kéo Nam về phía đó.','Đặt còi hẹn giờ'],
   voltageMeter:['repair','Dụng cụ','Kiểm tra nguồn hoặc tổng điện áp mạch cổng.','Đo điện áp'],
   projectorCable:['repair','Linh kiện','Dùng với tủ máy chiếu phía sân khấu nhà đa năng.'],
@@ -19,7 +26,7 @@ const itemInfo={
   files:['evidence','Hồ sơ','Hồ sơ phụ để giao cho bàn trực.'],letter:['evidence','Chứng cứ','Sổ điểm thu được trong kho.'],
   banana:['target','Đánh lạc hướng','Đặt vỏ chuối trên sàn để làm chậm Nam.','Đặt vỏ chuối'],
   cleaner:['target','Đánh lạc hướng','Tạo một vùng sàn trơn trước mặt An.','Đổ nước lau sàn'],
-  speaker:['speaker','Đánh lạc hướng','Đặt loa để thu hút Nam bằng tiếng động.','Đặt loa'],
+  speaker:['speaker','Đánh lạc hướng','Loa phát tiếng theo nhịp trong 23 giây. Hồi 45 giây sau khi đặt.','Đặt loa'],
   witness1:['evidence','Chứng cứ','Lời khai ở phòng câu lạc bộ.'],witness2:['evidence','Chứng cứ','Lời khai ở phòng đọc.'],
   witness3:['evidence','Chứng cứ','Lời khai ở phòng chức năng.'],
 };
@@ -30,6 +37,7 @@ const changeText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 export function attachGameUI({game,exploration,albums,walker,map,layout,visualSettings,setFlash,isFlashOn}){
   let settings=loadSettings(),screen='',selected='',category='',joy=null,runPointer=null,lastUpdate=-Infinity,lastFps=-Infinity,toastText='';
   let missionPhase=-1;
+  const quickOrder=['battery','batteryPack','banana','cleaner','speaker','alarmBeacon','voltageMeter','water','snack'];
   const rooms=map.getRooms();
   const root=document.createElement('aside');
   root.id='ncx-game-ui';root.className=exploration?'ncx ncx-exploration':'ncx ncx-story';
@@ -39,19 +47,21 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     <nav aria-label="Giao diện trò chơi">${exploration
       ?iconButton('Thời gian','time','settings')+iconButton('Ẩn HUD','photo','hide')+iconButton('Về cổng','reset-position','reset')
       :iconButton('Túi đồ','inventory','inventory')+iconButton('Nhật ký','journal','mission')}
-      ${iconButton('Bản đồ','map','map')}${iconButton('Tạm dừng','pause','pause')}</nav>
+      ${iconButton('Tạm dừng','pause','pause')}</nav>
     </div><span class="ncx-reticle" aria-hidden="true"></span>
     ${game?'<progress class="ncx-awareness" max="1" value="0" aria-label="Mức bị chú ý" hidden></progress>':''}
     <output class="ncx-toast" role="status" hidden></output>
     <output class="ncx-fps" hidden></output>
     <div class="ncx-touch-only ncx-joystick" aria-label="Cần di chuyển"><div></div></div>
-    <div class="ncx-touch-only ncx-mobile-actions">${round('run','Chạy')}${round('flashlight','Đèn pin')}${round('interact','Tương tác')}</div>
+    <div class="ncx-touch-only ncx-mobile-actions" role="group" aria-label="Hành động">${round('run','Chạy')}${round('flashlight','Đèn pin')}${round('interact','Tương tác')}</div>
     <div class="ncx-hud-bottom"><button class="ncx-context ncx-button" type="button" data-action="interact" hidden>${icon('interact')}<span></span></button>
+    <p class="ncx-detained" hidden></p>
     <div class="ncx-vitals">
+      <div class="ncx-wallet" aria-label="Tiền trong game"><span></span></div>
       <div class="ncx-battery ncx-stamina">${icon('run')}<progress aria-label="Thể lực" max="100" value="100"></progress><span>100%</span></div>
       <div class="ncx-battery">${icon('flashlight')}<progress aria-label="Pin đèn" max="100" value="100"></progress><span></span></div>
     </div>
-    <div class="ncx-quick" aria-label="Vật phẩm dùng nhanh"></div><small class="ncx-desktop-hint">WASD di chuyển · Chuột / mũi tên nhìn · Shift chạy · E tương tác · F đèn</small></div>`;
+    <div class="ncx-quick" aria-label="Vật phẩm dùng nhanh"></div><small class="ncx-desktop-hint" hidden>WASD di chuyển · Chuột / mũi tên nhìn · Shift chạy · E tương tác · F đèn</small></div>`;
   if(exploration){
     root.querySelector('.ncx-vitals').remove();
     root.querySelector('.ncx-quick').remove();
@@ -59,22 +69,37 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     root.insertAdjacentHTML('beforeend','<button class="ncx-button ncx-restore-hud" type="button" data-action="restore-hud" hidden>Hiện HUD</button>');
   }
   document.body.append(root);
-  const query=s=>root.querySelector(s),mini=createCampusMap(query('[data-mini]'),layout,rooms,{mini:true});
+  const hudNodes=new Map();
+  const query=selector=>{
+    const cached=hudNodes.get(selector);
+    if(cached?.isConnected)return cached;
+    const element=root.querySelector(selector);
+    if(element)hudNodes.set(selector,element);
+    return element;
+  };
+  const mini=createCampusMap(query('[data-mini]'),layout,rooms,{mini:true});
   const modal=bodyDialog(root),canvas=document.querySelector('#viewport canvas');
   const base=query('.ncx-joystick'),thumb=base.firstElementChild;
   const legacy=document.querySelector('#game-dialog');
   const inputReset=()=>{
-    joy=null;runPointer=null;thumb.style.transform='';base.classList.remove('held');
-    paintRound(query('[data-round="run"]'),'normal');walker.clearInput();
+    const stick=joy,heldRun=runPointer,run=query('[data-round="run"]');
+    joy=null;runPointer=null;
+    if(stick!==null&&base.hasPointerCapture(stick))base.releasePointerCapture(stick);
+    if(heldRun!==null&&run.hasPointerCapture(heldRun))run.releasePointerCapture(heldRun);
+    thumb.style.transform='';base.classList.remove('held');
+    paintRound(run,'normal');walker.clearInput();
   };
   function configure(s){
     settings=s;useStyle(s);inputReset();
     if(document.pointerLockElement)document.exitPointerLock?.();
     walker.configureControls({...s,device:deviceFor(s.device)});
-    game?.configure(s);
+    if(game)game.configure(s);else configureAudio(s);
     visualSettings(s);
   }
-  const setPaused=value=>exploration?exploration.setPaused(value):game.setOverlay(value);
+  const setPaused=value=>{
+    if(exploration){exploration.setPaused(value);pauseMusic(value);}
+    else game.setOverlay(value);
+  };
   function photo(hidden){
     inputReset();root.classList.toggle('ncx-photo',hidden);query('.ncx-restore-hud').hidden=!hidden;
     if(hidden)query('.ncx-restore-hud').focus();
@@ -131,7 +156,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
       case 'settings':
         screen=id;settingsView(modal,settings,configure,()=>panel('pause'));break;
       case 'help':
-        show(id,'Hướng dẫn',sectionList(help),null,()=>panel('pause'));break;
+        show(id,'Hướng dẫn',tutorialHelp(settings.device),null,()=>panel('pause'));break;
       case 'forms':
         show(id,'Chọn model Nam','<p data-form>Đang dùng '+(game.forms.find(([key])=>key===game.form)?.[1]??'')+'</p><div class="ncx-buttons">'+
           game.forms.map(([key,label])=>button(label,key,'target',key===game.form?'primary':'')).join('')+'</div>',async key=>{
@@ -153,20 +178,29 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
           if(action==='cancel'){back();return;}
           if(action!=='confirm')return;
           if(restart){
+            panel('restart-difficulty');
+          }else location.assign('../game/');
+        },back);break;
+      }
+      case 'restart-difficulty':
+        show(id,'Chọn độ khó',difficultyCards(settings.difficulty)+'<p data-confirm-status role="status"></p>',difficulty=>{
             const old=read(saveKey);
             if(old&&!write(saveKey+'.backup.phase01',old)){
               changeText(modal.content.querySelector('[data-confirm-status]'),'Không thể sao lưu. Tiến độ hiện tại vẫn còn.');return;
             }
+            const next={...settings,difficulty};
+            write(settingsKey,JSON.stringify(next));configure(next);
             close();game.begin(false);
-          }else location.assign('../game/');
-        },back);break;
-      }
+        },()=>panel('restart'));break;
       case 'journal':{
         const s=game.state;
-        show(id,'Nhật ký',`<div class="ncx-journal"><section><h3>${icon('mission')} Nhiệm vụ chính</h3><ol>${phases.map((label,i)=>`<li ${i===s.phase?'aria-current="step"':''}><span>${label}</span><small>${i<s.phase||s.ending?'Đã hoàn thành':i===s.phase?'Đang thực hiện':'Chưa mở'}</small></li>`).join('')}</ol></section>
+        show(id,'Sổ tay điều tra',`<div class="ncx-journal"><section><h3>${icon('mission')} Nhiệm vụ chính</h3><ol>${chapters.map((label,i)=>`<li ${i+1===game.chapter?'aria-current="step"':''}><span>${i+1}. ${label}</span><small>${i+1<game.chapter||i+1===game.chapter&&s.ending&&s.director.ending!=='bad'?'Đã hoàn thành':i+1===game.chapter?'Đang thực hiện':'Chưa mở'}</small></li>`).join('')}</ol></section>
           <section><h3>${icon('evidence')} Hồ sơ và manh mối</h3><p>Ca đêm · ${game.sideGoal?.label??'Đã hoàn thành'}</p><p>Hồ sơ đã thu · ${s.bag.files??0}/4</p>
           <p>Hậu cần ngày hội · ${s.solved.festivalCache?'Đã mở hộp':festivalProgress(s)+'/3 phiếu'} · Hộp ở gian sau nhà đa năng</p>
-          <p>Máy chiếu nhà đa năng · ${s.solved.projector?'Đã sửa':'Cần dây nối, cầu chì và sổ vận hành'}</p><div data-documents></div></section></div>`,id=>{
+          <p>Máy chiếu nhà đa năng · ${s.solved.projector?'Đã sửa':'Cần dây nối, cầu chì và sổ vận hành'}</p><div data-documents></div>
+          <details><summary data-field-progress></summary><div class="ncx-investigation-list" data-field-list></div></details>
+          <details><summary data-evidence-progress></summary><div class="ncx-investigation-list" data-evidence-list></div></details>
+          <details><summary>Khu vực đã khám phá</summary><ul data-areas></ul></details></section></div>`,id=>{
           const doc=s.documents?.[id];
           if(!doc||typeof doc.title!=='string'||typeof doc.text!=='string')return;
           show('document',doc.title,'<p class="ncx-document" data-page></p>',null,()=>panel('journal'));
@@ -178,6 +212,29 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
           const el=document.createElement('button');el.type='button';el.dataset.action=id;el.append(document.createTextNode(doc.title));list.append(el);
         }
         if(!list.children.length)list.textContent='Tài liệu đã đọc sẽ xuất hiện ở đây.';
+        const field=game.investigation;
+        changeText(modal.content.querySelector('[data-field-progress]'),'Puzzle · '+field.solved+'/'+field.total+' · Ví '+VND(field.wallet));
+        changeText(modal.content.querySelector('[data-evidence-progress]'),'Chứng cứ · '+field.evidence.length+'/36');
+        const fieldList=modal.content.querySelector('[data-field-list]');
+        for(const entry of field.entries){
+          const line=document.createElement('small');
+          line.textContent=entry.id+' · '+entry.title+' · '+entry.area+(entry.done?' · Đã giải':entry.lock?' · '+entry.lock:entry.hint?' · Gợi ý '+entry.hint+'/3':' · Chưa hoàn thành');
+          fieldList.append(line);
+          if(entry.note){
+            const detail=document.createElement('small');detail.className='ncx-investigation-note';
+            detail.textContent=entry.note;fieldList.append(detail);
+          }
+        }
+        const evidenceList=modal.content.querySelector('[data-evidence-list]');
+        for(const entry of field.evidence){
+          const control=document.createElement('button');control.type='button';control.dataset.action=entry.id;
+          control.textContent=entry.id+' · '+entry.category+' · '+entry.title;evidenceList.append(control);
+        }
+        if(!evidenceList.children.length)evidenceList.textContent='Chưa ghi nhận chứng cứ.';
+        const explored=modal.content.querySelector('[data-areas]');
+        for(const name of field.explored){
+          const line=document.createElement('li');line.textContent=name;explored.append(line);
+        }
         break;
       }
       case 'inventory':renderInventory();break;
@@ -186,20 +243,23 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
   }
   function renderInventory(){
     const bag=Object.entries(game.state.bag).filter(([id,n])=>n>0&&Object.hasOwn(itemInfo,id));
-    const kinds=[...new Set(bag.map(([id])=>itemInfo[id][1]))];
+    const kinds=['Thường','Nhiệm vụ','Chứng cứ'];
     if(!kinds.includes(category))category='';
-    const visible=category?bag.filter(([id])=>itemInfo[id][1]===category):bag;
-    if(!visible.some(([id])=>id===selected))selected=visible[0]?.[0]??'';
+    const visible=category?bag.filter(([id])=>bagSection(id)===category):bag;
+    if(!visible.some(([id])=>id===selected))
+      selected=visible.some(([id])=>id===game.selectedItem)?game.selectedItem:visible[0]?.[0]??'';
+    const {used,limit}=game.inventorySlots;
     const [image,kind,desc,use]=itemInfo[selected]??[];
     const batteryFull=['battery','batteryPack'].includes(selected)&&game.state.battery>=100;
     const categories=['',...kinds].map((name,i)=>`<button type="button" aria-pressed="${name===category}" data-action="filter:${i}">${name||'Tất cả'}</button>`).join('');
-    show('inventory','Túi đồ',bag.length?`<nav class="ncx-item-filters" aria-label="Danh mục vật phẩm">${categories}</nav>
+    show('inventory','Túi đồ',`<p>Ngăn thường ${used}/${limit} ô · Ví ${VND(game.investigation.wallet)}</p><nav class="ncx-item-filters" aria-label="Danh mục vật phẩm">${categories}</nav>
       <div class="ncx-inventory"><div class="ncx-inventory-grid">${visible.map(([id,n])=>
       `<button type="button" aria-pressed="${id===selected}" data-action="select:${id}">${icon(itemInfo[id][0])}<span>${itemName(id)}</span><small>×${n}</small></button>`).join('')}</div>
-      <section class="ncx-item-detail"><div class="ncx-item-art" aria-hidden="true">${icon(image)}</div><div class="ncx-item-description"><small>${kind} · ×${game.state.bag[selected]}</small><h3>${itemName(selected)}</h3><p>${desc}</p>
-      ${batteryFull?'<p>Đèn pin đang đầy.</p>':use?button(use,'use','check','primary'):''}<p data-item-feedback role="status" hidden></p></div></section></div>`:'<p>Túi đồ đang trống.</p>',action=>{
+      ${selected?`<section class="ncx-item-detail"><div class="ncx-item-art" aria-hidden="true">${icon(image)}</div><div class="ncx-item-description">
+      <small>${kind} · ×${game.state.bag[selected]}</small><h3>${itemName(selected)}</h3><p>${desc}</p>
+      ${batteryFull?'<p>Đèn pin đang đầy.</p>':use?button(use,'use','check','primary'):''}<p data-item-feedback role="status" hidden></p></div></section>`:'<p>Ngăn này đang trống.</p>'}</div>`,action=>{
         if(action.startsWith('filter:')){category=['',...kinds][Number(action.slice(7))];renderInventory();return;}
-        if(action.startsWith('select:')){selected=action.slice(7);renderInventory();return;}
+        if(action.startsWith('select:')){selected=action.slice(7);game.selectItem(selected);renderInventory();return;}
         if(action==='use'){
           if(game.useItem(selected)){close();return;}
           const feedback=modal.content.querySelector('[data-item-feedback]');
@@ -218,6 +278,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
       <input type="range" aria-label="Giờ trong game" min="0" max="1439" value="${minutes}"></label>
       <label class="ncx-field">Chu kỳ tự động <input type="checkbox" name="cycle" ${exploration.cycling?'checked':''}></label>
       <label class="ncx-field">Tốc độ <select name="speed">${[.5,1,2,4].map(n=>`<option ${n===exploration.speed?'selected':''} value="${n}">${n}×</option>`).join('')}</select></label>
+      <label class="ncx-field">Nguồn điện <select name="power">${[['normal','Bình thường'],['partial','Mất điện Nhà A'],['blackout','Mất điện toàn trường']].map(([id,label])=>`<option value="${id}" ${id===exploration.power?'selected':''}>${label}</option>`).join('')}</select></label>
       ${button('Trở lại tham quan','resume','play','primary')}</div>`,action=>{
         if(action==='resume'){close();return;}
         exploration.setCycle(false);exploration.setTime(Number(action));timePanel();
@@ -230,6 +291,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
         changeText(modal.content.querySelector('output'),clockLabel(Number(input.value)));
       }else if(input.name==='cycle')exploration.setCycle(input.checked);
       else if(input.name==='speed')exploration.setSpeed(Number(input.value));
+      else if(input.name==='power')exploration.setPower(input.value);
     };
   }
   function renderMap(){
@@ -277,13 +339,37 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
       if(delta){e.preventDefault();full.pan(...delta);}
     };
   }
+  const tutorialCard=document.createElement('aside');
+  tutorialCard.className='ncx-context-tutorial';
+  tutorialCard.setAttribute('role','status');
+  tutorialCard.hidden=true;
+  root.append(tutorialCard);
+  let tutorialUntil=0,tutorialCheckAt=0;
+  function tutorial(time){
+    tutorialCard.hidden=!settings.tutorials||time>=tutorialUntil||Boolean(screen);
+    if(!settings.tutorials||screen||!game.active||time<tutorialUntil||time<tutorialCheckAt)return;
+    tutorialCheckAt=time+.8;
+    const seen=seenTutorials(),data=game.state;
+    const topic=Object.entries({drill:!!data.drill,teacher:game.inTeacherQuiz||game.detentionSeconds>0,
+      power:!map.power.online,hide:game.hiding,sprint:walker.sprinting,
+      light:!!data.read.flashlightFound,evidence:Object.keys(data.investigation.evidence).length>0,
+      puzzle:game.inPuzzle,
+      items:Object.keys(data.bag).length>0,move:true}).find(([id,show])=>show&&!seen.has(id));
+    if(!topic)return;
+    const [id,title,description]=tutorialTopics(settings.device).find(([id])=>id===topic[0]);
+    tutorialCard.replaceChildren();
+    const heading=document.createElement('strong');heading.textContent=title;
+    tutorialCard.append(heading,document.createTextNode(description));
+    tutorialUntil=time+7;tutorialCard.hidden=false;
+    markTutorial(seen,id);
+  }
   function update(time,fps){
     if(time-lastUpdate<.16)return;
     lastUpdate=time;
     const floor=floorFor(rooms,walker.position);
     const threat=game?.pursuitMarker;
     mini.update(walker.position,walker.yaw,game?.state.ending?null:game?.goal?.position,floor,threat);
-    query('.ncx-minimap').classList.toggle('under-pursuit',Boolean(threat));
+    query('.ncx-minimap').classList.toggle('under-pursuit',Boolean(threat&&game.chasing));
     changeText(query('[data-floor]'),'Tầng '+floor);
     if(exploration){
       const p=walker.position;
@@ -298,24 +384,37 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
       updateFps(time,fps);
       return;
     }
+    tutorial(time);
+    const countdown=query('.ncx-detained');
+    const remaining=game.detentionSeconds;
+    countdown.hidden=!remaining;
+    if(remaining)changeText(countdown,'Giữ lại · '+remaining+' giây');
     const awareness=query('.ncx-awareness');
     awareness.value=game.awareness;
     awareness.hidden=awareness.value===0;
     changeText(query('[data-objective]'),document.querySelector('#game-objective').textContent);
-    if(missionPhase!==game.state.phase){
-      missionPhase=game.state.phase;
+    if(missionPhase!==game.chapter){
+      missionPhase=game.chapter;
       const card=query('.ncx-mission');
       if(!settings.reduced&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         card.animate([{transform:'translateY(-5px)',opacity:.4},{transform:'translateY(0)',opacity:1}],{duration:230,easing:'ease-out'});
     }
-    changeText(query('[data-guidance]'),settings.hints?document.querySelector('#game-direction').textContent:'');
-    changeText(query('.ncx-battery:not(.ncx-stamina) span'),Math.ceil(game.state.battery)+'%');
-    query('.ncx-battery:not(.ncx-stamina) progress').value=game.state.battery;
+    const hint=settings.hints?document.querySelector('#game-direction').textContent:'';
+    root.classList.toggle('ncx-chased',Boolean(threat&&game.chasing));
+    changeText(query('.ncx-wallet span'),VND(game.state.investigation.wallet));
+    changeText(query('[data-guidance]'),[hint,threat?(game.chasing?'Nam đang truy đuổi':'Nam ở gần'):game.alert>=3?'Nam · '+game.alert+'/5 · '+game.alertLabel:''].filter(Boolean).join(' · '));
+    const batteryHud=query('.ncx-battery:not(.ncx-stamina)');
+    changeText(batteryHud.querySelector('span'),game.batterySwapLeft?'Thay pin · '+game.batterySwapLeft.toFixed(1)+'s'
+      :isFlashOn()&&game.reserveLight?'Đèn dự phòng':Math.ceil(game.state.battery)+'%');
+    batteryHud.querySelector('progress').value=game.state.battery;
+    batteryHud.dataset.state=game.state.battery<10?'low':'ready';
     const stamina=query('.ncx-stamina');
     stamina.querySelector('progress').value=walker.stamina;
     changeText(stamina.querySelector('span'),walker.exhausted?'Kiệt sức':Math.ceil(walker.stamina)+'%');
     stamina.dataset.state=walker.exhausted?'exhausted':walker.stamina<25?'low':walker.sprinting?'running':walker.stamina<100?'recovering':'ready';
-    query('[data-round="run"]').classList.toggle('exhausted',walker.exhausted);
+    const runControl=query('[data-round="run"]');
+    runControl.classList.toggle('exhausted',walker.exhausted);
+    if(settings.sprint==='toggle')paintRound(runControl,walker.runRequested?'active':'normal');
     root.classList.toggle('ncx-hiding',game.hiding);
     showInteraction(game.hiding||walker.blocked?game.prompt:game.stationPrompt||albums?.nearby()?.title||game.prompt);
     paintRound(query('[data-round="flashlight"]'),isFlashOn()?'active':game.canFlash()?'normal':'disabled');
@@ -327,11 +426,11 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
       changeText(toast,toast.hidden?'':status);
     }
     updateFps(time,fps);
-    const quick=query('.ncx-quick'),keys=['battery','batteryPack','banana','cleaner','speaker','alarmBeacon','voltageMeter'].filter(id=>game.state.bag[id]>0);
-    const sig=selected+'|'+keys.map(id=>id+':'+game.state.bag[id]).join(',');
+    const quick=query('.ncx-quick'),keys=quickOrder.filter(id=>game.state.bag[id]>0);
+    const sig=game.selectedItem+'|'+keys.map(id=>id+':'+game.state.bag[id]).join(',');
     if(quick.dataset.sig!==sig){
       quick.dataset.sig=sig;
-      quick.innerHTML=keys.map(id=>`<button class="ncx-icon-button" type="button" data-action="item:${id}" aria-label="${itemName(id)} × ${game.state.bag[id]}" aria-pressed="${id===selected}">${icon(itemInfo[id][0])}<small aria-hidden="true">${game.state.bag[id]}</small></button>`).join('');
+      quick.innerHTML=keys.map(id=>`<button class="ncx-icon-button" type="button" data-action="item:${id}" aria-label="${itemName(id)} × ${game.state.bag[id]}" aria-pressed="${id===game.selectedItem}">${icon(itemInfo[id][0])}<small aria-hidden="true">${game.state.bag[id]}</small></button>`).join('');
     }
     if((game.modal||screen)&&(joy!==null||runPointer!==null))inputReset();
   }
@@ -346,6 +445,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     query('.ncx-reticle').classList.toggle('ready',Boolean(label));
     prompt.hidden=!label;
     action.setAttribute('aria-disabled',String(!label));
+    action.hidden=!label;
     changeText(prompt.querySelector('span'),(deviceFor(settings.device)==='pc'?'E · ':'')+label);
   }
   function updateFps(time,fps){
@@ -367,7 +467,7 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     const x=len?dx/len*strength:0,z=len?dz/len*strength:0;
     walker.steer(x,z);thumb.style.transform=`translate(${x*radius}px,${z*radius}px)`;
   }
-  base.onpointerdown=e=>{if(joy!==null||walker.blocked)return;joy=e.pointerId;base.classList.add('held');base.setPointerCapture(joy);steer(e);};
+  base.onpointerdown=e=>{if(e.button!==0||joy!==null||walker.blocked)return;joy=e.pointerId;base.classList.add('held');base.setPointerCapture(joy);steer(e);};
   base.onpointermove=steer;
   base.onpointerup=base.onpointercancel=base.onlostpointercapture=e=>{
     if(e.pointerId!==joy)return;
@@ -375,12 +475,14 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
   };
   const run=query('[data-round="run"]');
   run.onpointerdown=e=>{
-    if(walker.blocked||runPointer!==null)return;
-    runPointer=e.pointerId;run.setPointerCapture(runPointer);paintRound(run,'pressed');walker.sprint(true);
+    if(e.button!==0||walker.blocked||runPointer!==null)return;
+    runPointer=e.pointerId;run.setPointerCapture(runPointer);walker.sprint(true);
+    paintRound(run,settings.sprint==='toggle'?(walker.runRequested?'active':'normal'):'pressed');
   };
   run.onpointerup=run.onpointercancel=run.onlostpointercapture=e=>{
     if(runPointer!==e.pointerId)return;
-    runPointer=null;walker.sprint(false);paintRound(run,'normal');
+    runPointer=null;walker.sprint(false);
+    if(settings.sprint!=='toggle')paintRound(run,'normal');
   };
   root.addEventListener('click',e=>{
     if(e.target.closest('dialog')||walker.blocked&&!e.target.closest('[data-action="pause"],[data-action="interact"],[data-round="interact"]'))return;
@@ -390,8 +492,18 @@ export function attachGameUI({game,exploration,albums,walker,map,layout,visualSe
     else if(exploration&&id==='restore-hud')photo(false);
     else if(id==='flashlight')setFlash(!isFlashOn());
     else if(id==='interact')walker.openDoor();
-    else if(id?.startsWith('item:')){selected=id.slice(5);category='';panel('inventory');}
+    else if(id?.startsWith('item:')){selected=id.slice(5);game.selectItem(selected);category='';panel('inventory');}
     else if(id)panel(id);
+  });
+  if(game)addEventListener('keydown',event=>{
+    if(!game.active||screen||game.modal||walker.blocked||event.altKey||event.ctrlKey||event.metaKey||event.repeat
+        ||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target?.tagName??''))return;
+    if(!/^Digit[1-9]$/.test(event.code))return;
+    const id=quickOrder.filter(item=>game.state.bag[item]>0)[Number(event.code.slice(5))-1];
+    if(!id)return;
+    event.preventDefault();
+    if(game.selectedItem===id)game.useItem(id);
+    else game.selectItem(id);
   });
   canvas?.setAttribute('tabindex','-1');
   addEventListener('blur',inputReset);

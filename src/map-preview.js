@@ -682,6 +682,7 @@ async function preview(){
   }
   let lightCell=-1,lightMode=-1,lightChunks=-1,lightBand=-1,lightPower=-1;
   const lampPosition=new T.Vector3(),lastLampView=new T.Vector3(Infinity,Infinity,Infinity);
+  const nearestLamps=Array(6),lampDistances=new Float64Array(6);
   function budgetLights(){
     const p=camera.position,cell=cellOf(p.x,p.z),band=Math.floor(p.y/2);
     const cheap=graphics?.quality==='low';
@@ -691,16 +692,22 @@ async function preview(){
     if(cell===lightCell&&lightMode===mapLightRevision&&lightPower===map.power.revision&&revision===lightChunks&&band===lightBand&&budget===budgetLights.previous&&lastLampView.distanceToSquared(p)<4)return;
     lightCell=cell;lightMode=mapLightRevision;lightPower=map.power.revision;lightChunks=revision;lightBand=band;budgetLights.previous=budget;
     lastLampView.copy(p);
-    const lamps=[];
+    nearestLamps.fill(null);lampDistances.fill(Infinity);
     for(const lamp of map.getLocalLights()){
       lamp.visible=false;
       if(lamp.intensity<=.03)continue;
       lamp.getWorldPosition(lampPosition);
       const gap=lampPosition.distanceToSquared(p);
-      if(gap<2500&&Math.abs(lampPosition.y-p.y)<3.3)lamps.push({lamp,gap});
+      if(gap>=2500||Math.abs(lampPosition.y-p.y)>=3.3||gap>=lampDistances[budget-1])continue;
+      let slot=budget-1;
+      while(slot>0&&gap<lampDistances[slot-1]){
+        nearestLamps[slot]=nearestLamps[slot-1];
+        lampDistances[slot]=lampDistances[slot-1];
+        slot--;
+      }
+      nearestLamps[slot]=lamp;lampDistances[slot]=gap;
     }
-    lamps.sort((a,b)=>a.gap-b.gap);
-    for(let i=0;i<Math.min(budget,lamps.length);i++)lamps[i].lamp.visible=true;
+    for(let i=0;i<budget&&nearestLamps[i];i++)nearestLamps[i].visible=true;
   }
   const rainPoints=new Float32Array(96*6);
   const rainGeometry=new T.BufferGeometry();

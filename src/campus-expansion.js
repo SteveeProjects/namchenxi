@@ -101,10 +101,10 @@ function sideGate(c,roof){
   roof.box('wood-dark',[x,3.202,z],[1.32,.053,6.37]);
   roof.hip('roof',x,z,1.45,6.55,3.22,3.82,.35);
   c.nav('gate.side.portal',[68.29,0,z],'portal');
-  c.nav('gate.side.exit',[69.99,0,z],'portal');
+  c.nav('gate.side.exit',[69.74,0,z],'portal');
   c.link('gate.side.portal','gate.side.exit','door',{doorId:'gate.side.leaf.-1'});
   
-  c.anchor('gate.side.exit.anchor','exit',[69.99,0,z],{rotationY:Math.PI/2});
+  c.anchor('gate.side.exit.anchor','exit',[69.74,0,z],{rotationY:Math.PI/2});
   c.portal({id:'portal.gate.side',node:'gate.side.portal',width:5.22,height:2.71,kind:'exit'});
 }
 

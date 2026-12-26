@@ -13,7 +13,9 @@ vec3 pointAt(vec2 uv){
 }
 void main(){
  vec3 p=pointAt(v);
+ #ifdef OCCLUSION
  vec3 normal=normalize(cross(dFdx(p),dFdy(p)));
+ #endif
  float ao=0.;
  vec3 glow=vec3(0.);
  if(-p.z<48.){
@@ -47,7 +49,22 @@ float zAt(vec2 u){
 void main(){
  vec3 c=texture2D(colorMap,v).rgb;
  float z=zAt(v);
- vec4 sum=texture2D(features,v);
+ #ifdef EDGE_AA
+   // Only soften contrast edges. Preserve depth boundaries in the AO resolve below.
+   float center=dot(c,vec3(.2126,.7152,.0722));
+   vec3 a=texture2D(colorMap,v+vec2(pixel.x,0.)).rgb;
+   vec3 b=texture2D(colorMap,v-vec2(pixel.x,0.)).rgb;
+   vec3 d=texture2D(colorMap,v+vec2(0.,pixel.y)).rgb;
+   vec3 e=texture2D(colorMap,v-vec2(0.,pixel.y)).rgb;
+   vec3 luma=vec3(.2126,.7152,.0722);
+   vec2 edge=vec2(abs(dot(a-b,luma)),abs(dot(d-e,luma)));
+   float blend=smoothstep(.07,.35,max(edge.x,edge.y))/4.;
+   vec3 pair=edge.x>edge.y?(a+b)*.5:(d+e)*.5;
+   if(abs(dot(pair,luma)-center)>.018)c=mix(c,pair,blend);
+ #endif
+ vec4 sum=vec4(0.);
+ if(z<49.){
+ sum=texture2D(features,v);
  float weight=1.;
  for(int i=0;i<FILTERS;i++){
    float a=float(i)*6.2831853/float(FILTERS);
@@ -57,6 +74,7 @@ void main(){
    weight+=w;
  }
  sum/=weight;
+ }
  gl_FragColor=vec4(c*(1.-sum.a)+sum.rgb*.16,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -70,6 +88,7 @@ function buffers(ultra,ao,bloom){
    inverseProjection:{value:null},pixel:{value:new T.Vector2()}};
  const defines={TAPS:ultra?12:6,FILTERS:ultra?8:4};
  if(ao)defines.OCCLUSION=1;
+ if(ultra)defines.EDGE_AA=1;
  if(bloom)defines.GLOW=1;
  const shader=fragmentShader=>new T.ShaderMaterial({defines,uniforms,vertexShader,fragmentShader,depthTest:false,depthWrite:false});
  const first=shader(gather),final=shader(resolve);
@@ -143,7 +162,10 @@ export function campusEffects(renderer,query){
    if(!fx){renderer.render(scene,camera);return;}
    renderer.getDrawingBufferSize(size);
    const {main,half,uniforms,quad,first,final}=fx;
-   main.setSize(size.x,size.y);half.setSize(Math.max(1,size.x>>1),Math.max(1,size.y>>1));
+   if(main.width!==size.x||main.height!==size.y){
+     main.setSize(size.x,size.y);
+     half.setSize(Math.max(1,size.x>>1),Math.max(1,size.y>>1));
+   }
    uniforms.inverseProjection.value=camera.projectionMatrixInverse;
    uniforms.pixel.value.set(1/size.x,1/size.y);
    renderer.setRenderTarget(main);renderer.render(scene,camera);

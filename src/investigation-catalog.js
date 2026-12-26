@@ -63,9 +63,37 @@ export const puzzles=[
     cards(['Đổi lịch có thông báo','Khung được chuyển theo biên bản','Bản dựng là chứng cứ gốc','CCTV đúng mốc kiểm kê'],[0,1,3],'Chọn các kết luận được hồ sơ đối chiếu. Bản dựng trong buổi tập không được coi là dữ liệu gốc.'),
   ],{requires:['E33','E34','E35','E36']}),
   make('P46','Bảng đèn sân thể chất','sports',board('lights','Bật cả chín đèn. Mỗi nút đảo đèn của chính nó và bốn ô kề cạnh.')),
-  make('P47','Lịch bàn giao đạo cụ','building.hall',pattern('schedule',
+  make('P47','Lịch bàn giao đạo cụ','building.hall',{...pattern('schedule',
     ['Giá vẽ','Hộp ảnh','Cuộn phông','Khay nhãn','Bảng lịch'],
-    'Sắp thứ tự bàn giao từ sớm đến muộn theo các ghi chú còn lại.')),
+    'Sắp thứ tự bàn giao từ sớm đến muộn theo các ghi chú còn lại.'),indirect:true}),
+  make('P48','Mã ca trực thư viện','building.library',[
+    {...pattern('schedule',['Mượn sổ','Chụp nhãn','Đổi ca','Kiểm kê','Giao sổ','Niêm phong'],'Dựng lại ca trực từ những ghi chú bị xáo.'),indirect:true},
+    code(['Thẻ ca đầu','Thẻ ca giữa','Thẻ ca cuối'],'reverse'),
+  ],{phase:2,requires:['E07']}),
+  make('P49','Đối chiếu biên bản lưu trữ','building.admin3.L2',[
+    cards(['Bản có dấu CK-31 và giờ nhận','Bản đề mục CK-31 thiếu giờ','Bản tổng duyệt có giờ nhưng thiếu dấu','Phiếu kèm có mã CK-31 và giờ giao'],[0,3],
+      'Chọn hai giấy tờ có đủ mã CK-31 và mốc bàn giao.'),
+    {...pattern('schedule',['Nhận thẻ','So dấu','Kiểm số trang','Ghép phiếu','Kiểm giờ','Niêm phong'],'Xếp lại chuỗi xác minh theo hồ sơ ca trực.'),indirect:true},
+  ],{after:'P48',note:'Phiếu nhận và phiếu giao xác nhận hồ sơ từng được lưu với mã CK-31. Bản thiếu giờ chỉ là tài liệu tổng duyệt.'}),
+  make('P50','Tín hiệu đường chuyển đồ','sports',[
+    board('lights','Bật toàn bộ bảng chỉ đường. Mỗi công tắc đổi trạng thái đèn đó và đèn sát cạnh.'),
+    {...pattern('schedule',['Kiện gỗ','Giá trưng bày','Hộp ảnh','Mô hình sân','Bục tròn','Khung kép'],'Dựng lại thứ tự chuyển đồ từ các ghi chú trên kiện.'),indirect:true},
+  ],{phase:2}),
+  make('P51','Dấu bàn giao bên hồ','pond',[
+    board('route','Dẫn móc qua tuyến đánh dấu để lấy tấm nhãn của chuyến giao cuối.'),
+    code(['Mép nhãn trên','Góc nhãn','Mép nhãn dưới'],'reverse'),
+  ],{after:'P50',note:'Tấm nhãn bên hồ khớp chuyến giao mô hình đã ghi ở sân thể chất.'}),
+  make('P52','Bộ nguồn bàn trình chiếu','building.lab.L2',[
+    {type:'balance',labels:['A · Quạt','B · Chiếu','C · Đèn','D · Đọc','E · Âm','F · Dự phòng'],weights:[1,2,4,8,16,32],
+      prompt:'Thử nguồn phụ của bàn trình chiếu. Chọn số nhánh và tổng tải theo phiếu.'},
+    code(['Cầu A','Cầu B','Cầu C'],'sorted'),
+  ],{phase:3}),
+  make('P53','Khung màn chiếu lưu động','building.hall',[
+    {...pattern('schedule',['Lấy cuộn','So bìa','Dựng khung','Căn hình','Đọc tem','Ghi giờ'],'Dùng các ghi chú còn lại để dựng quy trình kiểm tra màn chiếu.'),indirect:true},
+    cards(['Khung ghi rõ lần chạy thử','Ảnh có tem bàn giao bản gốc','Tệp có giờ kiểm kê và mã nhận','Ảnh không rõ nguồn'],[1,2],
+      'Giữ bản có tem bàn giao hoặc có đủ giờ kiểm kê và mã nhận.'),
+  ],{after:'P52',note:'Bàn trình chiếu giữ được tem bàn giao và mốc giờ kiểm kê của hai tư liệu có nguồn rõ ràng.'}),
+
 ];
 
 const evidenceRows=[

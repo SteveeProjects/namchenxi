@@ -4,7 +4,7 @@ import {attachInvestigationSites} from './investigation-sites.js';
 import {armCooldown,attempt,canCarry,cooldown,createInvestigation,credit,products,productStatus,purchase,refreshMarket,stockInterval,usedSlots,VND} from './investigation-state.js';
 import {PowerMode,exteriorGrid} from './power-manager.js';
 import {batteryDrain,batterySwapTime,flashlightProfile} from './power-lighting.js';
-import {alertTone,configureAudio,effect,pauseMusic,resetVoices,setMusicScene,spatialPlacement,stopVoice,stopWorldLoops,tone as sound,vehicleSound,voice} from './audio.js';
+import {alertTone,configureAudio,effect,pauseMusic,prepareDrillVoice,resetVoices,scheduleDrillVoice,setMusicScene,spatialPlacement,stopVoice,stopWorldLoops,tone as sound,vehicleSound,voice} from './audio.js';
 import {createCharacterContactShadows,tuneCharacterMaterials} from './character-rendering.js';
 import {hears} from './npc-vision.js';
 import {createDetentionController,DETENTION_ACTIVE,QUIZ_ACTIVE} from './detention.js';
@@ -31,7 +31,7 @@ const FORM='ncx-v59-nam-look';
 const read=k=>{try{return localStorage.getItem(k);}catch{return null;}};
 const store=(k,value)=>{try{localStorage.setItem(k,value);}catch{}};
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-const voiceRanges={nam:32,thao:28,huong:28,dang:33,thinh:23,guard:25};
+const voiceRanges={nam:32,thao:28,huong:28,dang:33,thinh:23,guard:25,quang:27};
 const dialogueNPCs=new Set(['meet','thinh','thao','huong','guard']);
 const deployables={banana:['Banana_Peel',.075,75],cleaner:['Wet_Floor_Mesh',.032,75],
   speaker:['Portable_Bluetooth_Speaker',.16,23],alarmBeacon:['Electrical_Switch',.12,12]};
@@ -227,6 +227,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     lock:(id,locked)=>map.setDetentionDoorLocked(id,locked),
     onRelease(run){
       beginRelease();
+      if(run.teacher==='huong')speak('huong','release',{local:true});
       sound(780,.18,.09);
       if(run.room){
         const exit=map.getDoor(detentionRooms[run.room]?.door);
@@ -376,7 +377,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     return spatialPlacement(p,walker.yaw,source,range,obscured);
   }
   function speak(character,trigger,{local=false,valid}={}){
-    const getPosition=()=>({nam,thao,huong,dang,thinh,guard})[character].position;
+    const getPosition=()=>({nam,thao,huong,dang,thinh,guard,quang})[character].position;
     const spatial=local?undefined:()=>positionSound(getPosition(),voiceRanges[character]);
     if(trigger==='detect'||trigger==='warn')alertTone(spatial?.());
     void voice(character,trigger,{spatial,valid:()=>active&&(trigger==='catch'||!state.ending)&&!overlay&&(!valid||valid())});
@@ -866,7 +867,10 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     panel('Cô Hương · Kiểm tra tiếng Anh',question,answers.map((label,i)=>[label,()=>{
       sound(i===correct?690:224,.16,.11);
       if(i===correct)englishScore++;
-      if(++englishIndex<literatureLength){englishQuiz(i===correct?'Đúng rồi.':'Chưa đúng · cộng 3 giây.');save();return;}
+      if(++englishIndex<literatureLength){
+        speak('huong',i===correct?'correct':'wrong',{local:true,valid:()=>englishActive});
+        englishQuiz(i===correct?'Đúng rồi.':'Chưa đúng · cộng 3 giây.');save();return;
+      }
       englishActive=false;
       const economy=state.investigation;
       let reward=null;
@@ -878,6 +882,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
       }
       investigation.bridge('english');
       teacherDetention.complete(literatureLength-englishScore,reward);
+      if(reward)speak('huong','reward',{local:true});
       if(teacherDetention.holding)notifyNam(teacherDetention.current.room);
       close();
       toast('Tiếng Anh · Đúng '+englishScore+'/5. Cô Hương đã báo vị trí cho Nam.'+(reward?' Nhận '+(reward==='cash'?VND(12000):items[reward])+'.':''));
@@ -891,6 +896,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     if(modal||overlay||hidden||pursuing()||teacherDetention.holding||state.drill)return;
     quangAttemptAt=elapsed+quangCooldown;
     quang.pursuit=null;
+    speak('quang','catch',{local:true});
     state.drill={...makeDrill(),pose:{...walker.position,angle:walker.yaw}};
     sound(510,.18,.10,'sfx',positionSound(quang.position,18));
     drillGesture="instruction";drillGestureAt=performance.now()+1800;
@@ -904,10 +910,12 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     notifyNam(routes.nearestVisible(walker.position));
     close();
     sound(880,.23,.09);
+    speak('quang','finish',{local:true});
     toast('Đã xong điều lệnh. Thầy Quang đã báo vị trí cho Nam.');
     save();
   }
   function openDrill(){
+    prepareDrillVoice();
     const run=state.drill;
     if(run.index>=run.sequence.length){finishDrill();return;}
     if(run.sequence[run.index-1]==='sit')walker.playDrillPose({height:-.48,duration:200});
@@ -917,8 +925,11 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     (document.querySelector('.ncx-hud-bottom')??document.body).prepend(host);
     document.body.classList.add('drilling');
     stopDrillUI=mountDrill({host,run,sound,timingBonus:difficulty.timingBonus,onChange:save,onDone:finishDrill,
+      onPrompt:id=>speak('quang',id,{local:true,valid:()=>Boolean(state.drill)}),
+      scheduleCounts:scheduleDrillVoice,
       onBeat:()=>walker.playDrillPose({bob:.014,duration:170}),
       onAction:(id,correct)=>{
+        speak('quang',correct?'correct':'wrong',{local:true,valid:()=>Boolean(state.drill)});
         if(!correct){if(id==='march')walker.clearDrillPose();return;}
         const {turn}=commands[id];
         if(turn)walker.playDrillPose({turn,duration:id==='full'?600:420});
@@ -1459,7 +1470,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
     }else diversion=null;
     routes.agents=[nam,dang,thao,huong,guard,thinh,quang];
     const meetStation=stations.get('meet');
-    if(meetStation)meetStation.position={x:dang.position.x,y:dang.position.y,z:dang.position.z};
+    if(meetStation)meetStation.position=dang.position;
     applyLocks();setLighting('dusk');
     const legacyOutage=state.phase===4&&state.read.fullBlackout&&!state.director.active.blackout&&state.read.generatorLeft<=0;
     map.power.reset(legacyOutage?null:state.grid,legacyOutage||state.power);
@@ -1600,7 +1611,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
       const start=Math.floor(Math.random()*choices.length);
       for(let i=0;i<choices.length;i++){
         const {id}=choices[(start+i)%choices.length];
-        if(id===from||routes.path(from,id).length)return id;
+        if(id!==from&&routes.path(from,id).length)return id;
       }
       return null;
     }
@@ -1788,6 +1799,7 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
       }
       const moved=!sees&&namLead?.intercept&&interception&&goal===namLead
         ?routes.move(nam,interception.id,difficulty.chase,dt)
+        :namLead?.searchNode&&goal===namLead?routes.move(nam,namLead.searchNode,npcTuning.nam.walk,dt)
         :routes.chase(nam,goal,chasing?difficulty.chase:npcTuning.nam.walk,dt,{stop:sees?difficulty.catchReach-.32:.45});
       if(sees&&!moved&&lastSeen)routes.face(nam,lastSeen.x-n.x,lastSeen.z-n.z,dt);
       const freshSight=namLead?.visibleAt!==undefined&&elapsed-namLead.visibleAt<.25;
@@ -1798,25 +1810,17 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
         previewActor(namVisual,nam,false,dt,false,'search');
         return false;
       }
-      if(!sees&&!freshSight&&namLead&&distance(n,namLead)<1.3&&Math.abs(n.y-namLead.y)<.7){
-        const from=routes.nearestVisible(n),previous=namLead;
-        const candidates=routes.nearbyNodes(previous,2.1,6+tier,.65).slice(0,6+tier);
-        if(previous.course){
-          const {x,z}=previous.course,speed=Math.hypot(x,z)||1;
-          const score=({id,d})=>{
-            const point=routes.nodes.get(id);
-            return d-.75*((point.x-previous.x)*x+(point.z-previous.z)*z)/speed;
-          };
-          candidates.sort((a,b)=>score(a)-score(b));
-        }
-        const weighted=candidates.map((candidate,index)=>({candidate,score:index-Math.random()*2.15}));
-        weighted.sort((a,b)=>a.score-b.score);
-        const search=weighted.map(entry=>entry.candidate).find(({id})=>id!==from&&!previous.visited?.includes(id)
-          &&!nam.recentSearch?.includes(id)&&routes.path(from,id).length);
-        if(search&&(previous.visited?.length??0)<(previous.noise?2:4+tier)){
-          nam.recentSearch=[...(nam.recentSearch??[]),from,search.id].slice(-8);
-          namLead={...routes.point(search.id),until:previous.until,visited:[...(previous.visited??[]),search.id],noise:previous.noise,course:previous.course};
+      const stalled=namLead?.searchNode&&nam.goal===namLead.searchNode&&nam.failed&&elapsed>=(namLead.checkAt??Infinity);
+      if(!sees&&!freshSight&&namLead&&(stalled||distance(n,namLead)<1.3&&Math.abs(n.y-namLead.y)<.7)){
+        const previous=namLead;
+        const search=(previous.visited?.length??0)<(previous.noise?2:4+tier)
+          ?strategy.searchExit(nam,previous,tier,nam.recentSearch):null;
+        if(search){
+          nam.recentSearch=[...(nam.recentSearch??[]),search].slice(-8);
+          namLead={...routes.point(search),until:previous.until,visited:[...(previous.visited??[]),search],
+            noise:previous.noise,course:previous.course,searchNode:search,checkAt:elapsed+1.6};
         }else if(previous.noise){namLead=null;lastSeen=null;remember=0;nam.returning=true;}
+        else if(stalled){namLead=null;lastSeen=null;remember=0;nam.returning=true;}
         else previous.scanning=true;
       }
       ai=inspecting?'Kiểm tra tủ':interception&&namLead?.intercept?'Đón đầu':chasing?'Truy đuổi':investigating?'Điều tra tiếng động':searching?'Tìm kiếm':nam.returning?'Quay lại tuần tra':'Tuần tra';
@@ -1934,14 +1938,21 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
         previewActor(dangVisual,dang,moving,dt,moving&&dang.speed>4.1);return;
       }
       if(dangWait>0){dangWait=Math.max(0,dangWait-dt);previewActor(dangVisual,dang,false,dt);return;}
-      if(!dangGoal||elapsed>=dangGoalAt||distance(dang.position,routes.point(dangGoal))<1.15){
-        const anchor=state.phase<2?routes.point(cast.dang):p;
-        dangGoal=pickNodeNear(dang,state.phase<2?1.5:4,state.phase<2?9:16,anchor);
-        dangGoalAt=elapsed+12;
+      if(elapsed>=dangGoalAt||dangGoal&&distance(dang.position,routes.point(dangGoal))<1.1){
+        const home=routes.point(cast.dang);
+        // A player deep inside a room may have no reachable nearby patrol nodes.
+        const local=state.phase>=2?pickNodeNear(dang,4,16,p,1.2):null;
+        dangGoal=local??pickNodeNear(dang,1.5,16,home,1.2)
+          ??pickNodeNear(dang,1.5,24,dang.position,1.2);
+        dangGoalAt=elapsed+(dangGoal?12:1.5);
       }
       if(!dangGoal){previewActor(dangVisual,dang,false,dt);return;}
       const follow=routes.move(dang,dangGoal,2.35,dt);
-      if(distance(dang.position,routes.point(dangGoal))<1.1){dangGoal=null;dangWait=1.8+Math.random()*3.2;}
+      if(distance(dang.position,routes.point(dangGoal))<1.1){
+        dangGoal=null;dangGoalAt=elapsed;dangWait=1.8+Math.random()*3.2;
+      }else if(!follow&&dang.failed){
+        dangGoal=null;dangGoalAt=elapsed+1.1;
+      }
       previewActor(dangVisual,dang,follow,dt,false);
     }
     function sectorPatrol(agent,position,interval,range){
@@ -1991,11 +2002,11 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
         speak('huong','catch',{local:true});
         huongAttemptAt=elapsed+teacherRules.huong.cooldown;
         englishIndex=0;englishScore=0;quizAnswerReadyAt=0;englishDeck=newQuiz(state,'huong');englishActive=true;save();
-        caughtCutscene('Cô Hương gọi An','An vào lớp 11A3 để kiểm tra tiếng Anh.',()=>{showClassroom();englishQuiz();},huong.position);
+        caughtCutscene('Cô Hương gọi An','An vào lớp 11A3 để kiểm tra tiếng Anh.',()=>{showClassroom();englishQuiz();speak('huong','quiz',{local:true,valid:()=>englishActive});},huong.position);
         return true;
       }
       if(sees&&agent.sightObservedAt===elapsed&&!agent.encounterRolled){
-        if(!isQuang&&!agent.pursuit)speak(id,'detect',{valid:()=>agent.sightConfirmed&&!hidden&&!caughtQuiz&&!englishActive});
+        if(!agent.pursuit)speak(id,'detect',{valid:()=>agent.sightConfirmed&&!hidden&&!caughtQuiz&&!englishActive});
         agent.pursuit={point:agent.sightPoint,until:elapsed+4};
       }
       if(enabled&&!hidden&&agent.pursuit?.until>elapsed){
@@ -2050,7 +2061,6 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
       }
       if(active&&!overlay&&!state.ending&&state.read.gridWait>0)state.read.gridWait=Math.max(0,state.read.gridWait-dt);
       if(active&&!overlay&&!modal&&!state.ending)tickBatterySwap(dt);
-      routes.speedScale=state.director.active.rain?.90:1;
       if(state.drill&&modal&&active&&quang){
         const p=walker.position,n=quang.position;
         routes.face(quang,p.x-n.x,p.z-n.z,dt);
@@ -2130,8 +2140,6 @@ export async function attachGame({map,scene,camera,walker,setLighting,setTime,se
       if(updateNam(dt,p)){updateHud();return;}
       setMusicScene(pursuing()?'chase':!map.power.online?'blackout':nam.sightLevel>0||namLead?'suspicious':'calm');
       updateDang(dt,p);
-      const meet=stations.get('meet');
-      if(meet)meet.position={x:dang.position.x,y:dang.position.y,z:dang.position.z};
       if(updateTeacher('thao',thao,thaoVisual,p,dt)||updateTeacher('huong',huong,huongVisual,p,dt)||updateTeacher('quang',quang,quangVisual,p,dt)){updateHud();return;}
       if(map.isDoorLocked(room.technical)&&Math.abs(guard.position.y-p.y)<.7&&distance(guard.position,p)<4
           &&distance(p,technicalEntrance)<6&&elapsed>=(guard.warnAt??0)&&routes.canSee(guard.position,p)){

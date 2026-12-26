@@ -232,9 +232,14 @@ export class CampusRoutes{
       const leaf={shape:'box',center:[x+Math.cos(angle)*w/2,y+h/2,z-Math.sin(angle)*w/2],
         size:[w,h,door.thickness],rotationEuler:[0,angle,0]};
       if(bodies.some(p=>this.surface.blocked(leaf,p.x,p.y,p.z)))return;
+      // NPC doors snap to their final angle. Let the opener stand in the swing arc,
+      // but never place the final collider through the opener's body.
+      if(i===12){
+        const p=agent.position;
+        if(this.surface.blocked(leaf,p.x,p.y,p.z))return;
+      }
     }
-    this.map.setDoorAngle(door.id,door.openYaw);
-    this.onDoorOpened?.(door);
+    if(this.map.setDoorAngle(door.id,door.openYaw))this.onDoorOpened?.(door);
   }
   routeDistances(from,excludedDoor){
     if(!this.links.has(from))return new Map();
@@ -413,8 +418,12 @@ export class CampusRoutes{
         agent.failed=nearestId!==goalId&&!path.length;
         agent.next=path;
         agent.refresh=agent.failed?1.1:.55;
-        if(nearestId&&(path.length||nearestId===goalId)&&flatDistance(p,this.nodes.get(nearestId))>.46)
-          agent.next.unshift({point:this.nodes.get(nearestId)});
+        if(nearestId){
+          const entry=this.nodes.get(nearestId);
+          const gap=flatDistance(p,entry);
+          if((path.length&&gap>.46)||(nearestId===goalId&&gap>=.10&&this.bodyClear(p,entry)))
+            agent.next.unshift({point:entry});
+        }
     }
     agent.smoothAt=(agent.smoothAt??0)-dt;
     // Remove waypoints that are already directly reachable (funnel smoothing).

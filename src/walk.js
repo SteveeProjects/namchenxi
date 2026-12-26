@@ -30,15 +30,43 @@ export function indexDoors(map){
     for(let row=Math.floor(lo/25);row<=Math.floor(hi/25);row++)
       for(let col=lo%25;col<=hi%25;col++)cells[row*25+col].push(door.id);
   }
+  const locker=map.getAnchor?.('A203.hide')?.position;
+  const lockerLo=locker?cellOf(locker[0]-1.5,locker[2]-1.5):-1;
+  const lockerHi=locker?cellOf(locker[0]+1.5,locker[2]+1.5):-1;
   const result=[];
   return (x,z)=>{
-    const ids=cells[cellOf(x,z)];
+    const cell=cellOf(x,z),ids=cells[cell];
     result.length=ids.length;
     for(let i=0;i<ids.length;i++)result[i]=map.getDoorProxy(ids[i]);
-    const leaf=map.getLockerProxy?.(x,z);
+    const row=Math.floor(cell/25),col=cell%25;
+    const nearLocker=locker&&row>=Math.floor(lockerLo/25)&&row<=Math.floor(lockerHi/25)&&col>=lockerLo%25&&col<=lockerHi%25;
+    const leaf=nearLocker?map.getLockerProxy?.(locker[0],locker[2]):locker?null:map.getLockerProxy?.(x,z);
     if(leaf)result.push(leaf);
     return result;
   };
+}
+
+function segmentHitsBox(from,to,box,enter,exit){
+  const [cx,cy,cz]=box.center;
+  const rotation=colliderRotation(box.rotationEuler);
+  const local=point=>{
+    const dx=point.x-cx,dy=point.y-cy,dz=point.z-cz;
+    const depth=dx*rotation.sy+dz*rotation.cy;
+    return [dx*rotation.cy-dz*rotation.sy,dy*rotation.cp+depth*rotation.sp,depth*rotation.cp-dy*rotation.sp];
+  };
+  const start=local(from),end=local(to);
+  for(let i=0;i<3;i++){
+    const half=box.size[i]/2+.016,delta=end[i]-start[i];
+    if(Math.abs(delta)<1e-8){
+      if(Math.abs(start[i])>half)return false;
+      continue;
+    }
+    const a=(-half-start[i])/delta,b=(half-start[i])/delta;
+    enter=Math.max(enter,Math.min(a,b));
+    exit=Math.min(exit,Math.max(a,b));
+    if(enter>exit)return false;
+  }
+  return true;
 }
 export class WalkSurface{
   constructor(solids,doors=()=>[]){
@@ -82,19 +110,17 @@ export class WalkSurface{
     return sideSquared+end*end<radiusSquared;
   }
   lineClear(from,to,ignore){
-    const d=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z);
-    for(let sample=.12;sample<d-.07;sample+=.19){
-      const t=sample/d,x=from.x+(to.x-from.x)*t,z=from.z+(to.z-from.z)*t;
-      const y=from.y+(to.y-from.y)*t;
-      const blocks=o=>{
-        if(o.shape!=='box'||o.kind==='floor'||o.id===ignore)return false;
-        const [cx,yCenter,cz]=o.center,[w,h,depth]=o.size,{cp,sp,cy,sy}=colliderRotation(o.rotationEuler);
-        const dx=x-cx,dz=z-cz,py=y-yCenter;
-        const lx=dx*cy-dz*sy,lz=dx*sy+dz*cy;
-        const localY=py*cp+lz*sp,sz=-py*sp+lz*cp;
-        return Math.abs(lx)<w/2+.016&&Math.abs(localY)<h/2+.016&&Math.abs(sz)<depth/2+.016;
-      };
-      if(this.cells[cellOf(x,z)].some(blocks)||this.doors(x,z).some(blocks))return false;
+    const distance=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z);
+    if(distance<.002)return true;
+    const lo=cellOf(Math.min(from.x,to.x),Math.min(from.z,to.z));
+    const hi=cellOf(Math.max(from.x,to.x),Math.max(from.z,to.z));
+    const inset=.001/distance;
+    const blocks=box=>box?.shape==='box'&&box.kind!=='floor'&&(ignore===undefined||box.id!==ignore)
+      &&segmentHitsBox(from,to,box,inset,1-inset);
+    for(let row=Math.floor(lo/25);row<=Math.floor(hi/25);row++){
+      for(let col=lo%25;col<=hi%25;col++){
+        if(this.cells[col+25*row].some(blocks)||this.doors(col*10-120,row*10-120).some(blocks))return false;
+      }
     }
     return true;
   }

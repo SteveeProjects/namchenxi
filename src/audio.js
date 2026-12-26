@@ -3,14 +3,19 @@ import {loadSettings} from '../ui/settings.js';
 const base=new URL('../assets/audio/',import.meta.url);
 const mixKeys={menu:'music',gameplay:'gameplayMusic',chase:'chaseMusic',voice:'voice',
   footsteps:'footsteps',environment:'environment',sfx:'sfx',ui:'uiSound'};
-const scenes={calm:['campus-score.mp3','gameplay',.77],suspicious:['pursuit-score.mp3','chase',.24],
-  chase:['pursuit-score.mp3','chase',.86],blackout:['blackout-bed.mp3','environment',.75],
+const scenes={calm:['campus-score.mp3','gameplay',.24],suspicious:['campus-score.mp3','gameplay',.27],
+  chase:['nam-chase-v59.mp3','chase',.24],blackout:['blackout-bed.mp3','environment',.75],
   ending:['closing-score.mp3','gameplay',.85]};
 const targets={};
-const npcVoiceGain=1.22;
+const npcVoiceGain=1.10;
+const drillCounts=[];
+const playingCounts=new Set();
 const buffers=new Map(),cooldowns=new Map(),voiceVariants=new Map(),vehicles=new Map();
 let config=loadSettings(),context,channels,menu,menuNode,menuGain,menuWanted=false,menuPlaying,fadeTimer,menuEnd=0,menuFadeDuration=0;
 let appPaused=false,worldReady=false,manifestPromise,currentVoice,pendingVoice,voiceEpoch=0,musicEpoch=0,music,scene='silence',paused=false;
+let playlist=[],menuIndex=-1,menuUserPaused=false,menuFixed=false,menuCommand=0;
+const decodedSizes=new Map();
+const decodedBudget=48*1024*1024;
 let decodedBytes=0,effects=0,lastUi=-Infinity,lastAlert=-Infinity,nextSpatial=0;
 const blocked=()=>appPaused||globalThis.document?.hidden;
 const level=name=>config[mixKeys[name]]/100;
@@ -28,11 +33,11 @@ function mix(){
   if(!context)return;
   targets.master=config.mute?0:config.master/100;
   gainValue(channels.master.gain,targets.master);
-  const duck=config.audioDucking&&(currentVoice?.source||context.currentTime<lastAlert+.6)? .43:1;
+  const duck=config.audioDucking&&(currentVoice?.source||playingCounts.size||context.currentTime<lastAlert+.6)? .40:1;
   for(const name of Object.keys(mixKeys)){
     const musicBus=['menu','gameplay','chase'].includes(name);
     targets[name]=level(name)*(musicBus?duck:1);
-    gainValue(channels[name].gain,targets[name]);
+    gainValue(channels[name].gain,targets[name],musicBus?(duck<1?.052:.21):.07);
   }
   if(music)gainValue(music.gain.gain,paused?music.target*.4:music.target,.16);
 }
@@ -52,17 +57,30 @@ function driver(){
   return context;
 }
 function decode(file){
-  if(!buffers.has(file)){
-    const job=fetch(new URL(file,base)).then(response=>{
-      if(!response.ok)throw Error('HTTP '+response.status+' · '+file);
-      return response.arrayBuffer();
-    }).then(bytes=>context.decodeAudioData(bytes)).then(buffer=>{
-      decodedBytes+=buffer.length*buffer.numberOfChannels*Float32Array.BYTES_PER_ELEMENT;
-      return buffer;
-    }).catch(error=>{buffers.delete(file);throw error;});
-    buffers.set(file,job);
+  const cached=buffers.get(file);
+  if(cached){
+    buffers.delete(file);
+    buffers.set(file,cached);
+    return cached;
   }
-  return buffers.get(file);
+  const job=fetch(new URL(file,base)).then(response=>{
+    if(!response.ok)throw Error('HTTP '+response.status+' · '+file);
+    return response.arrayBuffer();
+  }).then(bytes=>context.decodeAudioData(bytes)).then(buffer=>{
+    const size=buffer.length*buffer.numberOfChannels*Float32Array.BYTES_PER_ELEMENT;
+    decodedSizes.set(file,size);
+    decodedBytes+=size;
+    for(const candidate of buffers.keys()){
+      if(decodedBytes<=decodedBudget)break;
+      if(candidate===file||candidate===music?.file||!decodedSizes.has(candidate))continue;
+      decodedBytes-=decodedSizes.get(candidate);
+      decodedSizes.delete(candidate);
+      buffers.delete(candidate);
+    }
+    return buffer;
+  }).catch(error=>{buffers.delete(file);throw error;});
+  buffers.set(file,job);
+  return job;
 }
 
 function unlock(){
@@ -75,10 +93,14 @@ function unlock(){
 }
 
 function startLobby(){
-  if(!menuWanted||blocked()||config.mute||config.master===0||level('menu')===0)return Promise.resolve(false);
+  if(!menuWanted||menuUserPaused||menuIndex<0||blocked()||config.mute||config.master===0||level('menu')===0)return Promise.resolve(false);
   if(!menu){
-    menu=new Audio(new URL('lobby.mp3',base).href);
-    menu.loop=true;menu.preload='auto';
+    menu=new Audio(new URL(playlist[menuIndex].filePath,base).href);
+    menu.preload='auto';
+    menu.loop=menuFixed;
+    menu.addEventListener('ended',()=>{
+      if(menuWanted&&!menuEnd&&!menuUserPaused)void selectLobbyTrack(randomNext(),false);
+    });
   }
   try{
     const audio=driver();
@@ -91,22 +113,83 @@ function startLobby(){
     mix();
     if(menuPlaying)return menuPlaying;
     if(!menu.paused)return Promise.resolve(true);
-    const item=menu;
-    menuPlaying=Promise.resolve(item.play()).then(()=>!item.paused,()=>false).finally(()=>{menuPlaying=null;});
-    return menuPlaying;
+    const item=menu,job=Promise.resolve(item.play()).then(()=>!item.paused,()=>false);
+    menuPlaying=job;
+    void job.finally(()=>{if(menuPlaying===job)menuPlaying=null;});
+    return job;
   }catch{return Promise.resolve(false);}
 }
-export function lobbyMusic(){menuWanted=true;const playing=startLobby();unlock();return playing;}
+function randomNext(){
+  if(playlist.length<=1)return 0;
+  const pick=Math.floor(Math.random()*(playlist.length-(menuIndex>=0?1:0)));
+  return menuIndex>=0&&pick>=menuIndex?pick+1:pick;
+}
+function notifyLobby(){globalThis.dispatchEvent?.(new Event('ncx-lobby'));}
+
+export function lobbyStatus(){
+  return {tracks:playlist,index:menuIndex,paused:menuUserPaused||!menu||menu.paused,fixed:menuFixed};
+}
+export async function lobbyMusic(){
+  menuWanted=true;
+  unlock();
+  if(!playlist.length){
+    try{
+      const data=await manifest();
+      playlist=data.playlist?.length?data.playlist:[data.music].filter(Boolean);
+    }catch{return false;}
+  }
+  if(!menuWanted||!playlist.length)return false;
+  if(menuIndex<0)menuIndex=randomNext();
+  const playing=startLobby();
+  notifyLobby();
+  return playing.finally(notifyLobby);
+}
+export async function selectLobbyTrack(index,manual=true){
+  if(!Number.isInteger(index)||!playlist[index]||!menuWanted||menuEnd)return false;
+  const command=++menuCommand;
+  if(manual)menuUserPaused=false;
+  unlock();
+  menuIndex=index;
+  if(menu){
+    // Fade the outgoing track before swapping the single media source.
+    if(!menu.paused&&ready()&&menuGain){
+      gainValue(menuGain.gain,0,.030);
+      await new Promise(resolve=>setTimeout(resolve,105));
+    }
+    if(command!==menuCommand||!menuWanted||!menu)return false;
+    menuPlaying=null;
+    menu.src=new URL(playlist[index].filePath,base).href;
+    if(menuGain){
+      gainValue(menuGain.gain,0,.01);
+      gainValue(menuGain.gain,.88,.10);
+    }
+  }
+  const playing=startLobby();
+  notifyLobby();
+  return playing.finally(notifyLobby);
+}
+export function toggleLobby(){
+  if(menu&&!menu.paused&&!menuUserPaused){
+    menuUserPaused=true;menu.pause();notifyLobby();return;
+  }
+  menuUserPaused=false;
+  void lobbyMusic();
+}
+export function fixLobbyTrack(value){
+  menuFixed=Boolean(value);
+  if(menu)menu.loop=menuFixed;
+  notifyLobby();
+}
 function releaseMenu(){
   clearTimeout(fadeTimer);
   if(!menu)return;
   menu.pause();
   menu.removeAttribute('src');menu.load();
   menuNode?.disconnect();menuGain?.disconnect();
-  menu=null;menuNode=null;menuGain=null;menuEnd=0;
+  menu=null;menuNode=null;menuGain=null;menuPlaying=null;menuEnd=0;
 }
 export function stopLobby(duration=0){
-  menuWanted=false;
+  menuWanted=false;menuCommand++;
   if(!menu||menuEnd)return;
   if(!duration||menu.paused){releaseMenu();return;}
   menuFadeDuration=duration;
@@ -150,7 +233,7 @@ globalThis.addEventListener?.('ncx-app-paused',()=>{appPaused=true;lifecycle();}
 globalThis.addEventListener?.('ncx-app-resumed',()=>{appPaused=false;lifecycle();});
 for(const type of ['touchend','click','keydown'])globalThis.addEventListener?.(type,event=>{
   if(!event.isTrusted)return;
-  if(menuWanted)void startLobby();
+  if(menuWanted&&!event.target?.closest?.('.ncx-lobby-player'))void startLobby().finally(notifyLobby);
   unlock();
   if(type==='click'&&event.target?.closest?.('button:not([disabled])')){
     if(!ready()||context.currentTime<lastUi+.045)return;
@@ -210,7 +293,7 @@ function manifest(){
 function prewarmVoices(enabled){
   if(!enabled)return;
   void manifest().then(data=>{
-    if(context)return Promise.allSettled(data.voices.filter(v=>v.filePath&&['detect','statement'].includes(v.trigger)).map(v=>decode(v.filePath)));
+    if(context)return Promise.allSettled(data.voices.filter(v=>v.filePath&&v.trigger==='detect').slice(0,2).map(v=>decode(v.filePath)));
   }).catch(()=>{});
 }
 
@@ -231,12 +314,12 @@ function syncSubtitle(){
     subtitle.querySelector('button').hidden=!currentVoice.source||currentVoice.source.buffer.duration<3.5;
   }
 }
-function finishVoice(entry){
+function finishVoice(entry,updateMix=true){
   if(entry!==currentVoice)return;
   clearTimeout(entry.timer);
   entry.source?.disconnect();entry.gain?.disconnect();entry.pan?.disconnect();
   currentVoice=null;
-  syncSubtitle();mix();
+  syncSubtitle();if(updateMix)mix();
 }
 export function stopVoice(character){
   if(!character||pendingVoice?.character===character){voiceEpoch++;pendingVoice=null;}
@@ -276,7 +359,7 @@ export async function voice(character,trigger,{spatial,valid=()=>true,fallback}=
     if(epoch!==voiceEpoch||!valid()||blocked())return;
     const placement=spatial?.();
     if(placement?.gain<.024)return;
-    if(currentVoice){const previous=currentVoice;previous.source?.stop();finishVoice(previous);}
+    if(currentVoice){const previous=currentVoice;previous.source?.stop();finishVoice(previous,false);}
     const entry={character,priority:spec.priority,text:spec.subtitle,spatial,valid};
     currentVoice=entry;
     if(buffer&&ready()){
@@ -292,6 +375,35 @@ export async function voice(character,trigger,{spatial,valid=()=>true,fallback}=
     }
     syncSubtitle();mix();
   }finally{if(epoch===voiceEpoch)pendingVoice=null;}
+}
+
+export function prepareDrillVoice(){
+  if(!ready()||drillCounts.length===4)return Promise.resolve();
+  return manifest().then(data=>Promise.all(Array.from({length:4},(_,index)=>{
+    const spec=data.voices.find(entry=>entry.characterId==='quang'&&entry.trigger==='count'+(index+1));
+    return spec?.filePath?decode(spec.filePath):null;
+  }))).then(items=>{if(items.every(Boolean))drillCounts.splice(0,4,...items);}).catch(()=>{});
+}
+
+export function scheduleDrillVoice(times){
+  if(!ready()||config.mute||!level('voice'))return null;
+  if(drillCounts.length!==4){void prepareDrillVoice();return null;}
+  const start=context.currentTime;
+  const sources=times.map((time,index)=>{
+    const source=context.createBufferSource();
+    source.buffer=drillCounts[index%4];
+    source.connect(channels.voice);
+    playingCounts.add(source);
+    source.onended=()=>{
+      playingCounts.delete(source);
+      source.disconnect();
+      if(!playingCounts.size)mix();
+    };
+    source.start(start+time);
+    return source;
+  });
+  mix();
+  return ()=>{for(const source of sources)if(playingCounts.has(source))source.stop();};
 }
 
 export function spatialPlacement(listener,yaw,source,range,occluded=false,enabled=config.spatialAudio){
@@ -391,5 +503,5 @@ export function vehicleSound(id,point,speed=0){
 export function audioStatus(){
   return {context:context?.state,menu:menu?(menu.paused?'paused':'playing'):'stopped',menuTime:menu?.currentTime,
     menuFading:Boolean(menuEnd),menuFadeDuration,scene,track:music?.file,voice:currentVoice?.character,paused,
-    decodedBytes,bufferCount:buffers.size,targets:{...targets},levels:Object.fromEntries(['master',...Object.keys(mixKeys)].map(name=>[name,channels?.[name].gain.value]))};
+    decodedBytes,bufferCount:buffers.size,scheduledCounts:playingCounts.size,targets:{...targets},levels:Object.fromEntries(['master',...Object.keys(mixKeys)].map(name=>[name,channels?.[name].gain.value]))};
 }

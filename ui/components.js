@@ -94,10 +94,10 @@ export function settingsView(modal,settings,apply,back){
       const [label,name]=({r:['Chạy','run'],f:['Đèn','flashlight'],i:['Tương tác','interact']})[id];
       return `<button type="button" data-hud-slot="${id}" title="${label}" aria-label="${label}">${icon(name)}</button>`;
     }).join('')}</div></div><p class="ncx-graphics-note">Kéo giữa các nút trong khung để đổi chỗ. Cũng có thể chọn thứ tự bằng danh sách.</p>`;
-  const units={resolution:'%',chunkRadius:' vùng',brightness:'%',master:'%',sfx:'%',sensitivity:'%',fov:'°',joystick:'%',opacity:'%',buttons:'%',textSize:'%'};
+  const units={resolution:'%',chunkRadius:' vùng',brightness:'%',master:'%',music:'%',voice:'%',gameplayMusic:'%',chaseMusic:'%',footsteps:'%',environment:'%',uiSound:'%',sfx:'%',sensitivity:'%',fov:'°',joystick:'%',opacity:'%',buttons:'%',textSize:'%'};
   function render(focusTab=false){
     const tabs=tabsConfig.map(([id,label],i)=>`<button type="button" role="tab" id="ncx-tab-${i}" aria-selected="${tab===i}" aria-controls="ncx-settings-fields" data-tab="${i}">${icon(tabIcons[id]??id)}${label}</button>`).join('');
-    const [group,,basic,advanced]=tabsConfig[tab];
+    const [group,tabLabel,basic,advanced]=tabsConfig[tab];
     const renderFields=ids=>ids.map(key=>{
       const [id,label,domain]=fieldsById.get(key);
       let input;
@@ -109,7 +109,7 @@ export function settingsView(modal,settings,apply,back){
     const quality=group==='graphics'?`<section class="ncx-quality-panel"><header><strong>Cấu hình đồ họa</strong>
       <span data-quality-name>${draft.graphicsCustom?'Tự phối':'Cài sẵn'}</span></header>${graphicsPresetButtons(draft)}</section>`:'';
     modal.show('Cài đặt',`<div class="ncx-settings"><nav role="tablist" aria-label="Nhóm cài đặt">${tabs}</nav><div id="ncx-settings-fields" role="tabpanel" aria-labelledby="ncx-tab-${tab}">
-      ${quality}${renderFields(basic)}
+      <h3 class="ncx-settings-title">${tabLabel}</h3>${quality}${renderFields(basic)}
       ${group==='mission'?button('Đặt lại hướng dẫn','reset-tutorials','reset'):''}
       ${advanced.length?`<details class="ncx-settings-advanced"><summary>Nâng cao</summary>${group==='controls'?hudPreview():''}${renderFields(advanced)}${group==='graphics'&&document.fullscreenEnabled?button('Toàn màn hình','fullscreen','graphics'):''}</details>`:''}
       </div></div>
@@ -139,8 +139,6 @@ export function settingsView(modal,settings,apply,back){
         modal.content.querySelector('[data-quality-name]').textContent='Tự phối';
         modal.content.querySelectorAll('[data-preset]').forEach(button=>button.setAttribute('aria-pressed','false'));
       }
-      if(name==='music'){draft.gameplayMusic=Math.round(draft.music*.80);draft.chaseMusic=Math.min(100,Math.round(draft.music*1.1));}
-      if(name==='sfx'){draft.environment=Math.round(draft.sfx*.65);draft.footsteps=Math.round(draft.sfx*.82);}
 
       if(type==='range'){const meter=e.target.nextElementSibling;meter.value=value+meter.dataset.unit;}
       if(name==='hudPreset'&&value!=='custom'){

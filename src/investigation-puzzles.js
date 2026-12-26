@@ -60,6 +60,14 @@ export function buildChallenge(seed,id,index,spec,difficulty=0,variant=0){
     }
     case 'schedule':{
       const answer=shuffled(ordinal(n),seedNumber(base,'handover'));
+      if(spec.indirect){
+        const label=i=>spec.labels[answer[i]];
+        // Fix the first two slots, then reconstruct two interleaved chains.
+        const notes=[label(0)+' đứng đầu',label(1)+' đứng ngay trước '+label(2)];
+        for(let i=2;i<n;i++)notes.push('Giữa '+label(i-2)+' và '+label(i)+' có đúng một mục, theo thứ tự đó');
+        if(!difficulty)notes.push(label(n-1)+' đứng cuối');
+        return {...puzzle,answer,clue:shuffled(notes,seedNumber(base,'notes')).join(' · '),explanation:secretText(answer,spec.labels)};
+      }
       const notes=answer.slice(1).map((next,i)=>spec.labels[answer[i]]+' bàn giao trước '+spec.labels[next]);
       const clue=shuffled(notes,seedNumber(base,'notes')).join(' · ');
       return {...puzzle,answer,clue,explanation:secretText(answer,spec.labels)};
@@ -198,7 +206,7 @@ for(const record of evidence){
   if(!assets.has(record.source))assets.set(record.source,[]);
   assets.get(record.source).push(record);
 }
-const payout=spec=>spec.id==='P45'?20000:spec.event?0:1500;
+const payout=spec=>spec.id==='P45'?20000:spec.event?0:spec.note?3500:1500;
 const cardTypes=['select','anomaly','balance','series','sequence','schedule','memory','audio'];
 
 export function createPuzzleEngine({getState,panel,save,notify,noise,sound,hasPower,isOpen,onComplete,locate,difficulty}){
@@ -228,6 +236,10 @@ export function createPuzzleEngine({getState,panel,save,notify,noise,sound,hasPo
     run.done=true;
     delete run.draft;
     for(const record of assets.get(spec.id)??[])recordEvidence(record);
+    if(spec.note){
+      getState().documents??={};
+      getState().documents[spec.id]={title:spec.title,text:spec.note};
+    }
     credit(store,payout(spec));onComplete?.(spec.id,details);save();
     return true;
   }
@@ -236,6 +248,10 @@ export function createPuzzleEngine({getState,panel,save,notify,noise,sound,hasPo
   }
   function missing(spec){
     if(spec.phase&&getState().phase<spec.phase)return 'Cần hoàn thành nhánh điện chính trước.';
+    if(spec.after&&!book().runs[spec.after]?.done){
+      const previous=catalog.get(spec.after);
+      return 'Hoàn thành '+previous.id+' · '+previous.title+' tại '+areaName(previous.area)+' trước.';
+    }
     if(spec.requires?.some(id=>!book().evidence[id]))
       return 'Cần đối chiếu '+spec.requires.filter(id=>!book().evidence[id]).map(id=>id+' '+recordsById.get(id).title).join(', ')+'.';
     if(spec.item&&!spec.item.split('|').some(id=>getState().bag[id]>0))return 'Mang vật phẩm gốc của nhiệm vụ đến để tiếp tục.';
@@ -256,7 +272,7 @@ export function createPuzzleEngine({getState,panel,save,notify,noise,sound,hasPo
     const store=book(),run=getRun(id),token=++panelToken;
     const title=id+' · '+spec.title;
     if(run.done){
-      panel(title,'Đã hoàn thành. '+(assets.get(id)??[]).map(asset=>asset.id+' '+asset.title).join(' · '),[],'Xem lại trong sổ tay.',{kind:'result'});
+      panel(title,'Đã hoàn thành. '+(spec.note??'')+' '+(assets.get(id)??[]).map(asset=>asset.id+' '+asset.title).join(' · '),[],'Xem lại trong sổ tay.',{kind:'result'});
       return true;
     }
     const lock=missing(spec);
@@ -356,7 +372,7 @@ export function createPuzzleEngine({getState,panel,save,notify,noise,sound,hasPo
       }
       if(complete(spec,{challenge:c,input:[...d.input]}))notify('Đã giải '+id+'.');
       panel(title,'Đã hoàn thành.'+(payout(spec)?' Nhận '+VND(payout(spec))+'.':''),
-        [],(assets.get(id)??[]).map(asset=>asset.id+' · '+asset.title).join(' · '),{kind:'result'});
+        [],spec.note??(assets.get(id)??[]).map(asset=>asset.id+' · '+asset.title).join(' · '),{kind:'result'});
     }]);
     if(run.hint>0){
       const first=c.type==='lights'?'ô '+(c.answer[0]+1)+' từ trạng thái ban đầu'

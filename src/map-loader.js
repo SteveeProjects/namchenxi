@@ -327,11 +327,19 @@ export async function loadMap(scene,{
     if(plan.some(o=>o.type==='door'&&!o.args[0].gate)) for(const m of ['wood','wood-dark','door-glass','brass']) neededMaterials.add(m);
     if(plan.some(o=>o.type==='stairMesh')) for(const key of ['basalt','terrazzo']) neededMaterials.add(key);
     if(plan.some(o=>o.type==='hip')) for(const key of ['roof-edge','roof-cap']) neededMaterials.add(key);
+    const prerequisites=[...dependencies(id)];
     const promise=Promise.all([
-      Promise.all([...dependencies(id)].map(loadChunk)),
+      Promise.all(prerequisites.map(loadChunk)),
       Promise.all([...neededMaterials].map(prepareMapMaterial)),
       Promise.all(neededAssets.map(async a=>[a,await asset(a)])),
-    ]).then(([, ,assetPairs])=>{
+    ]).then(async ([, ,assetPairs])=>{
+      // A renewed request can reuse this pending task after a cascade cancelled
+      // its prerequisites. Restore them before exposing any part of the child.
+      while(!disposed&&wanted.has(id)){
+        const missing=prerequisites.filter(parent=>!live.has(parent));
+        if(!missing.length)break;
+        await Promise.all(missing.map(loadChunk));
+      }
       if(disposed||!wanted.has(id)) return null;
       const chunk=buildChunk(id,plan,definitions,new Map(assetPairs));
       if(cheap)selectStatic(chunk.root);

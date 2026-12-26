@@ -1,6 +1,7 @@
-import {configureAudio,lobbyMusic} from '../src/audio.js';
+import {configureAudio,fixLobbyTrack,lobbyMusic,lobbyStatus,selectLobbyTrack,toggleLobby} from '../src/audio.js';
 import {wordmark,createArrival} from './arrival.js';
-import {credits,help,notice} from './legacy.js';
+import {help,notice} from './legacy.js';
+import {creditsPage,modePage,modes,storyPage} from './dossier.js';
 import {bodyDialog,button,deviceCards,difficultyCards,graphicsPresetButtons,icon,sectionList,settingsView,useStyle} from './components.js';
 import {loadSettings,loadStory,presetSettings,read,saveKey,settingsKey,validateSettings,write} from './settings.js';
 
@@ -37,20 +38,55 @@ root.innerHTML=`<div class="ncx-menu-backdrop"></div><div class="ncx-menu-conten
     ${button('Tiếp tục','continue','continue',save?'primary':'')}
     ${button('Chọn chế độ','mode','target')}
   </nav>
-  <section class="ncx-quick-graphics" aria-label="Thiết lập đồ họa trước khi chơi">
-    <header><span>${icon('graphics')} Đồ họa trước khi chơi</span><small data-graphics-summary>${graphicsSummary()}</small></header>
+  <details class="ncx-quick-graphics" aria-label="Thiết lập đồ họa trước khi chơi">
+    <summary><span>${icon('graphics')} Đồ họa nhanh</span><small data-graphics-summary>${graphicsSummary()}</small></summary>
     <div data-preset-slot>${graphicsPresetButtons(config)}</div>
-  </section></section>
+  </details></section>
   <nav class="ncx-menu-secondary" aria-label="Tùy chọn trò chơi">
     ${button('Cài đặt','settings','settings')}${button('Hướng dẫn','help','help')}
-    ${button('Cốt truyện','about','info')}${button('Credits','credits','evidence')}
-    ${button('Bật nhạc sảnh','music','audio')}<output data-music-status role="status"></output>
+    ${button('Cốt truyện','prologue','evidence')}${button('Credits','credits','evidence')}
+
   </nav>
+  <section class="ncx-lobby-player" aria-label="Nhạc sảnh">
+    <button type="button" data-lobby-step="-1" aria-label="Bài trước">‹</button>
+    <button type="button" data-lobby-play aria-label="Bật nhạc sảnh">▶</button>
+    <button type="button" data-lobby-step="1" aria-label="Bài tiếp theo">›</button>
+    <select data-lobby-track aria-label="Chọn bài nhạc sảnh"></select>
+    <label title="Lặp bài đang chọn"><input type="checkbox" data-lobby-fixed> Lặp bài</label>
+    <label><span>Âm lượng</span><input type="range" min="0" max="100" data-lobby-volume value="${config.music}" aria-label="Âm lượng nhạc sảnh"></label>
+  </section>
   <footer><b>V59.10</b><span>Nhóm phát triển ẩn danh</span></footer></div>`;
+const player=root.querySelector('.ncx-lobby-player');
+const trackList=player.querySelector('[data-lobby-track]');
+const playButton=player.querySelector('[data-lobby-play]');
+const volume=player.querySelector('[data-lobby-volume]');
+function renderPlayer(){
+  const {tracks,index,paused}=lobbyStatus();
+  if(trackList.options.length!==tracks.length){
+    trackList.replaceChildren(...tracks.map((track,i)=>new Option(track.title,i)));
+  }
+  trackList.value=index;
+  playButton.textContent=paused?'▶':'Ⅱ';
+  playButton.setAttribute('aria-label',paused?'Bật nhạc sảnh':'Tạm dừng nhạc sảnh');
+  player.querySelectorAll('[data-lobby-step]').forEach(control=>control.disabled=tracks.length<2);
+  volume.value=config.music;
+}
+player.addEventListener('click',event=>{
+  if(event.target===playButton){toggleLobby();return;}
+  const step=event.target.closest('[data-lobby-step]');
+  if(!step)return;
+  const {tracks,index}=lobbyStatus();
+  if(tracks.length)void selectLobbyTrack((index+Number(step.dataset.lobbyStep)+tracks.length)%tracks.length);
+});
+trackList.addEventListener('change',()=>void selectLobbyTrack(Number(trackList.value)));
+player.querySelector('[data-lobby-fixed]').addEventListener('change',event=>fixLobbyTrack(event.target.checked));
+volume.addEventListener('input',()=>persist({...config,music:Number(volume.value)}));
+addEventListener('ncx-lobby',renderPlayer);
+renderPlayer();
 renderQuick();
 const modal=bodyDialog(root);
 const back=()=>modal.close();
-const notices=new Map([['Credits','credits'],['Thông tin game','about'],['Chọn thiết bị','device'],['Chọn chế độ','mode']]);
+const notices=new Map([['Credits','credits'],['Cốt truyện','prologue'],['Chọn thiết bị','device'],['Chọn chế độ','mode']]);
 function launch(mode){
   if(mode!=='new'){openSetup(mode);return;}
   show('Chọn độ khó',difficultyCards(config.difficulty)+`<div class="ncx-buttons">${button('Quay lại','back','back')}</div>`);
@@ -123,6 +159,7 @@ async function enterGame(mode,draft){
     history.pushState(null,'',url);
     addEventListener('popstate',()=>location.reload(),{once:true});
     document.body.className=preview.body.className;
+    removeEventListener('ncx-lobby',renderPlayer);
     document.body.replaceChildren(...preview.body.childNodes);
     document.title=preview.title;
     await import('../src/map-preview.js');
@@ -171,48 +208,31 @@ root.addEventListener('click',e=>{
         if(action==='cancel')back();
       };break;
     case 'continue':if(loadStory())launch('resume');break;
-    case 'mode':
-      show('Chọn chế độ',`<div class="ncx-mode-cards">
-        <button type="button" data-action="story" class="ncx-mode-card ncx-mode-story">
-          ${icon('mission')}<strong>Cốt truyện</strong><span>Giải đố, thu thập manh mối và tìm đường rời trường cùng Đăng.</span></button>
-        <button type="button" data-action="exploration" class="ncx-mode-card ncx-mode-explore">
-          ${icon('map')}<strong>Khám phá tự do</strong><span>Tham quan trường, chỉnh ngày đêm và chụp ảnh mà không bị truy đuổi.</span></button>
-        </div><div class="ncx-buttons">${button('Chọn thiết bị','device','controls')}${button('Quay lại','back','back')}</div>`);
+    case 'mode':{
+      let selected=modes[0];
+      show('Chọn chế độ',modePage());
       modal.content.onclick=e=>{
+        const choice=e.target.closest('[data-mode-choice]');
+        if(choice){
+          selected=modes.find(mode=>mode.id===choice.dataset.modeChoice);
+          modal.content.querySelectorAll('[data-mode-choice]').forEach(card=>card.setAttribute('aria-pressed',card===choice));
+          modal.content.querySelector('[data-action="launch-mode"] span').textContent=
+            selected.id==='story'?'Bắt đầu cốt truyện':'Vào khám phá';
+          return;
+        }
         const action=e.target.closest('[data-action]')?.dataset.action;
         if(action==='device')device();
         if(action==='back')back();
-        if(action==='story'){back();root.querySelector('[data-action="new"]').click();}
-        if(action==='exploration')enterGame('exploration',config);
+        if(action==='launch-mode'){
+          if(selected.id==='story'){back();root.querySelector('[data-action="new"]').click();}
+          else enterGame('exploration',config);
+        }
       };break;
-    case 'music':{
-      const status=root.querySelector('[data-music-status]');
-      if(config.mute||!config.master||!config.music){
-        persist({...config,mute:false,master:config.master||100,music:config.music||65});
-      }
-      void lobbyMusic().then(playing=>{status.textContent=playing?'Đang phát nhạc sảnh.':'Không phát được nhạc. Thử chạm lại.';});
-      break;
     }
-    case 'settings':settingsView(modal,config,s=>{config=s;useStyle(s);configureAudio(s);renderQuick();},back);break;
+    case 'settings':settingsView(modal,config,s=>{config=s;useStyle(s);configureAudio(s);renderQuick();renderPlayer();},back);break;
     case 'help':show('Hướng dẫn',sectionList(help));break;
-    case 'credits':
-      show('Credits',sectionList(credits)+'<div class="ncx-license"><a href="../preview/vendor/THREE-LICENSE">Giấy phép Three.js</a><a href="../ui/art/fonts/OFL-Oswald.txt">Giấy phép font Oswald</a><span>V59.10</span></div>');break;
-    case 'about':
-      show('Cốt truyện và nhân vật',`<article class="ncx-story-intro">
-        <img class="ncx-game-cover" src="../ui/art/ncx-cover.webp" alt="Khuôn viên trường trong Nam Chen-Xi" width="1280" height="720">
-        <p>An trở lại trường THPT Nguyễn Trãi để tìm chiếc điện thoại bỏ quên. Những manh mối quanh buổi triển lãm kéo An vào một cuộc điều tra qua các lớp học, kho và khu kỹ thuật. Hãy quan sát, thu thập chứng cứ và tìm đường về cổng trước khi bị Nam bắt.</p>
-        <dl class="ncx-cast">${[
-          ['An','Nhân vật bạn điều khiển. An tìm vật dụng, giải đố và ghép lại hồ sơ.'],
-          ['Nam','Tuần tra và truy đuổi khi phát hiện An. Nam có thể điều tra tiếng động và đón đầu ở hành lang.'],
-          ['Đăng','Bạn đồng hành có xe điện. Đăng có thể cảnh báo và đánh lạc hướng Nam.'],
-          ['Thịnh','Đi xe đạp quanh sân thể thao và có thể trò chuyện với An.'],
-          ['Cô Thảo','Có thể yêu cầu An làm bài kiểm tra Ngữ văn.'],
-          ['Cô Hương','Có thể yêu cầu An làm bài kiểm tra tiếng Anh.'],
-          ['Thầy Quang','Ra hiệu lệnh ở sân và khu thể thao. An cần canh đúng nhịp để hoàn thành bài.'],
-          ['Bác bảo vệ','Trực ở cổng, hướng dẫn An và hỗ trợ khi đủ điều kiện.'],
-        ].map(([name,role])=>`<div><dt>${name}</dt><dd>${role}</dd></div>`).join('')}</dl>
-        </article>`+button('Lưu ý khi chia sẻ','notice','info'));
-      modal.content.onclick=e=>{if(e.target.closest('[data-action="notice"]'))privacy(false);};break;
+    case 'credits':show('Credits',creditsPage());break;
+    case 'prologue':show('Cốt truyện',storyPage());break;
   }
 });
 if(read('ncx.phase01.notice')!=='1')privacy(true);

@@ -55,6 +55,24 @@ export class NPCStrategy{
     const pick=valid[0];
     return pick?{...pick,confidence:Math.max(0,pick.alignment*(1-pick.playerETA/8)),at:last.at,source:'VISION'}:null;
   }
+  searchExit(agent,lead,tier,recent=[]){
+    const graph=this.routes,from=graph.nearestVisible(agent.position);
+    if(!from)return null;
+    const speed=Math.hypot(lead.course?.x??0,lead.course?.z??0);
+    const radius=lead.noise?8:7+tier;
+    const candidates=graph.nearbyNodes(lead,2.1,radius,.65)
+      .filter(({id})=>id!==from&&!lead.visited?.includes(id)&&!recent.includes(id))
+      .slice(0,8+tier)
+      .map(({id,d})=>{
+        const point=graph.nodes.get(id);
+        const forward=speed>1.25?((point.x-lead.x)*lead.course.x+(point.z-lead.z)*lead.course.z)/(d*speed):0;
+        const exits=graph.links.get(id)?.filter(edge=>!edge.door||!graph.map.isDoorLocked(edge.door)).length??0;
+        return {id,score:forward*(tier>=3?3.3:2.1)+Math.min(3,exits)*.62-d*.22+this.random()*.9};
+      });
+    candidates.sort((a,b)=>b.score-a.score);
+    return candidates.slice(0,7).find(({id})=>graph.path(from,id).length)?.id??null;
+  }
+
   patrol(id,agent,groups,time,tuning){
     const previous=this.assignments.get(id);
     if(previous&&previous.until>time)return previous.group;

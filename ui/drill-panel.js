@@ -1,6 +1,6 @@
 import {commands,MarchRound,marchTimes,marchTempos,timingPosition,timingZone,applyDrillResult} from '../src/drill.js';
 
-export function mountDrill({host,run,sound,timingBonus=0,onAction,onBeat,onChange,onDone}){
+export function mountDrill({host,run,sound,timingBonus=0,onAction,onBeat,onChange,onDone,onPrompt,scheduleCounts}){
   host.hidden=false;
   host.innerHTML=`<div class="ncx-drill">
     <header><strong data-command></strong><span data-step></span></header>
@@ -40,9 +40,11 @@ export function mountDrill({host,run,sound,timingBonus=0,onAction,onBeat,onChang
     instructions.textContent=rhythm?'Trúng 7/8 nhịp xanh'
       : 'Bấm khi vạch vào vùng xanh';
     rhythmLabel.hidden=!rhythm;
+    onPrompt?.(action);
     if(rhythm){
       // Schedule against the Web Audio clock once. Drawing and input see the same target times.
-      cancelSounds=marchTimes.map((t,i)=>sound(i%2?590:780,.058,.055,'sfx',undefined,t));
+      const stopCounts=scheduleCounts?.(marchTimes);
+      cancelSounds=stopCounts?[stopCounts]:marchTimes.map((t,i)=>sound(i%2?590:780,.058,.055,'sfx',undefined,t));
       zone.style.width='19%';zone.style.left='20%';
       for(const dot of dots)dot.dataset.result='';
     }else{

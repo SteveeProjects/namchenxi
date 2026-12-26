@@ -7,8 +7,8 @@ export const chapters=[
 
 export const difficultyProfiles={
   easy:{timingBonus:.06,horizon:1.5,interception:.22,patrolMin:50,activity:.25,chase:4.05,vision:24,runHearing:16,catchReach:1.48,thao:.43,huong:.29,dang:.03,wallet:30000,notice:.78,hearing:.82,search:24,pressure:.8,stock:1,code:0},
-  normal:{timingBonus:0,horizon:2.6,interception:.50,patrolMin:45,activity:.35,chase:4.78,vision:37,runHearing:26,catchReach:1.79,thao:teacherRules.thao.chance,huong:teacherRules.huong.chance,dang:.05,wallet:20000,notice:.28,hearing:1,search:35,pressure:1,stock:0,code:1},
-  hard:{timingBonus:-.015,horizon:3.3,interception:.68,patrolMin:40,activity:.42,chase:4.90,vision:41,runHearing:26,catchReach:1.88,thao:.87,huong:.73,dang:.07,wallet:10000,notice:.26,hearing:1.15,search:43,pressure:1.16,stock:-1,code:2},
+  normal:{timingBonus:0,horizon:2.8,interception:.57,patrolMin:45,activity:.35,chase:4.78,vision:37,runHearing:26,catchReach:1.79,thao:teacherRules.thao.chance,huong:teacherRules.huong.chance,dang:.05,wallet:20000,notice:.28,hearing:1,search:35,pressure:1,stock:0,code:1},
+  hard:{timingBonus:-.015,horizon:3.4,interception:.72,patrolMin:40,activity:.42,chase:4.90,vision:41,runHearing:26,catchReach:1.88,thao:.87,huong:.73,dang:.07,wallet:10000,notice:.26,hearing:1.15,search:43,pressure:1.16,stock:-1,code:2},
   expert:{timingBonus:-.03,horizon:4,interception:.84,patrolMin:35,activity:.48,chase:5.03,vision:46,runHearing:30,catchReach:1.98,thao:.95,huong:.84,dang:.09,wallet:5000,notice:.22,hearing:1.25,search:49,pressure:1.3,stock:-2,code:3},
 };
 
